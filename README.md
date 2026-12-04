@@ -37,14 +37,20 @@ public/            raíz del sitio (document root)
   index.html       landing del Lab
   assets/          imágenes de la landing
   acuario/         experimento 01
-deploy.sh          publicación en el servidor (git pull)
+deploy.sh          publicación en el servidor (git pull + copia de public/)
 ```
 
 Para agregar un experimento nuevo: crear `public/<nombre>/index.html` y una tarjeta en `public/index.html`.
 
 ## Publicación
 
-El servidor (HestiaCP) tiene una copia del repositorio y un cron que corre `deploy.sh` cada minuto: todo lo que se sube a `main` queda publicado solo.
+El servidor (HestiaCP) tiene una copia del repositorio en `~/apps/lab` y un cron que cada minuto corre:
+
+```bash
+bash ~/apps/lab/deploy.sh ~/web/lab.creatividadinformatica.cl/public_html
+```
+
+Si hay cambios en `main`, los trae y copia `public/` al sitio: todo lo que se sube a `main` queda publicado solo.
 
 ## Licencia
 
