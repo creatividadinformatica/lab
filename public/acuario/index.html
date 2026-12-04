@@ -1132,7 +1132,14 @@ TL.inputs.push({t:S.t,x,y});food(x,y)});
 
 new ResizeObserver(()=>{resize();if(S)ui()}).observe(stage);
 const QS=+(new URLSearchParams(location.search).get('semilla')||0);
-resize();if(QS>0?false:loadWorld()){}else{newWorld(QS>0?Math.floor(QS):1+Math.floor(Math.random()*99999));pushSnap();if(QS>0)history.replaceState(null,'',location.pathname)}if(!S.jelly)S.jelly=[];if(location.hash==='#ovni'&&!S.ufo){S.ufoPrev=true;S.ufoDone=false}if(location.hash==='#bote')S.nextBoat=S.t;ui();tmUI();
+resize();if(QS>0?false:loadWorld()){}else{newWorld(QS>0?Math.floor(QS):1+Math.floor(Math.random()*99999));pushSnap();if(QS>0)history.replaceState(null,'',location.pathname)}if(!S.jelly)S.jelly=[];function hashCmd(){const h=location.hash;if(h!=='#ovni'&&h!=='#bote')return;
+if(CATCH||!document.getElementById('away').hidden){setTimeout(hashCmd,600);return}
+if(TL.mode!=='live')goLive();paused=false;syncPlay();
+if(h==='#ovni'&&!S.ufo){S.ufoPrev=true;S.ufoDone=false}
+if(h==='#bote'&&!S.vis.some(v=>v.type==='boat')){S.vis.push({type:'boat',x:-25,dir:1,st:'in',tx:rr(W*.15,Math.max(W*.2,landL-45)),k:0,ph:rnd()*6,dv:null,ln:null,photos:0,fish:0,dead:false});log('Un bote de pesca llega desde la costa y echa el ancla. Un buzo se prepara para bajar.','vis');disc('v:boat')}
+history.replaceState(null,'',location.pathname+location.search)}
+window.addEventListener('hashchange',hashCmd);
+ui();tmUI();hashCmd();
 let ERRN=0;function frame(){try{if(!paused)for(let i=0;i<speed;i++){if(TL.mode==='replay'){applyInputs();if(S.t>=TL.live.t){goLive();break}}step();if(TL.mode==='live'){if(S.t%DAY===DAY/2)pushSnap();if(S.t%(DAY*2)===0)saveWorld()}}
 if(UFOSLOW){UFOSLOW=false;if(TL.mode==='live'&&!CATCH&&speed>1){speed=1;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='1'))}}
 draw();if(++fc%10===0){ui();audioTick();tmUI();albumUI();heroUI()}}catch(e){if(ERRN++<5)console.error(e)}requestAnimationFrame(frame)}
