@@ -1,10 +1,9 @@
 #!/bin/bash
-# Publica el Lab. Lo corre el cron de Hestia cada minuto:
-#   bash ~/apps/lab/deploy.sh ~/web/lab.creatividadinformatica.cl/public_html
-# Trae lo último de main y, si hubo cambios, copia la carpeta public/ al sitio.
+# Publica el sitio: trae lo último de main y, si hubo cambios, copia public/ al destino.
+# Uso: deploy.sh DESTINO
 DEST="$1"
 if [ -z "$DEST" ] || [ ! -d "$DEST" ]; then
-  echo "Uso: deploy.sh /ruta/al/public_html" >&2
+  echo "Uso: deploy.sh DESTINO" >&2
   exit 1
 fi
 cd "$(dirname "$0")" || exit 1

@@ -16,163 +16,135 @@
 <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work-portfolio: a studio's lab shelf, confident and quiet
-   IDEA the brand's isometric cube, multiplied into a field of blocks where each experiment is one lit block
-   PICTURE hero: a living isometric block field with one orange cube; featured card: the aquarium running live
-   COLOUR warm charcoal #12100e, cream ink #F6F1E9, sand neutrals, brand orange #E4572E; sea teal only inside the aquarium
-   TYPE Space Grotesk + Inter, JetBrains Mono for the Prolog snippet
-   LAYOUT laptop: header, hero text left over block field, featured card wide, story in an editorial column with side figures; phone: stacked */
-:root{color-scheme:dark;--bg:#12100e;--bg2:#1a1714;--bg3:#221e1a;--line:#2e2924;--ink:#f6f1e9;--sand:#d8cebe;--mute:#b5afa7;--dim:#8a837b;--or:#e4572e;--or2:#f48a62;--or3:#b5401c;--teal:#43e0b4}
+/* VOICE work-portfolio: a studio's lab shelf, quiet and precise
+   IDEA the brand's isometric cube as a calm block field; each project is a numbered entry on the shelf
+   PICTURE per project: a before/after slider whose "after" side is the project running live
+   COLOUR warm charcoal #12100e, cream #F6F1E9, sand neutrals, brand orange #E4572E as the only accent
+   TYPE Space Grotesk + Inter
+   LAYOUT laptop: slim hero, numbered project entries (wide slider, two text columns), placeholder row; phone: stacked */
+:root{color-scheme:dark;--bg:#12100e;--bg2:#1a1714;--line:#2b2622;--ink:#f6f1e9;--sand:#d8cebe;--mute:#aaa39b;--dim:#7f7870;--or:#e4572e;--or2:#f48a62;--green:#9fe6b4}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
 .top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:calc(22px + env(safe-area-inset-top,0px)) 0}
-.logo img{height:40px;width:auto;display:block}
-.nav{display:flex;gap:6px;flex-wrap:wrap}
-.nav a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font:500 14px/1 Inter,sans-serif;color:var(--sand);background:rgba(26,23,20,.6);backdrop-filter:blur(8px);transition:border-color .2s,color .2s}
-.nav a:hover{border-color:var(--or);color:var(--ink)}
-.nav svg{width:16px;height:16px}
-.hero{position:relative;margin-top:calc(-62px - env(safe-area-inset-top,0px));padding-top:calc(62px + env(safe-area-inset-top,0px));min-height:min(62svh,600px);display:flex;align-items:center;overflow:hidden}
+.logo img{height:38px;width:auto;display:block}
+.gh{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font:500 14px/1 Inter,sans-serif;color:var(--sand);background:rgba(26,23,20,.7);transition:border-color .2s,color .2s}
+.gh:hover{border-color:var(--or);color:var(--ink)}
+.gh svg{width:16px;height:16px}
+.hero{position:relative;margin-top:calc(-60px - env(safe-area-inset-top,0px));padding-top:calc(60px + env(safe-area-inset-top,0px));overflow:hidden}
 #field{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(18,16,14,.85) 32%,rgba(18,16,14,0) 62%),linear-gradient(0deg,var(--bg) 0%,rgba(18,16,14,0) 30%);pointer-events:none}
-.heroIn{position:relative;z-index:2;padding-block:64px 56px}
-h1{font:700 clamp(80px,13vw,170px)/.86 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.055em;margin:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(18,16,14,.85) 35%,rgba(18,16,14,0) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(18,16,14,0) 45%);pointer-events:none}
+.heroIn{position:relative;z-index:2;padding-block:clamp(56px,9vw,110px) clamp(48px,7vw,84px)}
+h1{font:700 clamp(72px,11vw,140px)/.88 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.05em;margin:0}
 h1 span{color:var(--or)}
-.lead{font-size:clamp(19px,2.1vw,23px);line-height:1.5;color:var(--sand);max-width:24em;margin:26px 0 0}
-.lead b{color:var(--ink);font-weight:600}
-.sec{padding-block:clamp(56px,8vw,110px)}
-.first{padding-top:clamp(8px,2vw,24px)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.proj{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg2);text-decoration:none;transition:border-color .3s,box-shadow .3s,transform .3s}
-a.proj:hover{border-color:#4a3f36;box-shadow:0 30px 80px -40px rgba(228,87,46,.45);transform:translateY(-3px)}
-a.proj:focus-visible{outline:3px solid var(--or);outline-offset:4px}
-.proj.wide{grid-column:span 2}
-.screen{position:relative;aspect-ratio:16/9;background:#0a3b5c url(assets/acuario-preview.jpg) center/cover;overflow:hidden}
-.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity 1s}
-.screen iframe.on{opacity:1}
-.live{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(10,14,20,.7);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600}
-.live b{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(67,224,180,.6)}70%{box-shadow:0 0 0 9px rgba(67,224,180,0)}100%{box-shadow:0 0 0 0 rgba(67,224,180,0)}}
-.meta{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px}
-.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h2{font:700 26px/1.1 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;margin:0}
-.yr{font:600 14px/1 'Space Grotesk',sans-serif;color:var(--or2);white-space:nowrap}
-.meta p{margin:0;color:var(--sand);font-size:16px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.soon{border-style:dashed;background:transparent;align-items:center;justify-content:center;text-align:center;gap:6px;padding:30px;min-height:260px;color:var(--dim)}
-.soon svg{width:64px;height:72px;margin-bottom:10px}
-.soon b{color:var(--sand);font:600 18px/1.2 'Space Grotesk',sans-serif}
-.soon span{font-size:14px}
-.about{display:grid;gap:clamp(24px,3vw,40px);border-top:1px solid var(--line)}
-.ba{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000;user-select:none;touch-action:pan-y}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.baTop{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
-.baTop img{image-rendering:pixelated}
-.baLine{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#f6f1e9;pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.5)}
-.baLine i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#f6f1e9;color:var(--bg);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.lead{font-size:clamp(18px,1.8vw,21px);line-height:1.5;color:var(--sand);margin:20px 0 0;max-width:30em}
+.sec{padding-block:clamp(12px,2vw,24px) clamp(56px,8vw,100px)}
+.shelfHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:clamp(28px,4vw,44px)}
+.shelfHead h2{font:600 15px/1 'Space Grotesk',sans-serif;color:var(--mute);margin:0}
+.shelfHead span{font-size:14px;color:var(--dim)}
+.proj{display:grid;gap:22px}
+.pHead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:4px 18px}
+.num{font:600 15px/1 'Space Grotesk',sans-serif;color:var(--or2)}
+.pHead h3{font:700 clamp(30px,3.4vw,42px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:0}
+.yr{font:500 15px/1 Inter,sans-serif;color:var(--dim);white-space:nowrap}
+.baLbl{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;font:600 14px/1.3 'Space Grotesk',sans-serif}
+.baLbl .l{color:var(--green)}.baLbl .r{color:var(--or2);text-align:right;display:flex;align-items:center;gap:7px}
+.baLbl .r b{width:7px;height:7px;border-radius:50%;background:var(--or2);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,138,98,.6)}70%{box-shadow:0 0 0 7px rgba(244,138,98,0)}100%{box-shadow:0 0 0 0 rgba(244,138,98,0)}}
+.ba{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0a3b5c url(acuario/img/ahora.jpg) center/cover;user-select:none;touch-action:pan-y}
+.ba iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity 1s}
+.ba iframe.on{opacity:1}
+.baTop{position:absolute;inset:0;clip-path:inset(0 50% 0 0);z-index:2}
+.baTop img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+.baLine{position:absolute;z-index:3;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--ink);pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.5)}
+.baLine i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 .baLine svg{width:22px;height:22px}
-.baLbl{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;font:600 15px/1.3 'Space Grotesk',sans-serif}
-.baLbl .l{color:#9fe6b4}.baLbl .r{color:var(--or2);text-align:right}
-#baR{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#baR{position:absolute;z-index:4;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .ba:has(#baR:focus-visible){outline:3px solid var(--or);outline-offset:3px}
-.aboutTxt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px clamp(24px,4vw,56px);align-items:start}
-.aboutTxt .c1,.aboutTxt .c2{display:flex;flex-direction:column;gap:14px}
-.aboutTxt h2{font-size:clamp(30px,3vw,40px)}
-.aboutTxt p{margin:0;color:var(--sand);font-size:16px}
-.aboutTxt b{color:var(--ink)}
-.vs{margin:0;display:grid;gap:14px}
-.c2{padding-top:clamp(0px,4.6vw,58px)}
-.vs div{border-left:3px solid #9fe6b4;padding:2px 0 2px 14px}
+.pTxt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px clamp(28px,5vw,64px);align-items:start;margin-top:8px}
+.pTxt p{margin:0 0 14px;color:var(--sand);font-size:16px}
+.pTxt p:last-child{margin-bottom:0}
+.pTxt b{color:var(--ink);font-weight:600}
+.vs{margin:0 0 20px;display:grid;gap:14px}
+.vs div{border-left:3px solid var(--green);padding:1px 0 1px 14px}
 .vs div+div{border-left-color:var(--or)}
 .vs dt{font:600 15px/1.3 'Space Grotesk',sans-serif;color:var(--ink)}
-.vs dd{margin:2px 0 0;color:var(--mute);font-size:15px;line-height:1.5}
-.aboutTxt .btn{align-self:flex-start;margin-top:4px}
+.vs dd{margin:3px 0 0;color:var(--mute);font-size:15px;line-height:1.5}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;font:600 16px/1 'Space Grotesk',sans-serif;text-decoration:none;background:var(--or);color:#fff;transition:background .2s}
 .btn:hover{background:var(--or2)}
 .btn svg{width:18px;height:18px}
-footer{border-top:1px solid var(--line);padding-block:34px calc(30px + env(safe-area-inset-bottom,0px))}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-footer img{height:34px;width:auto;display:block}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--sand)}
+.btn.ghost:hover{border-color:var(--sand);color:var(--ink)}
+.soon{margin-top:clamp(44px,6vw,72px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;border-top:1px solid var(--line);padding-top:22px;color:var(--dim)}
+.soon b{font:600 19px/1.2 'Space Grotesk',sans-serif;color:var(--mute)}
+.soon span:last-child{font-size:14px}
+footer{border-top:1px solid var(--line);padding-block:30px calc(28px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{height:32px;width:auto;display:block}
 footer nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
 footer nav a{color:var(--mute);text-decoration:none}
 footer nav a:hover{color:var(--ink)}
 footer small{color:var(--dim);font-size:14px;width:100%}
-@media(max-width:900px){.aboutTxt{grid-template-columns:1fr}.c2{padding-top:0}.grid{grid-template-columns:1fr 1fr}.hero::after{background:linear-gradient(0deg,var(--bg) 8%,rgba(18,16,14,.55) 60%,rgba(18,16,14,.35) 100%)}}
-@media(max-width:560px){.baLbl{font-size:14px}.lg2{display:none}.nav a span{display:none}.nav a{padding:0 12px}.logo img{height:32px}.grid{grid-template-columns:1fr}.proj.wide{grid-column:auto}.soon{min-height:180px}.hero{min-height:440px}}
-@media(prefers-reduced-motion:reduce){.live b{animation:none}.proj{transition:none}}
+@media(max-width:820px){.pTxt{grid-template-columns:1fr}.hero::after{background:linear-gradient(0deg,var(--bg) 5%,rgba(18,16,14,.7) 60%,rgba(18,16,14,.5) 100%)}}
+@media(max-width:560px){.gh span{display:none}.gh{padding:0 12px}.logo img{height:30px}.pHead{grid-template-columns:auto minmax(0,1fr)}.yr{grid-column:2}.baLbl{font-size:13px}.lg2{display:none}}
+@media(prefers-reduced-motion:reduce){.baLbl .r b{animation:none}}
 </style>
 </head>
 <body>
 
 <header class="wrap top">
-<a class="logo" href="https://creatividadinformatica.cl" aria-label="Creatividad Informática"><img src="assets/brand/logo-oscuro.svg" alt="Creatividad Informática" width="118" height="40"></a>
-<nav class="nav" aria-label="Enlaces">
-<a href="https://github.com/creatividadinformatica/lab"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Código en GitHub</span></a>
-</nav>
+<a class="logo" href="https://creatividadinformatica.cl" aria-label="Creatividad Informática"><img src="assets/brand/logo-oscuro.svg" alt="Creatividad Informática" width="112" height="38"></a>
+<a class="gh" href="https://github.com/creatividadinformatica/lab"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Código en GitHub</span></a>
 </header>
 
 <section class="hero">
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="wrap heroIn">
 <h1>Lab<span>.</span></h1>
-<p class="lead">Experimentos y proyectos de <b>Creatividad Informática</b>.</p>
+<p class="lead">Experimentos y proyectos de Creatividad Informática: ideas que hago por curiosidad, para aprender algo nuevo y compartirlo.</p>
 </div>
 </section>
 
-<main>
-<section class="wrap sec first" aria-label="Proyectos">
-<div class="grid">
-<a class="proj wide" href="acuario/">
-<div class="screen" id="screen"><span class="live"><b></b>En vivo</span></div>
-<div class="meta">
-<div class="row"><h2>Acuario de vida</h2><span class="yr">2001 → 2026</span></div>
-<p>Un ecosistema que evoluciona solo: especies que nacen y se extinguen, un islote, clima, visitantes y máquina del tiempo.</p>
-<div class="tags"><span>Vida artificial</span><span>Simulación</span><span>Canvas</span></div>
-</div>
-</a>
-<div class="proj soon">
-<svg viewBox="-90 -104 180 208" aria-hidden="true"><polygon points="0,-100 86.6,-50 86.6,50 0,100 -86.6,50 -86.6,-50" fill="none" stroke="#3a332d" stroke-width="5" stroke-dasharray="14 12"/><polygon points="4,-31 31,-15 4,0 -22,-15" fill="#3a3430"/><polygon points="-22,-15 4,0 4,31 -22,15" fill="#2e2924"/><polygon points="31,-15 31,15 4,31 4,0" fill="#241f1b"/></svg>
-<b>Próximo proyecto</b><span>En preparación</span>
-</div>
-</div>
-</section>
-<section class="wrap sec about" aria-labelledby="sobre">
-<div class="baWrap">
-<div class="baLbl"><span class="l">← <span class="lg2">Comienzos de los </span>2000 · Prolog</span><span class="r">2026 · IA<span class="lg2"> generativa</span> →</span></div>
+<main class="wrap sec">
+<div class="shelfHead"><h2>Proyectos</h2><span>1 publicado · 1 en preparación</span></div>
+
+<article class="proj" aria-labelledby="p1">
+<div class="pHead"><span class="num">01</span><h3 id="p1">Acuario de vida</h3><span class="yr">2001 → 2026</span></div>
+<div>
+<div class="baLbl"><span class="l">← <span class="lg2">Comienzos de los </span>2000 · Prolog</span><span class="r"><b></b>Hoy, en vivo →</span></div>
 <div class="ba" id="ba">
-<img src="acuario/img/ahora.jpg" alt="El acuario hoy: mar con peces, tiburones, plancton brillante e islote con palmeras" width="1280" height="800">
 <div class="baTop" id="baTop"><img src="acuario/img/antes.jpg" alt="Recreación del acuario original en Prolog: puntos de colores sobre fondo azul, con la consola abajo" width="1280" height="800"></div>
 <div class="baLine" id="baLine"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
 <input type="range" id="baR" min="0" max="100" value="50" aria-label="Deslizar entre el acuario original y el actual">
 </div>
 </div>
-<div class="aboutTxt">
-<div class="c1">
-<h2 id="sobre">Acuario de vida</h2>
-<p>Un mar que vive solo. Hay plancton, sardinas que nadan en cardumen, jureles que cazan en grupo, tiburones, cangrejos y piqueros. Cada cría hereda genes que mutan, y con el tiempo nacen especies nuevas con nombre propio. Un islote se cubre de palmeras, cambia el clima, la luna tiene sus fases, pasan ballenas y delfines, y una máquina del tiempo permite volver a cualquier día.</p>
-<p>La primera versión la programé en la universidad a comienzos de los 2000, en <b>Prolog</b>: un lenguaje de inteligencia artificial donde no se le dice al computador cómo hacer las cosas, sino qué es verdad, con hechos y reglas, y él deduce el resto. Cada pez era un píxel.</p>
+<div class="pTxt">
+<div>
+<p>Un mar que vive solo. Hay plancton, sardinas en cardumen, jureles que cazan en grupo, tiburones, cangrejos y piqueros. Cada cría hereda genes que mutan y, con el tiempo, nacen especies nuevas con nombre propio. Un islote se cubre de palmeras, cambia el clima, la luna tiene sus fases, pasan ballenas y delfines, y una máquina del tiempo permite volver a cualquier día.</p>
+<p>La primera versión la programé en la universidad, a comienzos de los 2000, en <b>Prolog</b>: un lenguaje de inteligencia artificial donde no le dices al computador cómo hacer las cosas, sino qué es verdad, con hechos y reglas, y él deduce el resto. Cada pez era un píxel.</p>
 </div>
-<div class="c2">
+<div>
 <dl class="vs">
-<div><dt>IA clásica, entonces</dt><dd>Un programador escribía a mano cada regla: «si tengo hambre y veo un pez más chico, me lo como».</dd></div>
-<div><dt>IA generativa, hoy</dt><dd>Una IA que aprendió de millones de textos entiende lo que le pides en palabras y escribe el código. Este acuario se reconstruyó conversando con ella.</dd></div>
+<div><dt>IA clásica, entonces</dt><dd>Yo escribía a mano cada regla: «si tengo hambre y veo un pez más chico, me lo como».</dd></div>
+<div><dt>IA generativa, hoy</dt><dd>Una IA que aprendió de millones de textos entiende lo que le pido en palabras y escribe el código. Así reconstruí el acuario: conversando con ella.</dd></div>
 </dl>
-<a class="btn" href="acuario/">Abrir el acuario<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div class="acts"><a class="btn" href="acuario/">Abrir el acuario<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost" href="https://github.com/creatividadinformatica/lab/tree/main/public/acuario">Ver el código</a></div>
 </div>
 </div>
-</section>
+</article>
 
-
+<div class="soon"><span class="num">02</span><b>Próximo proyecto</b><span>En preparación</span></div>
 </main>
 
 <footer>
 <div class="wrap">
-<a href="https://creatividadinformatica.cl"><img src="assets/brand/logo-oscuro.svg" alt="Creatividad Informática" width="100" height="34"></a>
+<a href="https://creatividadinformatica.cl"><img src="assets/brand/logo-oscuro.svg" alt="Creatividad Informática" width="94" height="32"></a>
 <nav aria-label="Pie de página"><a href="https://creatividadinformatica.cl">creatividadinformatica.cl</a><a href="https://github.com/creatividadinformatica/lab">GitHub</a></nav>
 <small>© 2026 Creatividad Informática · Código abierto con licencia MIT</small>
 </div>
@@ -181,35 +153,30 @@ footer small{color:var(--dim);font-size:14px;width:100%}
 <script>
 {
 const cv=document.getElementById('field'),cx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=0,H=0,dpr=1,S=34,N=0,orange={i:6,j:3,t0:0};
-function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;S=W<600?26:W<1000?32:38;N=Math.ceil(Math.max(W,H)/S)+6}
+let W=0,H=0,dpr=1,S=34,N=0,OI=0,OJ=0;
+function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;S=W<600?24:W<1000?30:36;N=Math.ceil(Math.max(W,H)/S)+6;
+const ox=W*.72,oy=H*.1-S*N*.25,a=S*.866,b=S*.5,tx=W*(W<820?.82:.8),ty=H*(W<820?.22:.42),d=(tx-ox)/a,s=(ty-oy)/b;OI=Math.round((s+d)/2);OJ=Math.round((s-d)/2)}
 function cube(x,y,h,top,left,right,edge){const a=S*.866,b=S*.5;
 cx.fillStyle=left;cx.beginPath();cx.moveTo(x-a,y-h);cx.lineTo(x,y+b-h);cx.lineTo(x,y+b);cx.lineTo(x-a,y);cx.closePath();cx.fill();
 cx.fillStyle=right;cx.beginPath();cx.moveTo(x+a,y-h);cx.lineTo(x,y+b-h);cx.lineTo(x,y+b);cx.lineTo(x+a,y);cx.closePath();cx.fill();
 cx.fillStyle=top;cx.beginPath();cx.moveTo(x,y-b-h);cx.lineTo(x+a,y-h);cx.lineTo(x,y+b-h);cx.lineTo(x-a,y-h);cx.closePath();cx.fill();
 if(edge){cx.strokeStyle=edge;cx.lineWidth=1;cx.stroke()}}
 function draw(t){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
-const ox=W*.72,oy=H*.08-S*N*.25,a=S*.866,b=S*.5;
-const oi=orange.i,oj=orange.j;
+const ox=W*.72,oy=H*.1-S*N*.25,a=S*.866,b=S*.5;
 for(let s=0;s<N*2;s++)for(let i=0;i<=s;i++){const j=s-i;if(i>=N||j>=N)continue;
-const x=ox+(i-j)*a,y=oy+(i+j)*b;if(x<-a*2||x>W+a*2||y<-S*3||y>H+S*4)continue;
-const w=Math.sin(i*.55+t*.0006)+Math.cos(j*.48-t*.0005)+Math.sin((i+j)*.21+t*.0004);
-let h=Math.max(0,w)*S*.55;const near=Math.hypot(i-oi,j-oj);
-if(i===oi&&j===oj){const k=Math.max(0,Math.sin(t*.0012));h=S*.9+k*S*.9;cube(x,y,h,'#f48a62','#e4572e','#b5401c');
-const g=cx.createRadialGradient(x,y-h,0,x,y-h,S*4);g.addColorStop(0,'rgba(228,87,46,.28)');g.addColorStop(1,'rgba(228,87,46,0)');cx.fillStyle=g;cx.fillRect(x-S*4,y-h-S*4,S*8,S*8);continue}
-const l=Math.min(1,h/(S*.9)),warm=Math.max(0,1-near/5)*.35;
-const top='rgb('+Math.round(40+20*l+60*warm)+','+Math.round(35+18*l+18*warm)+','+Math.round(31+14*l)+')';
-cube(x,y,h,top,'#1d1916','#16130f','rgba(246,241,233,'+(.03+.05*l)+')')}}
+const x=ox+(i-j)*a,y=oy+(i+j)*b;if(x<-a*2||x>W+a*2||y<-S*3||y>H+S*3)continue;
+const w=Math.sin(i*.45+t*.00022)+Math.cos(j*.4-t*.00018);
+let h=Math.max(0,w)*S*.28;
+if(i===OI&&j===OJ){h=S*.7+Math.sin(t*.0008)*S*.08;cube(x,y,h,'#f48a62','#e4572e','#b5401c');continue}
+const l=Math.min(1,h/(S*.5));const top='rgb('+Math.round(36+14*l)+','+Math.round(32+12*l)+','+Math.round(28+10*l)+')';
+cube(x,y,h,top,'#1b1815','#15120f','rgba(246,241,233,'+(.025+.035*l)+')')}}
 function loop(t){draw(t);if(!reduce)requestAnimationFrame(loop)}
-new ResizeObserver(()=>{size();pick&&pick();if(reduce)draw(0)}).observe(cv);size();
+new ResizeObserver(()=>{size();if(reduce)draw(0)}).observe(cv);size();
 if(reduce)draw(0);else requestAnimationFrame(loop);
-function pick(){const ox=W*.72,oy=H*.08-S*N*.25,a=S*.866,b=S*.5,tx=W<600?W*(.55+Math.random()*.3):W*(W<900?.6:.68)+Math.random()*W*.18,ty=W<600?H*(.86+Math.random()*.06):H*(.3+Math.random()*.3),d=(tx-ox)/a,s=(ty-oy)/b;orange.i=Math.round((s+d)/2);orange.j=Math.round((s-d)/2)}
-pick();setInterval(pick,9000);
-const baR=document.getElementById('baR'),baTop=document.getElementById('baTop'),baLine=document.getElementById('baLine');
+const baR=document.getElementById('baR'),baTop=document.getElementById('baTop'),baLine=document.getElementById('baLine'),ba=document.getElementById('ba');
 const setBA=v=>{baTop.style.clipPath='inset(0 '+(100-v)+'% 0 0)';baLine.style.left=v+'%'};baR.addEventListener('input',()=>setBA(+baR.value));setBA(50);
-const sc=document.getElementById('screen');
-const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const f=document.createElement('iframe');f.src='acuario/?vista';f.title='Vista en vivo del acuario';f.loading='lazy';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.onload=()=>setTimeout(()=>f.classList.add('on'),400);sc.prepend(f)}},{rootMargin:'200px'});
-io.observe(sc);
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const f=document.createElement('iframe');f.src='acuario/?vista';f.title='Vista en vivo del acuario';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.onload=()=>setTimeout(()=>f.classList.add('on'),400);ba.prepend(f)}},{rootMargin:'200px'});
+io.observe(ba);
 }
 </script>
 </body>

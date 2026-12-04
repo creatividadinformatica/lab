@@ -359,7 +359,7 @@ return newClade(pc.sp,pid,g).id}
 function newWorld(seed){
 RS=seed;
 S={seed,uid:0,t:Math.round(DAY*7/24),fish:[],pla:[],eggs:[],bub:[],rip:[],weed:[],plants:[],fruits:[],drift:[],birds:[],clouds:[],stars:[],ev:null,evEnd:0,nextEv:Math.round(DAY*rr(1.5,3)),nextCoco:Math.round(DAY*rr(.8,1.6)),nextSeed:0,hist:[],log:[],mile:{sar:0,jur:0,tib:0,can:0},gmile:{sar:0,jur:0,tib:0,can:0},ext:{},born:{},flash:0,shake:0,clades:[],founder:{},sel:null,firstLand:0,birdsCame:0,birdsGone:0,firstChick:0,firstTree:0,coco:false,album:{},corpse:[],fx:[],danger:{},jelly:[],ufo:null,ufoDone:false,crystal:null,rare:null,nextRare:Math.round(DAY*rr(4,7)),hero:null,isle:0,wx:{type:'despejado',tc:.1,c:.1},rb:null,moon0:rnd()*29.53,vis:[],nextVis:Math.round(DAY*rr(1.5,3)),lastPh:-1};
-for(let i=0;i<16;i++)S.weed.push({fx:rnd(),h:rr(22,60),w:rr(1.8,3.2),col:['#2f8f5b','#3fae6c','#24704a','#8a3f6e'][ri(0,3)],ph:rnd()*6});
+for(let i=0;i<18;i++){const k=i%5===0?2:i%2;S.weed.push({fx:rnd(),h:k===0?rr(45,80):k===1?rr(14,30):rr(16,28),w:rr(1.8,3.2),col:'#2f8f5b',ph:rnd()*6,k})}
 for(let i=0;i<10;i++)S.clouds.push({x:rnd()*W,y:rr(.15,.6),s:rr(.7,1.4)});
 for(let i=0;i<40;i++)S.stars.push({x:rnd(),y:rnd()*.85,r:rr(.3,.8)});
 for(const k of ALL){S.founder[k]=S.clades.length;S.clades.push({id:S.clades.length,sp:k,par:-1,ref:{size:1,spd:1,vis:1,hue:0,air:k==='can'?.13:0},base:SP[k].found[0],name:SP[k].found[0],lat:SP[k].found[1],day:1,ext:null,n:0,peak:0})}
@@ -799,6 +799,19 @@ if(palms>=2&&!S.birds.length&&(!S.birdsCame||(S.birdsGone&&t-S.birdsGone>3*DAY))
 
 function banner(name){const b=document.getElementById('banner');if(name){b.textContent=name;b.hidden=false}else b.hidden=true}
 
+
+function weedPts(x,by,hh,ph,t,sw,N,amp){const P=[];for(let k=0;k<=N;k++){const s=k/N;P.push([x+Math.sin(t*.018+ph+s*3)*s*s*hh*amp*sw+Math.sin(t*.031+ph*2+s*5)*s*1.2,by-hh*s])}return P}
+function blade(P,w0,c1,c2){const L=[],R=[];for(let k=0;k<P.length;k++){const a=P[Math.max(0,k-1)],b=P[Math.min(P.length-1,k+1)],dx=b[0]-a[0],dy=b[1]-a[1],ln=Math.hypot(dx,dy)||1,nx=-dy/ln,ny=dx/ln,s=k/(P.length-1),wd=w0*(1-s*.92)*(s<.12?.6+s*3.3:1);L.push([P[k][0]+nx*wd/2,P[k][1]+ny*wd/2]);R.push([P[k][0]-nx*wd/2,P[k][1]-ny*wd/2])}
+const g=ctx.createLinearGradient(P[0][0],P[0][1],P[P.length-1][0],P[P.length-1][1]);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(L[0][0],L[0][1]);for(const q of L)ctx.lineTo(q[0],q[1]);for(let i=R.length-1;i>=0;i--)ctx.lineTo(R[i][0],R[i][1]);ctx.closePath();ctx.fill()}
+function drawWeed(w,t,sw){const x=w.fx*W,by=floorY+3;const hh=Math.min(w.h,floorY-surfY-12);if(hh<6)return;const k=w.k??(Math.floor(w.ph*10)%3);ctx.lineCap='round';ctx.lineJoin='round';
+if(k===0){const P=weedPts(x,by,hh,w.ph,t,sw,12,.2);ctx.strokeStyle='#5d5a2a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(P[0][0],P[0][1]);for(const q of P)ctx.lineTo(q[0],q[1]);ctx.stroke();
+for(let i=2;i<P.length;i++){const q=P[i],p0=P[i-1],ang=Math.atan2(q[1]-p0[1],q[0]-p0[0]),side=i%2?1:-1,sz=hh*(.13+.05*Math.sin(i+w.ph))*(1-i/P.length*.35),la=ang+side*(1.05+Math.sin(t*.025+w.ph+i)*.15);
+ctx.save();ctx.translate(q[0],q[1]);ctx.rotate(la);const g=ctx.createLinearGradient(0,0,sz,0);g.addColorStop(0,'#5f7d2a');g.addColorStop(1,'#a4a83c');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(sz*.5,-sz*.28,sz,0);ctx.quadraticCurveTo(sz*.5,sz*.2,0,0);ctx.fill();ctx.strokeStyle='rgba(60,70,25,.5)';ctx.lineWidth=.3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(sz*.85,0);ctx.stroke();ctx.restore();
+ctx.fillStyle='#b5a24a';ctx.beginPath();ctx.arc(q[0],q[1],.9,0,7);ctx.fill()}}
+else if(k===1){const n=6+Math.floor(w.ph)%3;for(let b=0;b<n;b++){const o=(b-(n-1)/2)*1.6,f=.6+.4*Math.abs(Math.sin(w.ph*3+b*1.7));const P=weedPts(x+o,by,hh*f,w.ph+b*.7,t,sw,8,.1+(b%2)*.04).map((q,i)=>[q[0]+o*i*.35,q[1]]);blade(P,2.2,b%2?'#1f6b45':'#2a7d4f',b%2?'#5cc27a':'#79d08a')}}
+else{const P=weedPts(x,by,hh,w.ph,t,sw,8,.12),br=[[.35,-.7],[.5,.6],[.7,-.5],[.82,.45]];ctx.strokeStyle='#7d2f57';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(P[0][0],P[0][1]);for(const q of P)ctx.lineTo(q[0],q[1]);ctx.stroke();
+for(const [s0,a] of br){const i=Math.round(s0*8),q=P[i],len=hh*(.45-s0*.25),sway=Math.sin(t*.02+w.ph+i)*.12,ex=q[0]+Math.sin(a+sway)*len,ey=q[1]-Math.cos(a+sway)*len;ctx.strokeStyle='#a3416f';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.quadraticCurveTo(q[0]+Math.sin(a)*len*.3,q[1]-len*.6,ex,ey);ctx.stroke();ctx.fillStyle='#e07aa2';ctx.beginPath();ctx.arc(ex,ey,1.1,0,7);ctx.fill()}
+const tp=P[P.length-1];ctx.fillStyle='#e07aa2';ctx.beginPath();ctx.arc(tp[0],tp[1],1.2,0,7);ctx.fill()}}
 function drawFish(f){
 const g=f.g,L=bodyL(f),w=Math.sin(f.ph)*.35,er=Math.max(.5,L*.085*Math.sqrt(g.vis)),tl=.9+.3*(g.spd-1);
 if(Math.abs(f.vx)>.12)f.face=f.vx>0?1:-1;f.face=f.face||1;f.fs=(f.fs??f.face)+(f.face-(f.fs??f.face))*.18;const pt=cl(Math.atan2(f.vy,Math.abs(f.vx)+.05),-.55,.55);f.pt=(f.pt||0)+(pt-(f.pt||0))*.12;
@@ -905,7 +918,7 @@ ctx.globalCompositeOperation='lighter';
 for(let i=0;i<5;i++){const x0=W*(.06+i*.16)+Math.sin(t*.002+i*1.7)*16;ctx.fillStyle='rgba(170,235,255,'+(.05*L*(1-cloud*.8))+')';ctx.beginPath();ctx.moveTo(x0-8,surfY);ctx.lineTo(x0+8,surfY);ctx.lineTo(x0+50,floorY);ctx.lineTo(x0+12,floorY);ctx.fill()}
 ctx.globalCompositeOperation='source-over';
 const sw=storm?(hurr?3.5:2.4):1;ctx.lineCap='round';
-for(const w of S.weed){const x=w.fx*W,by=floorY;if(by<surfY+26)continue;const hh=Math.min(w.h,by-surfY-10);ctx.strokeStyle=w.col;ctx.lineWidth=w.w;ctx.beginPath();ctx.moveTo(x,by+3);for(let k=1;k<=6;k++)ctx.lineTo(x+Math.sin(t*.02+w.ph+k*.6)*k*sw,by+3-hh*k/6);ctx.stroke()}
+for(const w of S.weed)drawWeed(w,t,sw);
 const veg=Math.min(1,S.plants.length/6);
 if(veg>0){ctx.strokeStyle='rgba('+mixc([196,186,110],[70,150,70],veg)+')';ctx.lineWidth=1.2+2.2*veg;ctx.beginPath();let st=false;for(let x=landL+3;x<=landR-3;x+=2){const y=islandY(x)+.6;st?ctx.lineTo(x,y):ctx.moveTo(x,y);st=true}ctx.stroke()}
 const wind=.15+(storm?1:0)+(hurr?2:0);
