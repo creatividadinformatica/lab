@@ -123,6 +123,10 @@ ol.log li.hero span{color:#ffd6ee}
 .sub a{color:var(--ink);text-decoration:none;font-weight:700}
 .sub a:hover{color:var(--acc)}
 .about{display:grid;gap:10px;font-size:15px;color:#c6d6e3}
+.then{display:grid;gap:2px;border-left:3px solid #ffd27a;padding-left:10px}
+.then b{color:var(--ink);font-size:14px}
+.then span{font-size:14px;line-height:1.45}
+.then.now{border-left-color:var(--acc)}
 .about p{margin:0}
 .about img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
 .aboutBtns{display:flex;flex-wrap:wrap;gap:8px}
@@ -271,12 +275,12 @@ header{grid-column:1/-1}
 <ol class="log" id="log"></ol>
 </details>
 
-<details id="sec-about"><summary>Sobre este proyecto</summary>
+<details id="sec-about"><summary>Antes y ahora</summary>
 <div class="about">
-<img src="img/antes-y-ahora.jpg" alt="Comparación: el acuario en Prolog de comienzos de los 2000, con peces de un píxel, junto a la versión de 2026" loading="lazy">
-<p>Hace más de veinte años este acuario era un proyecto universitario escrito en Prolog: cada pez era un píxel. En 2026 lo reconstruimos conversando con una IA generativa, con evolución, un islote, clima y una máquina del tiempo.</p>
-<p>Cada mundo nace de una semilla. Comparte la tuya para que otros vean nacer un mundo con el mismo comienzo.</p>
-<div class="aboutBtns"><a class="btnLink" href="../#historia">Leer la historia completa</a><button id="shareSeed">Copiar enlace de mi mundo</button></div>
+<img src="img/antes-y-ahora.jpg" alt="El acuario original en Prolog, con peces de un píxel en un monitor de tubo, junto a la versión actual" loading="lazy">
+<div class="then"><b>Comienzos de los 2000 · Prolog</b><span>Un proyecto universitario en Prolog, un lenguaje de IA clásica basado en reglas lógicas. Cada pez era un píxel.</span></div>
+<div class="then now"><b>2026 · IA generativa</b><span>Reconstruido conversando con Claude: especies que evolucionan, islote, clima, visitantes y máquina del tiempo.</span></div>
+<div class="aboutBtns"><button id="shareSeed">Copiar enlace de mi mundo</button></div>
 </div>
 </details>
 <p class="next">Hecho por <a href="https://creatividadinformatica.cl">Creatividad Informática</a> · <a href="../">más experimentos en el Lab</a> · <a href="https://github.com/creatividadinformatica/lab">código en GitHub</a></p>

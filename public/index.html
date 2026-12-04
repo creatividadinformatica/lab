@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lab · Creatividad Informática</title>
-<meta name="description" content="Experimentos de Creatividad Informática. El primero: un acuario de vida artificial que nació en Prolog hace más de veinte años y hoy evoluciona solo.">
+<meta name="description" content="Experimentos y proyectos de Creatividad Informática.">
 <meta property="og:title" content="Lab · Creatividad Informática">
-<meta property="og:description" content="Un acuario que nació en Prolog hace más de veinte años, con peces de un píxel, y que hoy evoluciona solo.">
+<meta property="og:description" content="Experimentos y proyectos de Creatividad Informática.">
 <meta property="og:image" content="https://lab.creatividadinformatica.cl/assets/og-lab.jpg">
 <meta property="og:url" content="https://lab.creatividadinformatica.cl/">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a studio's lab notebook, confident and warm
+/* VOICE work-portfolio: a studio's lab shelf, confident and quiet
    IDEA the brand's isometric cube, multiplied into a field of blocks where each experiment is one lit block
    PICTURE hero: a living isometric block field with one orange cube; featured card: the aquarium running live
    COLOUR warm charcoal #12100e, cream ink #F6F1E9, sand neutrals, brand orange #E4572E; sea teal only inside the aquarium
@@ -36,86 +36,38 @@ a{color:inherit}
 .nav a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font:500 14px/1 Inter,sans-serif;color:var(--sand);background:rgba(26,23,20,.6);backdrop-filter:blur(8px);transition:border-color .2s,color .2s}
 .nav a:hover{border-color:var(--or);color:var(--ink)}
 .nav svg{width:16px;height:16px}
-.hero{position:relative;margin-top:calc(-62px - env(safe-area-inset-top,0px));padding-top:calc(62px + env(safe-area-inset-top,0px));min-height:min(80svh,760px);display:flex;align-items:center;overflow:hidden}
+.hero{position:relative;margin-top:calc(-62px - env(safe-area-inset-top,0px));padding-top:calc(62px + env(safe-area-inset-top,0px));min-height:min(62svh,600px);display:flex;align-items:center;overflow:hidden}
 #field{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(18,16,14,.85) 32%,rgba(18,16,14,0) 62%),linear-gradient(0deg,var(--bg) 0%,rgba(18,16,14,0) 30%);pointer-events:none}
-.heroIn{position:relative;z-index:2;padding-block:72px 80px}
-h1{font:700 clamp(84px,15vw,190px)/.86 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.055em;margin:0}
+.heroIn{position:relative;z-index:2;padding-block:64px 56px}
+h1{font:700 clamp(80px,13vw,170px)/.86 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.055em;margin:0}
 h1 span{color:var(--or)}
 .lead{font-size:clamp(19px,2.1vw,23px);line-height:1.5;color:var(--sand);max-width:24em;margin:26px 0 0}
 .lead b{color:var(--ink);font-weight:600}
-.count{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}
-.count div{font-size:14px;color:var(--dim)}
-.count b{display:block;font:600 30px/1.1 'Space Grotesk',sans-serif;color:var(--ink)}
 .sec{padding-block:clamp(56px,8vw,110px)}
 .first{padding-top:clamp(8px,2vw,24px)}
-.label{display:flex;align-items:center;gap:12px;font:600 15px/1 'Space Grotesk',sans-serif;color:var(--or2);margin-bottom:22px}
-.label i{width:12px;height:12px;background:var(--or);transform:rotate(45deg);border-radius:2px}
-.feat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--bg2);text-decoration:none;transition:border-color .3s,box-shadow .3s}
-.feat:hover{border-color:#4a3f36;box-shadow:0 30px 80px -40px rgba(228,87,46,.45)}
-.feat:focus-visible{outline:3px solid var(--or);outline-offset:4px}
-.screen{position:relative;min-height:440px;background:#0a3b5c url(assets/acuario-preview.jpg) center/cover;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.proj{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg2);text-decoration:none;transition:border-color .3s,box-shadow .3s,transform .3s}
+a.proj:hover{border-color:#4a3f36;box-shadow:0 30px 80px -40px rgba(228,87,46,.45);transform:translateY(-3px)}
+a.proj:focus-visible{outline:3px solid var(--or);outline-offset:4px}
+.proj.wide{grid-column:span 2}
+.screen{position:relative;aspect-ratio:16/9;background:#0a3b5c url(assets/acuario-preview.jpg) center/cover;overflow:hidden}
 .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity 1s}
 .screen iframe.on{opacity:1}
-.live{position:absolute;left:16px;top:16px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(10,14,20,.7);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.live{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(10,14,20,.7);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600}
 .live b{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(67,224,180,.6)}70%{box-shadow:0 0 0 9px rgba(67,224,180,0)}100%{box-shadow:0 0 0 0 rgba(67,224,180,0)}}
-.enter{position:absolute;inset:auto 16px 16px auto;z-index:2;background:var(--ink);color:var(--bg);font:600 15px/1 'Space Grotesk',sans-serif;padding:12px 16px;border-radius:999px;display:flex;align-items:center;gap:8px;transform:translateY(8px);opacity:0;transition:.3s}
-.feat:hover .enter,.feat:focus-visible .enter{transform:none;opacity:1}
-.enter svg,.go svg{width:18px;height:18px}
-.fx{padding:34px 34px 30px;display:flex;flex-direction:column;gap:14px}
-h2{font:700 clamp(32px,3.4vw,44px)/1.02 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.03em;margin:0}
-.fx p{margin:0;color:var(--sand)}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 4px}
-.facts div{background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--mute);line-height:1.35}
-.facts b{display:block;color:var(--ink);font:600 16px/1.3 'Space Grotesk',sans-serif}
-.go{margin-top:auto;display:flex;align-items:center;gap:10px;font:600 17px/1 'Space Grotesk',sans-serif;color:var(--or2)}
-.go svg{transition:transform .25s}
-.feat:hover .go svg{transform:translateX(5px)}
-.next{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;border:1px dashed var(--line);border-radius:22px;padding:22px 26px;color:var(--mute)}
-.next svg{width:42px;height:46px}
-.next b{display:block;color:var(--ink);font:600 19px/1.2 'Space Grotesk',sans-serif}
-.next span{font-size:15px}
-.story{border-top:1px solid var(--line)}
-.storyHead{max-width:780px}
-.storyHead h2{font-size:clamp(38px,5vw,66px)}
-.storyHead p{font-size:clamp(19px,2vw,22px);color:var(--sand);margin:18px 0 0;line-height:1.5}
-.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(48px,7vw,90px)}
-.ch.flip .txt{order:2}
-.ch h3{font:700 clamp(26px,2.6vw,34px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0 0 14px}
-.ch h3 small{display:block;font:600 15px/1 'Space Grotesk',sans-serif;color:var(--or2);margin-bottom:12px;letter-spacing:0}
-.ch p{margin:0 0 14px;color:var(--sand)}
-.ch p:last-child{margin-bottom:0}
-.ch em{color:var(--ink);font-style:normal;font-weight:600}
-.fig{margin:0}
-.fig img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--line)}
-.fig figcaption{font-size:14px;color:var(--dim);margin-top:10px}
-.term{background:#0b0d0b;border:1px solid #23302a;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
-.term .bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid #1c2620;align-items:center}
-.term .bar i{width:11px;height:11px;border-radius:50%;background:#2b3a32}
-.term .bar span{margin-left:8px;font:500 13px/1 'JetBrains Mono',monospace;color:#6e8a7a}
-.term pre{margin:0;padding:20px 22px;font:400 15px/1.7 'JetBrains Mono',monospace;color:#9fe6b4;overflow-x:auto;white-space:pre}
-.term .c{color:#5f7a6a}.term .k{color:#ffd27a}.term .p{color:#f48a62}
-.cmp{margin-top:clamp(48px,7vw,90px)}
-.cmp h3{font:700 clamp(26px,2.6vw,34px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0 0 20px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:separate;border-spacing:0;min-width:620px}
-th,td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid var(--line);font-size:16px}
-th{font:600 17px/1.2 'Space Grotesk',sans-serif}
-thead th:nth-child(2){color:#9fe6b4}
-thead th:nth-child(3){color:var(--or2)}
-td:first-child{color:var(--dim);font-weight:600;width:22%}
-td{color:var(--sand)}
-tbody tr:hover td{background:rgba(255,255,255,.02)}
-.quote{margin-top:clamp(48px,7vw,90px);border-left:4px solid var(--or);padding:6px 0 6px clamp(20px,3vw,34px);max-width:880px}
-.quote p{font:600 clamp(24px,3vw,36px)/1.25 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0}
-.quote span{display:block;margin-top:14px;color:var(--mute);font-size:16px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;font:600 16px/1 'Space Grotesk',sans-serif;text-decoration:none;border:1px solid var(--line);color:var(--ink);transition:.2s}
-.btn.pri{background:var(--or);border-color:var(--or);color:#fff}
-.btn.pri:hover{background:var(--or2);border-color:var(--or2)}
-.btn:not(.pri):hover{border-color:var(--sand)}
-.btn svg{width:18px;height:18px}
+.meta{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h2{font:700 26px/1.1 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.yr{font:600 14px/1 'Space Grotesk',sans-serif;color:var(--or2);white-space:nowrap}
+.meta p{margin:0;color:var(--sand);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.soon{border-style:dashed;background:transparent;align-items:center;justify-content:center;text-align:center;gap:6px;padding:30px;min-height:260px;color:var(--dim)}
+.soon svg{width:64px;height:72px;margin-bottom:10px}
+.soon b{color:var(--sand);font:600 18px/1.2 'Space Grotesk',sans-serif}
+.soon span{font-size:14px}
 footer{border-top:1px solid var(--line);padding-block:34px calc(30px + env(safe-area-inset-bottom,0px))}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 footer img{height:34px;width:auto;display:block}
@@ -123,9 +75,9 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
 footer nav a{color:var(--mute);text-decoration:none}
 footer nav a:hover{color:var(--ink)}
 footer small{color:var(--dim);font-size:14px;width:100%}
-@media(max-width:900px){.feat{grid-template-columns:1fr}.screen{min-height:0;aspect-ratio:16/10}.ch{grid-template-columns:1fr}.ch.flip .txt{order:0}.hero::after{background:linear-gradient(0deg,var(--bg) 8%,rgba(18,16,14,.55) 60%,rgba(18,16,14,.35) 100%)}}
-@media(max-width:560px){.nav a span{display:none}.nav a{padding:0 12px}.logo img{height:32px}.fx{padding:24px 22px}.facts{grid-template-columns:1fr 1fr}.next{grid-template-columns:auto minmax(0,1fr)}.next>span:last-child{display:none}.hero{min-height:620px}}
-@media(prefers-reduced-motion:reduce){.live b{animation:none}.feat,.enter,.go svg{transition:none}}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.hero::after{background:linear-gradient(0deg,var(--bg) 8%,rgba(18,16,14,.55) 60%,rgba(18,16,14,.35) 100%)}}
+@media(max-width:560px){.nav a span{display:none}.nav a{padding:0 12px}.logo img{height:32px}.grid{grid-template-columns:1fr}.proj.wide{grid-column:auto}.soon{min-height:180px}.hero{min-height:440px}}
+@media(prefers-reduced-motion:reduce){.live b{animation:none}.proj{transition:none}}
 </style>
 </head>
 <body>
@@ -133,7 +85,6 @@ footer small{color:var(--dim);font-size:14px;width:100%}
 <header class="wrap top">
 <a class="logo" href="https://creatividadinformatica.cl" aria-label="Creatividad Informática"><img src="assets/brand/logo-oscuro.svg" alt="Creatividad Informática" width="118" height="40"></a>
 <nav class="nav" aria-label="Enlaces">
-<a href="#historia"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h9a3 3 0 0 1 3 3v9H7a3 3 0 0 1-3-3z" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M7 8h6M7 11h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>La historia</span></a>
 <a href="https://github.com/creatividadinformatica/lab"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Código en GitHub</span></a>
 </nav>
 </header>
@@ -142,108 +93,34 @@ footer small{color:var(--dim);font-size:14px;width:100%}
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="wrap heroIn">
 <h1>Lab<span>.</span></h1>
-<p class="lead">El rincón de <b>Creatividad Informática</b> para las ideas que hacemos por curiosidad. Sin cliente, sin plazo: solo las ganas de ver qué pasa.</p>
-<div class="count"><div><b>01</b>experimento vivo</div><div><b>2001 → 2026</b>de Prolog a la IA generativa</div><div><b>100 %</b>código abierto</div></div>
+<p class="lead">Experimentos y proyectos de <b>Creatividad Informática</b>.</p>
 </div>
 </section>
 
 <main>
-<section class="wrap sec first" aria-labelledby="exp1">
-<div class="label"><i></i>Experimento 01</div>
-<a class="feat" href="acuario/">
-<div class="screen" id="screen">
-<span class="live"><b></b>En vivo</span>
-<span class="enter">Entrar al acuario<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-</div>
-<div class="fx">
-<h2 id="exp1">Acuario de vida</h2>
-<p>Un mar que se cuida solo. Peces que heredan genes y forman especies nuevas, un islote que se llena de palmeras, ballenas de paso, eclipses y una máquina del tiempo para revisar su historia.</p>
-<div class="facts">
-<div><b>Evoluciona</b>especies con nombre propio</div>
-<div><b>Recuerda</b>tu mundo sigue sin ti</div>
-<div><b>Sorprende</b>18 descubrimientos</div>
-<div><b>Día 1000</b>mejor no te lo cuento</div>
-</div>
-<span class="go">Abrir el acuario<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<section class="wrap sec first" aria-label="Proyectos">
+<div class="grid">
+<a class="proj wide" href="acuario/">
+<div class="screen" id="screen"><span class="live"><b></b>En vivo</span></div>
+<div class="meta">
+<div class="row"><h2>Acuario de vida</h2><span class="yr">2001 → 2026</span></div>
+<p>Un ecosistema que evoluciona solo. Nació en Prolog con peces de un píxel; hoy tiene especies, islote, clima y máquina del tiempo.</p>
+<div class="tags"><span>Vida artificial</span><span>Simulación</span><span>Canvas</span></div>
 </div>
 </a>
-<div class="next"><svg viewBox="-90 -104 180 208" aria-hidden="true"><polygon points="0,-100 86.6,-50 86.6,50 0,100 -86.6,50 -86.6,-50" fill="none" stroke="#2e2924" stroke-width="6" stroke-dasharray="14 12"/><polygon points="4,-31 31,-15 4,0 -22,-15" fill="#3a3430"/><polygon points="-22,-15 4,0 4,31 -22,15" fill="#2e2924"/><polygon points="31,-15 31,15 4,31 4,0" fill="#241f1b"/></svg><div><b>Experimento 02</b><span>Todavía es un bloque gris. Pronto se enciende.</span></div><span>En preparación</span></div>
-</section>
-
-<section class="story" id="historia">
-<div class="wrap sec">
-<div class="storyHead">
-<div class="label"><i></i>La historia</div>
-<h2>Cuando un pez era un píxel</h2>
-<p>Hace más de veinte años, un estudiante programó un acuario en un computador de universidad. Este es el relato de cómo volvió a nadar.</p>
-</div>
-
-<div class="ch">
-<div class="txt">
-<h3><small>Comienzos de los 2000</small>Un mar hecho de puntos</h3>
-<p>No había librerías de gráficos a un clic ni tutoriales en video. El acuario se dibujaba punto a punto: los peces chicos eran <em>un píxel</em>, los medianos dos y los grandes cuatro. Había plancton, huevos que eclosionaban, peces que comían y peces que eran comidos.</p>
-<p>Visto hoy parece poca cosa. Pero ver a esos puntos perseguirse solos, sin que nadie les dijera a dónde ir, tenía algo de magia. Era la primera vez que el código parecía <em>estar vivo</em>.</p>
-</div>
-<figure class="fig"><img src="acuario/img/prolog-2001.png" alt="Recreación del acuario original: puntos de colores sobre fondo azul en un monitor CRT, con la consola de Prolog abajo" loading="lazy" width="1000" height="757"><figcaption>Recreación de cómo se veía: peces de 1, 2 y 4 píxeles en un monitor de tubo.</figcaption></figure>
-</div>
-
-<div class="ch flip">
-<div class="txt">
-<h3><small>El lenguaje</small>¿Qué es Prolog?</h3>
-<p>Prolog nació en 1972 en Marsella, Francia, y su nombre viene de <em>programación en lógica</em>. Casi todos los lenguajes le dicen al computador <em>cómo</em> hacer algo, paso a paso. Prolog es al revés: le describes <em>qué es verdad</em>, con hechos y reglas, y él deduce el resto.</p>
-<p>Fue tan prometedor que en los años 80 Japón lo puso en el centro de su gran proyecto de computadores de «quinta generación». Durante décadas, eso era la inteligencia artificial: razonar con reglas.</p>
-</div>
-<div class="term" role="img" aria-label="Ejemplo de regla en Prolog: un pez se come a otro si es más grande, está cerca y tiene hambre">
-<div class="bar"><i></i><i></i><i></i><span>acuario.pl</span></div>
-<pre><span class="c">% Un pez se come a otro si es más grande,</span>
-<span class="c">% lo tiene cerca y tiene hambre.</span>
-<span class="k">come</span>(Pez, Presa) <span class="p">:-</span>
-    tamano(Pez, T1), tamano(Presa, T2),
-    T1 <span class="p">&gt;</span> T2,
-    cerca(Pez, Presa),
-    hambre(Pez, alta).
-
-<span class="c">?- come(tiburon, X).</span>
-X = jurel<span class="p">.</span></pre>
-</div>
-</div>
-
-<div class="cmp">
-<h3>Dos maneras de hacer inteligencia artificial</h3>
-<div class="scroll">
-<table>
-<thead><tr><th></th><th>IA clásica · Prolog</th><th>IA generativa · hoy</th></tr></thead>
-<tbody>
-<tr><td>Cómo «piensa»</td><td>Sigue reglas que alguien escribió una por una.</td><td>Aprendió patrones de una enorme cantidad de texto y código.</td></tr>
-<tr><td>Quién hace el trabajo</td><td>El programador piensa y escribe cada regla.</td><td>Se conversa en lenguaje natural y la IA propone el código.</td></tr>
-<tr><td>Cómo se construye</td><td>Línea por línea, probando y corrigiendo.</td><td>Se pide, se mira el resultado y se ajusta.</td></tr>
-<tr><td>Se puede explicar</td><td>Sí: cada decisión sale de una regla visible.</td><td>Cuesta más: por eso hay que revisar lo que hace.</td></tr>
-<tr><td>En este acuario</td><td>Puntos que comen, nacen y mueren.</td><td>Especies que evolucionan, un islote, clima, visitantes y una máquina del tiempo.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-
-<div class="quote"><p>Ninguna sardina sabe que forma un cardumen. Ningún tiburón planea la caída de una población. Simplemente ocurre.</p><span>Esa idea, que reglas simples crean comportamientos complejos, es lo único que no cambió en veinte años.</span></div>
-
-<div class="ch">
-<div class="txt">
-<h3><small>Diciembre de 2026</small>Reconstruido en una tarde de conversación</h3>
-<p>Volvimos al acuario conversando con Claude, la IA de Anthropic. Sin abrir un editor de dibujo: se describía la idea, se miraba el resultado y se pedía el siguiente ajuste. Primero el acuario, luego la evolución, después el islote y la máquina del tiempo.</p>
-<p>En el camino aparecieron cosas que nadie había pedido al principio: delfines que cazan en manada, un buzo que saca fotos, una luna con sus fases reales y, cerca del día 1000, una visita que <em>no viene de este mar</em>.</p>
-<p>El acuario de píxeles era la semilla. Este es el árbol.</p>
-<div class="cta"><a class="btn pri" href="acuario/">Abrir el acuario<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn" href="https://github.com/creatividadinformatica/lab">Ver el código</a></div>
-</div>
-<figure class="fig"><img src="acuario/img/claude-2026.jpg" alt="El acuario actual de noche: ballena jorobada, tiburones y plancton brillante junto a un islote con palmeras" loading="lazy" width="1800" height="1005"><figcaption>El mismo acuario, 2026: de noche, con una ballena jorobada de paso.</figcaption></figure>
+<div class="proj soon">
+<svg viewBox="-90 -104 180 208" aria-hidden="true"><polygon points="0,-100 86.6,-50 86.6,50 0,100 -86.6,50 -86.6,-50" fill="none" stroke="#3a332d" stroke-width="5" stroke-dasharray="14 12"/><polygon points="4,-31 31,-15 4,0 -22,-15" fill="#3a3430"/><polygon points="-22,-15 4,0 4,31 -22,15" fill="#2e2924"/><polygon points="31,-15 31,15 4,31 4,0" fill="#241f1b"/></svg>
+<b>Próximo proyecto</b><span>En preparación</span>
 </div>
 </div>
 </section>
+
 </main>
 
 <footer>
 <div class="wrap">
 <a href="https://creatividadinformatica.cl"><img src="assets/brand/logo-oscuro.svg" alt="Creatividad Informática" width="100" height="34"></a>
-<nav aria-label="Pie de página"><a href="https://creatividadinformatica.cl">creatividadinformatica.cl</a><a href="https://github.com/creatividadinformatica/lab">GitHub</a><a href="#historia">La historia</a></nav>
+<nav aria-label="Pie de página"><a href="https://creatividadinformatica.cl">creatividadinformatica.cl</a><a href="https://github.com/creatividadinformatica/lab">GitHub</a></nav>
 <small>© 2026 Creatividad Informática · Código abierto con licencia MIT</small>
 </div>
 </footer>
