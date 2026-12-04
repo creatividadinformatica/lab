@@ -10,7 +10,7 @@ Sitio: **https://lab.creatividadinformatica.cl**
 
 Un ecosistema de vida artificial que vive y evoluciona solo.
 
-**La historia.** En 2001, como proyecto universitario, programé en Prolog un acuario: un pez era un píxel, los más grandes eran 2 y 4 píxeles; nacían de huevos, comían plancton o se comían entre ellos. Era inteligencia artificial clásica: reglas lógicas que cada criatura seguía.
+**La historia.** A comienzos de los 2000, como proyecto universitario, programé en Prolog un acuario: un pez era un píxel, los más grandes eran 2 y 4 píxeles; nacían de huevos, comían plancton o se comían entre ellos. Era inteligencia artificial clásica: reglas lógicas que cada criatura seguía. La historia completa está en [lab.creatividadinformatica.cl](https://lab.creatividadinformatica.cl/#historia).
 
 25 años después lo reconstruimos conversando con Claude, una IA generativa, fase por fase.
 
@@ -28,7 +28,7 @@ Un ecosistema de vida artificial que vive y evoluciona solo.
 - **Sonidos** sintetizados en el navegador, sin archivos de audio.
 - El mundo se guarda en el navegador y sigue vivo mientras no estás.
 
-**Tecnología.** Una sola página HTML con JavaScript y Canvas 2D, sin dependencias ni compilación. Simulación determinista con semilla: `/acuario/?semilla=12345` inicia un mundo con ese comienzo.
+**Tecnología.** Una sola página HTML con JavaScript y Canvas 2D, sin dependencias ni compilación. Simulación determinista con semilla: `/acuario/?semilla=12345` inicia un mundo con ese comienzo, y `/acuario/?vista` muestra un mundo de demostración sin interfaz (lo usa la landing). Atajos: `#bote` y `#ovni`.
 
 ## Estructura
 
