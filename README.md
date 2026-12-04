@@ -12,7 +12,7 @@ Un ecosistema de vida artificial que vive y evoluciona solo.
 
 A comienzos de los 2000, en la universidad, programé en Prolog un acuario: cada pez era un píxel, los más grandes eran 2 y 4 píxeles; nacían de huevos, comían plancton o se comían entre ellos. Era inteligencia artificial clásica: reglas lógicas que escribí a mano, una por una.
 
-En 2026 lo reconstruí conversando con Claude, una IA generativa, fase por fase.
+En 2026 lo reconstruí conversando con una IA generativa, fase por fase.
 
 **Qué tiene hoy**
 
