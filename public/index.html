@@ -61,7 +61,7 @@ h1 span{color:var(--or)}
 h2{font:600 clamp(34px,4vw,54px)/1.05 Manrope,sans-serif;letter-spacing:-.03em;margin:0}
 .span{display:flex;align-items:center;gap:14px;margin:16px 0 26px;font:500 13px/1 'JetBrains Mono',monospace;color:var(--mist)}
 .span i{flex:0 1 160px;height:1px;background:linear-gradient(90deg,var(--grn),var(--or2))}
-.span b{color:var(--grn);font-weight:500}.span em{font-style:normal;color:var(--or2)}
+.span b{color:var(--grn);font-weight:500;white-space:nowrap}.span em{white-space:nowrap}.span em{font-style:normal;color:var(--or2)}
 .ba{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#0a3b5c url(acuario/img/ahora.jpg) center/cover;user-select:none;touch-action:pan-y;box-shadow:0 40px 90px -50px rgba(0,0,0,.9),0 0 0 1px var(--line)}
 .ba iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
 .ba iframe.on{opacity:1}
@@ -74,6 +74,9 @@ h2{font:600 clamp(34px,4vw,54px)/1.05 Manrope,sans-serif;letter-spacing:-.03em;m
 .baTag.l{left:14px;color:var(--grn)}.baTag.r{right:14px;color:var(--or2);font:500 12px/1 'JetBrains Mono',monospace;padding:7px 10px}
 #baR{position:absolute;z-index:4;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .ba:has(#baR:focus-visible){outline:2px solid var(--or);outline-offset:4px}
+.live{position:relative;display:block;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#3a2616 url(colonia/og.jpg) center/cover;box-shadow:0 40px 90px -50px rgba(0,0,0,.9),0 0 0 1px var(--line)}
+.live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity 1.2s}.live iframe.on{opacity:1}
+.live:focus-visible{outline:2px solid var(--or);outline-offset:4px}
 .txt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,64px);margin-top:34px}
 .txt p{margin:0 0 16px;color:var(--txt)}
 .txt p:last-child{margin:0}
@@ -148,9 +151,30 @@ footer a{text-decoration:none}footer nav a:hover{color:var(--ink)}
 </div>
 </article>
 
+<article class="proj" aria-labelledby="p2">
+<span class="node on"></span>
+<p class="kicker">02 · EN VIVO</p>
+<h2 id="p2">Colonia</h2>
+<div class="span"><b>4 especies</b><i></i><em>4 estaciones</em></div>
+<a class="live" id="live2" href="colonia/" target="_blank" rel="noopener" aria-label="Entrar a Colonia"><span class="baTag r">● en vivo</span></a>
+<div class="txt">
+<div>
+<p>Un hormiguero en corte que vive solo. Dos colonias de hormigas, negras y rojas, cavan túneles, recolectan y se declaran la guerra. Arriba, una colmena poliniza las flores, un avispero caza y las arañas tejen sus telas. Pasan las estaciones: llueve, se inundan los túneles, nieva, y en primavera las reinas vuelan a fundar colonias nuevas.</p>
+<p>Puedes dejar azúcar y ver cómo, en un rato, llegan decenas de hormigas siguiendo el rastro; poner una ramita de puente sobre un charco o seguir a una sola hormiga y leer su diario.</p>
+</div>
+<div>
+<dl class="vs">
+<div><dt>EMERGENCIA</dt><dd>Ninguna hormiga sabe dónde está la comida. Cada una deja feromona al volver; el camino más usado se refuerza y el orden aparece solo.</dd></div>
+<div><dt>IA INSPIRADA</dt><dd>El mismo truco inspira un algoritmo real, la optimización por colonia de hormigas, que se usa para rutas de reparto y redes.</dd></div>
+</dl>
+<div class="acts"><a class="btn" href="colonia/" target="_blank" rel="noopener">Entrar a la colonia<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lnk" href="https://github.com/creatividadinformatica/lab/tree/main/public/colonia" target="_blank" rel="noopener">ver código ↗</a></div>
+</div>
+</div>
+</article>
+
 <article class="soon">
 <span class="node soon"></span>
-<p>02 · SIGUIENTE<span>_</span></p>
+<p>03 · SIGUIENTE<span>_</span></p>
 </article>
 </div>
 </main>
@@ -190,6 +214,7 @@ const baR=document.getElementById('baR'),baTop=document.getElementById('baTop'),
 const setBA=v=>{baTop.style.clipPath='inset(0 '+(100-v)+'% 0 0)';baLine.style.left=v+'%'};baR.addEventListener('input',()=>setBA(+baR.value));setBA(50);
 const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const f=document.createElement('iframe');f.src='acuario/?vista';f.title='Vista en vivo del acuario';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.onload=()=>setTimeout(()=>f.classList.add('on'),400);ba.prepend(f)}},{rootMargin:'200px'});
 io.observe(ba);
+const lv=document.getElementById('live2'),io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();const f=document.createElement('iframe');f.src='colonia/?vista';f.title='Vista en vivo de Colonia';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.onload=()=>setTimeout(()=>f.classList.add('on'),600);lv.prepend(f)}},{rootMargin:'200px'});io2.observe(lv);
 }
 </script>
 </body>

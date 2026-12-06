@@ -30,6 +30,24 @@ En 2026 lo reconstruí conversando con una IA generativa, fase por fase.
 
 **Tecnología.** Una sola página HTML con JavaScript y Canvas 2D, sin dependencias ni compilación. Cada mundo nace de una semilla: `/acuario/?semilla=12345` inicia un mundo con ese comienzo.
 
+## 02 · Colonia
+
+![Colonia](public/colonia/og.jpg)
+
+Un hormiguero en corte que vive solo. Lo construí conversando con una IA generativa, fase por fase.
+
+**Qué tiene**
+
+- **Hormigas**: dos colonias, negras y rojas, con reina, obreras y soldados. Cavan túneles de verdad, recolectan siguiendo rastros de feromonas, reclutan compañeras cuando encuentran algo dulce y se atacan en columnas.
+- **Abejas**: polinizan las flores (solo las flores polinizadas dan semillas y brotes), bailan para avisar dónde hay néctar, enjambran y forman una bola de calor contra las avispas.
+- **Avispas, arañas, pulgones, mariquitas y lombrices**: cazadoras, tejedoras, ganado de las hormigas y la vida bajo tierra.
+- **Estaciones y clima**: lluvia que borra los rastros, tormentas que inundan túneles, olas de calor, nieve e invierno.
+- **Evolución**: cada reina hereda los genes de su madre con mutaciones (tamaño, mandíbulas, color, agresividad) y nacen linajes con nombre propio.
+- **Para jugar**: azúcar, miel, regar, sembrar y ramitas de puente sobre los charcos; seguir a cualquier criatura con su diario; protagonista del día, rarezas, hitos, sonido y máquina del tiempo.
+- El mundo se guarda en el navegador y sigue vivo mientras no estás.
+
+`/colonia/?semilla=12345` inicia una pradera con ese comienzo.
+
 ## Estructura
 
 ```
@@ -37,6 +55,7 @@ public/            raíz del sitio
   index.html       portada del Lab
   assets/          marca e imágenes de la portada
   acuario/         proyecto 01
+  colonia/         proyecto 02
 ```
 
 Para agregar un proyecto: una carpeta nueva en `public/` y su bloque en `public/index.html`.
