@@ -122,6 +122,7 @@ ol.log li.hito span{color:#ffd98a}ol.log li.rare span{color:#dcc6ff}ol.log li.he
 .abox ul{margin:10px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14px;max-height:40vh;overflow:auto}
 .abox button{margin-top:12px;background:var(--acc);color:#2a1a05;border-color:var(--acc);width:100%}
 .app.nopanel .panel{display:none}
+.seedB{min-height:30px;padding:0 10px;font-size:12.5px;margin-left:6px;vertical-align:middle;border-radius:9px}
 .sub a,.tl{color:var(--ink);text-decoration:none;font-weight:700}.sub a:hover,.tl:hover{color:var(--acc)}
 .pv header,.pv .panel,.pv .tm,.pv .clock,.pv .hint,.pv .news,.pv .card,.pv .heroChip,.pv .pastTag,.pv .away{display:none!important}
 .pv .stage{position:fixed!important;inset:0;width:100%!important;height:100%!important;margin:0!important;border-radius:0;box-shadow:none;aspect-ratio:auto!important;max-height:none;cursor:default}
@@ -173,7 +174,7 @@ header{grid-column:1/-1}
 </div>
 
 <div class="panel" id="panel">
-<section><h2>Pradera</h2><div class="cols" id="cols"></div>
+<section><h2>Pradera <span class="cnt" id="seedTxt"></span> <button class="seedB" id="shareSeed">Copiar enlace de esta pradera</button></h2><div class="cols" id="cols"></div>
 <p class="note">Las recolectoras dejan un rastro de feromonas al volver con comida; las demás lo siguen y el camino se refuerza. Nadie las dirige: el orden aparece solo. Las abejas llevan polen de flor en flor; solo las flores polinizadas dan semillas y brotes nuevos. Cada estación dura 8 días: en invierno todo se detiene y vive de lo que guardó.</p></section>
 <section><h2>Linajes</h2><div id="lines"></div><p class="note">Cada reina nueva hereda los genes de su madre con pequeñas mutaciones: tamaño, mandíbulas, color, agresividad. Las colonias que sobreviven transmiten sus rasgos; las que mueren son reemplazadas por reinas de otras praderas.</p></section>
 <section><h2>Hitos <span class="cnt" id="hiN"></span></h2><div class="hitos" id="hitos"></div></section>
@@ -1067,7 +1068,7 @@ function ui(){const t=S.t,h=(t%DAY)/DAY*24,hh=Math.floor(h),mm=Math.floor((h-hh)
 const dS=Math.floor((t/DAY)%SEASON)+1;document.getElementById('wx').textContent=SN[S.season]+' '+dS+'/'+SEASON+' · '+WXN[S.wx.k]+' · '+Math.round(S.temp)+' °C';
 document.getElementById('cols').innerHTML=S.colonies.map(col=>{const n=colCounts(col.id),P=PAL[col.id],q=S.ants.some(a=>a.k===col.id&&a.caste==='q'),st=col.founding?'fundándose':!col.alive?'desaparecida':q?'reina viva':'sin reina';
 return '<div class="col"><div class="hd"><b><i style="background:'+P.ui+'"></i>'+P.name+'</b><span class="'+(q||col.founding?'':'dead')+'">'+st+'</span></div><div class="figs"><div><b>'+n.w+'</b>obreras</div><div><b>'+n.s+'</b>soldados</div><div><b>'+col.brood.length+'</b>crías</div><div><b>'+Math.floor(col.food)+'</b>comida</div></div><div class="bar"><i style="width:'+Math.min(100,(n.w+n.s)/1.5)+'%;background:'+P.ui+'"></i></div><div class="genes"><span>linaje <b>'+(col.lin?col.lin.name:'')+'</b></span><span>tamaño <b>'+Math.round((col.genes.size||1)*100)+'%</b></span><span>mandíbulas <b>'+Math.round((col.genes.mand||1)*100)+'%</b></span><span>agresividad <b>'+Math.round(col.genes.agg*100)+'%</b></span><span>soldados <b>'+Math.round(col.genes.sold*100)+'%</b></span><span>bajas <b>'+col.lost+'</b></span><span>generación <b>'+col.gen+'</b></span></div></div>'}).join('')+flyCards();
-tmUI();hitosUI();heroUI();linesUI();
+tmUI();hitosUI();heroUI();linesUI();document.getElementById('seedTxt').textContent='semilla '+S.seed;
 if(sel)fillCard(sel)}
 function smallCard(){const ap=S.flowers.reduce((a,f)=>a+(f.wilt?0:f.aph||0),0),tend=S.ants.filter(a=>a.milk>0||(a.carry&&a.carry.c==='#d8eaa0')).length;return '<div class="col"><div class="hd"><b><i style="background:#8ccf5a"></i>Los pequeños</b><span>'+(tend?tend+' hormigas ordeñando':S.worms.some(w=>w.state==='surf')?'lombrices afuera':'')+'</span></div><div class="figs"><div><b>'+ap+'</b>pulgones</div><div><b>'+S.lady.length+'</b>mariquitas</div><div><b>'+S.worms.length+'</b>lombrices</div><div><b>'+S.flowers.filter(f=>f.aph&&!f.wilt).length+'</b>flores con pulgón</div></div></div>'}
 function spiderCard(){const sp=S.spiders,k=sp.reduce((a,s)=>a+s.kills,0);return '<div class="col"><div class="hd"><b><i style="background:#e6c25a"></i>Arañas</b><span>'+(sp.length?(sp.some(s=>s.state==='build')?'tejiendo':'al acecho'):S.sacs.length?'huevos invernando':'ninguna')+'</span></div><div class="figs"><div><b>'+sp.length+'</b>arañas</div><div><b>'+sp.filter(s=>s.web>.5).length+'</b>telas</div><div><b>'+S.stuck.length+'</b>en la tela</div><div><b>'+S.sacs.length+'</b>sacos</div></div></div>'}
@@ -1081,6 +1082,7 @@ if(S){Z=Math.min(w/S.W,h/S.H);OX=(w-S.W*Z)/2;OY=(h-S.H*Z)/2;buildSoil()}}
 document.getElementById('heroB').onclick=e=>{e.stopPropagation();const h=S.hero&&findAny(S.hero.id);if(!h)return;if(CAM.on)follow(false);sel=h;fillCard(h);follow(true)};
 document.querySelectorAll('.tools button').forEach(b=>b.onclick=()=>{TOOL=b.dataset.t;document.querySelectorAll('.tools button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 document.getElementById('cx').onclick=e=>{e.stopPropagation();sel=null;closeCard()};document.getElementById('cF').onclick=e=>{e.stopPropagation();if(sel)follow(!CAM.on)};
+document.getElementById('shareSeed').onclick=async e=>{const b=e.currentTarget,url=location.origin+location.pathname+'?semilla='+S.seed;try{await navigator.clipboard.writeText(url);b.textContent='¡Enlace copiado!'}catch(err){b.textContent=url}setTimeout(()=>b.textContent='Copiar enlace de esta pradera',4000)};
 const play=document.getElementById('play');play.onclick=()=>{if(TL.mode!=='live'){if(paused){TL.mode='replay';paused=false}else paused=true}else paused=!paused;syncPlay()};
 const tmR=document.getElementById('tmR');tmR.addEventListener('input',()=>travel(+tmR.value));tmR.addEventListener('change',()=>{if(TL.mode!=='live'){TL.mode='replay';paused=false;syncPlay()}});
 document.getElementById('tmPlay').onclick=()=>{if(TL.mode==='live')return;if(paused){TL.mode='replay';paused=false}else paused=true;syncPlay()};document.getElementById('tmLive').onclick=goLive;
