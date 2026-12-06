@@ -1095,7 +1095,12 @@ function heroUI(){const h=heroOf();heroChip.hidden=!h;if(h){heroChip.textContent
 const TL={snaps:[],inputs:[],mode:'live',live:null,ii:0,wasPaused:false};
 const stageEl=document.getElementById('stage'),tmEl=document.getElementById('tm'),tmR=document.getElementById('tmR'),tmLbl=document.getElementById('tmLbl'),tmLive=document.getElementById('tmLive'),pastTag=document.getElementById('pastTag');
 function cloneS(){const sel=S.sel;S.sel=null;const c=structuredClone(S);S.sel=sel;return c}
-function pushSnap(){TL.snaps.push({t:S.t,rs:RS,W,H,s:cloneS()});if(TL.snaps.length>160){const keep=[TL.snaps[0]];for(let i=1;i<TL.snaps.length;i++)if(i>TL.snaps.length-60||i%2===0)keep.push(TL.snaps[i]);TL.snaps=keep}}
+const TMDB={p:null};function tmdb(){if(TMDB.p)return TMDB.p;TMDB.p=new Promise((res,rej)=>{try{const r=indexedDB.open('acuario-tm',1);r.onupgradeneeded=()=>r.result.createObjectStore('snaps');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return TMDB.p}
+function tmPut(sn){if(PV)return;tmdb().then(db=>{db.transaction('snaps','readwrite').objectStore('snaps').put(sn,sn.t)}).catch(()=>{})}
+function tmDel(ts){if(PV||!ts.length)return;tmdb().then(db=>{const st=db.transaction('snaps','readwrite').objectStore('snaps');for(const t of ts)st.delete(t)}).catch(()=>{})}
+function tmClear(){if(PV)return;tmdb().then(db=>{db.transaction('snaps','readwrite').objectStore('snaps').clear()}).catch(()=>{})}
+function tmLoad(){if(PV)return;const seed=S.seed,maxT=S.t;tmdb().then(db=>new Promise(r=>{const q=db.transaction('snaps').objectStore('snaps').getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])})).then(list=>{list=list.filter(x=>x&&x.seed===seed&&x.t<=maxT).sort((a,b)=>a.t-b.t);if(!list.length||S.seed!==seed)return;const last=list[list.length-1].t;TL.snaps=list.concat(TL.snaps.filter(x=>x.t>last));lastMk='';if(typeof tmUI==='function')tmUI()}).catch(()=>{})}
+function pushSnap(){const sn={t:S.t,rs:RS,W,H,seed:S.seed,s:cloneS()};TL.snaps.push(sn);tmPut(sn);if(TL.snaps.length>160){const keep=[TL.snaps[0]],drop=[];for(let i=1;i<TL.snaps.length;i++){if(i>TL.snaps.length-60||i%2===0)keep.push(TL.snaps[i]);else drop.push(TL.snaps[i].t)}TL.snaps=keep;tmDel(drop)}}
 function restore(sn){albKey='';CAM.target=null;S=structuredClone(sn.s);RS=sn.rs;S.sel=null;fixS();geom();rescaleS(W/sn.W,H/sn.H);closeCard();buildBg();renderLog();TL.ii=TL.inputs.findIndex(q=>q.t>=S.t);if(TL.ii<0)TL.ii=TL.inputs.length}
 function food(x,y){for(let i=0;i<20;i++)spawnPla(cl(x+rr(-12,12),1,W-1),y+rr(-9,9));S.rip.push({x,y,r:3,a:.8})}
 function applyInputs(){while(TL.ii<TL.inputs.length&&TL.inputs[TL.ii].t<=S.t){const q=TL.inputs[TL.ii++];if(q.t===S.t)food(q.x,q.y)}}
@@ -1126,7 +1131,7 @@ function strip(k,v){return k==='tgt'||k==='nest'||k==='sel'?undefined:v}
 function saveWorld(){if(TL.mode!=='live'||PV)return;try{localStorage.setItem('acu-world',JSON.stringify({v:4,rs:RS,real:Date.now(),W,H,s:S},strip))}catch(e){}}
 function loadWorld(){let d;try{d=JSON.parse(localStorage.getItem('acu-world')||'null')}catch(e){return false}
 if(!d||d.v!==4||!d.s||!d.s.fish)return false;S=d.s;RS=d.rs;S.sel=null;fixS();geom();rescaleS(W/d.W,H/d.H);buildBg();renderLog();document.getElementById('seedTxt').textContent='semilla '+S.seed;
-const away=Math.min(15,(Date.now()-d.real)/25000);if(away>=.3)catchUp(away);else pushSnap();return true}
+const away=Math.min(15,(Date.now()-d.real)/25000);tmLoad();if(away>=.3)catchUp(away);else pushSnap();return true}
 function catchUp(days){CATCH=true;const box=document.getElementById('away'),total=Math.round(days*DAY),before=S.log.length,startDay=dayOf(S.t);let done=0;paused=true;box.hidden=false;
 document.getElementById('awayT').textContent='Mientras no estabas…';document.getElementById('awayP').textContent='Tu mundo siguió vivo. Avanzando '+(days<1?'unas horas':Math.round(days)+(Math.round(days)===1?' día':' días'))+'…';
 const run=()=>{const n=Math.min(1500,total-done);for(let i=0;i<n;i++){step();if(S.t%DAY===DAY/2)pushSnap()}done+=n;document.getElementById('awayBar').style.width=(done/total*100)+'%';
@@ -1144,7 +1149,7 @@ play.onclick=()=>{if(TL.mode==='past'&&paused){TL.mode='replay';paused=false}els
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 const rs=document.getElementById('reset');let rsT=0;
 rs.onclick=()=>{if(!rs.classList.contains('warn')){rs.classList.add('warn');rs.textContent='¿Seguro? Toca otra vez';clearTimeout(rsT);rsT=setTimeout(()=>{rs.classList.remove('warn');rs.textContent='Nuevo mundo'},3000);return}
-clearTimeout(rsT);rs.classList.remove('warn');rs.textContent='Nuevo mundo';albKey='';CAM.target=null;TL.snaps=[];TL.inputs=[];TL.live=null;TL.mode='live';newWorld(1+Math.floor(Math.random()*99999));pushSnap();syncPlay();saveWorld();ui()};
+clearTimeout(rsT);rs.classList.remove('warn');rs.textContent='Nuevo mundo';albKey='';CAM.target=null;TL.snaps=[];TL.inputs=[];TL.live=null;TL.mode='live';newWorld(1+Math.floor(Math.random()*99999));tmClear();pushSnap();syncPlay();saveWorld();ui()};
 cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=((e.clientX-r.left)/Z-W/2)/CAM.z+CAM.x,y=((e.clientY-r.top)/Z-H/2)/CAM.z+CAM.y;
 document.getElementById('hint').style.opacity=0;
 let best=null,bd=1e9;for(const f of S.fish){const d=Math.hypot(f.x-x,f.y-y)-bodyL(f);if(d<bd){bd=d;best=f}}
