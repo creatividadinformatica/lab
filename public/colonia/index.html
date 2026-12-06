@@ -76,6 +76,7 @@ h2{font:600 18px/1.2 Fredoka,system-ui,sans-serif;margin:0 0 8px}
 .genes b{color:var(--ink)}
 .note{color:var(--mute);font-size:13px;margin:6px 0 0}
 ol.log{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:320px;overflow:auto}
+ol.log .dayB{all:unset;color:var(--acc);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;align-self:start}ol.log .dayB:hover{text-decoration-style:solid}ol.log .dayB:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
 ol.log li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid #2a2018;font-size:15px}
 ol.log b{color:var(--acc);white-space:nowrap;font-variant-numeric:tabular-nums}
 ol.log li.war span{color:#ffb4a4}
@@ -1039,7 +1040,8 @@ if(S.flash>0){ctx.fillStyle='rgba(235,240,255,'+(S.flash/8*.55)+')';ctx.fillRect
 
 /* ---------- ui ---------- */
 function log(txt,cls){S.log.unshift({d:dayOf(S.t),txt,cls});if(S.log.length>150)S.log.pop();renderLog();if(cls)headline(txt,cls)}
-function renderLog(){const ol=document.getElementById('log');ol.textContent='';for(const l of S.log){const li=document.createElement('li');if(l.cls)li.className=l.cls;const b=document.createElement('b');b.textContent='Día '+l.d;const s=document.createElement('span');s.textContent=l.txt;li.append(b,s);ol.append(li)}}
+function renderLog(){const ol=document.getElementById('log');ol.textContent='';for(const l of S.log){const li=document.createElement('li');if(l.cls)li.className=l.cls;const b=document.createElement('button');b.className='dayB';b.dataset.d=l.d;b.title='Ver este día en la máquina del tiempo';b.textContent='Día '+l.d;const s=document.createElement('span');s.textContent=l.txt;li.append(b,s);ol.append(li)}}
+document.getElementById('log').addEventListener('click',e=>{const b=e.target.closest('.dayB');if(!b)return;const d=+b.dataset.d,pt=TL.live?TL.live.t:S.t;if(TL.mode==='live'&&d>=dayOf(pt))return;travel(d);if(TL.mode!=='live'){TL.mode='replay';paused=false;syncPlay()}const st=document.getElementById('stage');if(st.getBoundingClientRect().top<0||st.getBoundingClientRect().bottom>innerHeight)st.scrollIntoView({behavior:'smooth',block:'start'})});
 let NQ=[],NB=false;function headline(txt,cls){if(TL.mode!=='live'||CATCH)return;if(NQ.length>2)NQ.shift();NQ.push({txt,cls,d:dayOf(S.t)});if(!NB)nextNews()}
 function nextNews(){const it=NQ.shift(),el=document.getElementById('news');if(!it){NB=false;return}NB=true;el.style.borderLeftColor=it.cls==='war'?'#e0583a':it.cls==='hito'?'#f2b54a':it.cls==='rare'?'#c9a2ff':it.cls==='hero'?'#8fc6ff':'#9ccf6a';document.getElementById('newsK').textContent=({war:'Conflicto',hito:'Hito',rare:'Rareza',hero:'Protagonista'}[it.cls]||'La pradera')+' · día '+it.d;document.getElementById('newsT').textContent=it.txt;requestAnimationFrame(()=>el.classList.add('on'));setTimeout(()=>{el.classList.remove('on');setTimeout(nextNews,600)},5000)}
 const ROLE={forage:'recolectora',dig:'excavadora',nurse:'niñera',guard:'guardia',queen:'reina'};

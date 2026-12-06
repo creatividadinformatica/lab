@@ -185,6 +185,7 @@ h2{font:600 18px/1.2 Fredoka,system-ui,sans-serif;margin:0 0 8px}
 .chart canvas{position:absolute;inset:0;width:100%;height:100%}
 .note{color:var(--mute);font-size:13px;margin:6px 0 0}
 ol.log{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:300px;overflow:auto}
+ol.log .dayB{all:unset;color:var(--acc);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;align-self:start}ol.log .dayB:hover{text-decoration-style:solid}ol.log .dayB:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
 ol.log li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid #11283e;font-size:15px}
 ol.log li.evo span{color:#bff5df}
 ol.log li.land span{color:#ffe3a3}
@@ -375,7 +376,8 @@ closeCard();buildBg();
 function count(){const c={sar:0,jur:0,tib:0,can:0,eggs:{sar:0,jur:0,tib:0,can:0}};for(const f of S.fish)if(!f.dead)c[f.sp]++;for(const e of S.eggs)c.eggs[e.sp]++;return c}
 function dayOf(t){return Math.floor(t/DAY)+1}
 function log(txt,cls){S.log.unshift({d:dayOf(S.t),txt,cls});if(S.log.length>300)S.log.pop();renderLog();if(cls&&cls!=='land'||/primer|primera|cocoteros|Llegan los primeros/.test(txt))headline(txt,cls)}
-function renderLog(){const ol=document.getElementById('log');ol.textContent='';for(const l of S.log){const li=document.createElement('li');if(l.cls)li.className=l.cls===true?'evo':l.cls;const b=document.createElement('b');b.textContent='Día '+l.d;const s=document.createElement('span');s.textContent=l.txt;li.append(b,s);ol.append(li)}}
+function renderLog(){const ol=document.getElementById('log');ol.textContent='';for(const l of S.log){const li=document.createElement('li');if(l.cls)li.className=l.cls===true?'evo':l.cls;const b=document.createElement('button');b.className='dayB';b.dataset.d=l.d;b.title='Ver este día en la máquina del tiempo';b.textContent='Día '+l.d;const s=document.createElement('span');s.textContent=l.txt;li.append(b,s);ol.append(li)}}
+document.getElementById('log').addEventListener('click',e=>{const b=e.target.closest('.dayB');if(!b)return;const d=+b.dataset.d,pt=TL.live?TL.live.t:S.t;if(TL.mode==='live'&&d>=dayOf(pt))return;travel(d);if(TL.mode!=='live'){TL.mode='replay';paused=false;syncPlay()}const st=document.getElementById('stage');if(st.getBoundingClientRect().top<0||st.getBoundingClientRect().bottom>innerHeight)st.scrollIntoView({behavior:'smooth',block:'start'})});
 
 function resize(){
 const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
