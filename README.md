@@ -10,11 +10,9 @@ Sitio: **https://lab.creatividadinformatica.cl**
 
 *Un mar que evoluciona solo.*
 
-Un ecosistema de vida artificial que vive y evoluciona solo.
+Hace 25 años programé en Prolog un acuario donde cada pez era un píxel que seguía reglas. Hoy ese mismo mundo evoluciona y aprende: cada pez tiene un pequeño cerebro de neuronas que hereda de su madre con mutaciones. Los que deciden mejor cuándo huir, comer o cazar sobreviven, y generación tras generación la especie aprende. Además, cada uno gana experiencia y recuerda dónde comió y dónde lo atacaron. Con los días nacen especies que nadie diseñó.
 
-A comienzos de los 2000, en la universidad, programé en Prolog un acuario: cada pez era un píxel, los más grandes eran 2 y 4 píxeles; nacían de huevos, comían plancton o se comían entre ellos. Era inteligencia artificial clásica: reglas lógicas que escribí a mano, una por una.
-
-En 2026 lo reconstruí conversando con una IA generativa, fase por fase.
+La versión original era inteligencia artificial clásica: reglas lógicas que escribí a mano, una por una. En 2026 la reconstruí conversando con una IA generativa, fase por fase.
 
 **Qué tiene hoy**
 
@@ -39,7 +37,9 @@ En 2026 lo reconstruí conversando con una IA generativa, fase por fase.
 
 ![Antópolis](public/antopolis/og.jpg)
 
-Un hormiguero en corte que vive solo. Lo construí conversando con una IA generativa, fase por fase.
+Ninguna hormiga sabe dónde está la comida ni cuál es el mejor camino, pero la colonia sí lo descubre. Cada una deja un rastro al volver, los caminos útiles se refuerzan y el orden aparece solo: túneles, guerras, alianzas con pulgones y reinas que heredan rasgos a sus hijas. Y aprenden: las veteranas trabajan y pelean mejor, recuerdan dónde hay comida y dónde las atacaron, y cada colonia hereda un pequeño cerebro de neuronas que evoluciona con cada reina.
+
+La construí conversando con una IA generativa, fase por fase.
 
 **Qué tiene**
 
