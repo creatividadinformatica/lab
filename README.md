@@ -23,17 +23,7 @@ En mi juventud programé en Prolog un acuario donde cada pez era un píxel que s
 
 Ninguna hormiga sabe dónde está la comida ni cuál es el mejor camino, pero la colonia sí lo descubre. Cada una deja un rastro al volver, los caminos útiles se refuerzan y el orden aparece solo. Y aprenden: las veteranas trabajan y pelean mejor, recuerdan, y cada colonia hereda un pequeño cerebro de neuronas que evoluciona con cada reina.
 
-## Este repositorio
-
-Aquí vive el sitio del Lab: la portada y una copia publicada de cada proyecto. El código y la historia de cada experimento están en su propio repositorio.
-
-```
-public/            raíz del sitio
-  index.html       portada del Lab
-  assets/          marca e imágenes de la portada
-  aquarius/        proyecto 01 (copia publicada)
-  antopolis/       proyecto 02 (copia publicada)
-```
+El código de cada experimento vive en su propio repositorio, enlazado en la tabla de arriba.
 
 ## Licencia
 
