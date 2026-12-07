@@ -653,7 +653,7 @@ ctx.fillStyle='#0b1a28';ctx.beginPath();ctx.arc(L*.67,-L*.02,.5,0,7);ctx.fill();
 const ALB=[['v:dol','Manada de delfines','vis'],['v:whale','Ballena jorobada','vis'],['v:tur','Tortuga verde','vis'],['v:boat','Bote de pesca y buzo','vis'],
 ['r:frenzy','Frenesí alimenticio','rare'],['r:biolum','Mar bioluminiscente','rare'],['r:meteor','Lluvia de estrellas','rare'],['r:eclipse','Eclipse de sol','rare'],['r:volcano','Volcán submarino','rare'],['r:redtide','Marea roja','rare'],
 ['m:palm','Primera palmera','land'],['m:bird','Llegan los piqueros','land'],['m:tree','Primer árbol frutal','land'],['m:land','Un cangrejo pisa tierra','land'],['m:coco','Cangrejo de los cocoteros','land'],
-['m:rainbow','Arcoíris','sky'],['m:moon','Noche de luna llena','sky'],['m:hurr','Huracán','sky'],['m:quake','Terremoto','sky'],['m:d100','100 días de vida','mile','Día 100'],['m:d365','Un año de vida','mile','Día 365'],['r:ufo','Visita de otro mundo','mile','Día 1000'],['m:crystal','El cristal despierta','mile','Luna llena y algo más']];
+['m:rainbow','Arcoíris','sky'],['m:moon','Noche de luna llena','sky'],['m:hurr','Huracán','sky'],['m:quake','Terremoto','sky'],['m:d100','100 días de vida','mile','Día 100'],['m:d365','Un año de vida','mile','Día 365'],['r:ufo','Visita de otro mundo','mile','Día 500'],['m:crystal','El cristal despierta','mile','Luna llena y algo más']];
 function disc(k){if(!S.album)S.album={};if(S.album[k])return;S.album[k]=dayOf(S.t)}
 const RARE={
 frenzy:{n:'Frenesí alimenticio',d:.3,txt:'¡Frenesí alimenticio! Las sardinas forman una gran bola de cebo y todos los cazadores acuden a la vez.'},
@@ -687,7 +687,7 @@ log('Protagonista del día: '+f.name+', '+(s.f?'una ':'un ')+cd.name.toLowerCase
 function stepMile(t){const d=dayOf(t),h=(t%DAY)/DAY*24;
 if(d===100&&!S.album['m:d100']){disc('m:d100');log('¡El mundo cumple 100 días! Sigue vivo y cambiando.','hero')}
 if(d===365&&!S.album['m:d365']){disc('m:d365');log('¡Un año de vida! Para celebrarlo, esta noche habrá lluvia de estrellas.','hero');S.rare={type:'meteor',t0:nextHour(t,21),t1:nextHour(t,21)+Math.round(DAY*.3),x:0,y:0}}
-if(!S.ufo&&!S.ufoDone&&(d>=1000&&h>=21||S.ufoPrev)){S.ufo={t0:t,x:-30,y:12,beam:0,tx:0,ty:0};S.ufoPrev=false;log((d>=1000?'Día '+d+': ':'')+'Algo extraordinario cruza el cielo nocturno… luces que no son estrellas.','rare');UFOSLOW=true}
+if(!S.ufo&&!S.ufoDone&&(d>=500&&h>=21||S.ufoPrev)){S.ufo={t0:t,x:-30,y:12,beam:0,tx:0,ty:0};S.ufoPrev=false;log((d>=500?'Día '+d+': ':'')+'Algo extraordinario cruza el cielo nocturno… luces que no son estrellas.','rare');UFOSLOW=true}
 if(S.ufo){const u=S.ufo,e=t-u.t0,go=(x,y,k)=>{u.x+=(x-u.x)*k;u.y+=(y-u.y)*k};u.ph=(u.ph||0)+.1;
 if(e<180)go(W*.38,surfY*.42,.03);
 else if(e<480){go(W*.38+Math.sin(e*.02)*6,surfY*.42+Math.sin(e*.05)*2,.05);u.beam=Math.min(1,(e-180)/40);u.tx=u.x;u.ty=surfY+(floorY-surfY)*.55;
