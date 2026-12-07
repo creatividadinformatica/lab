@@ -130,6 +130,9 @@ ol.log li.hito span{color:#ffd98a}ol.log li.rare span{color:#dcc6ff}ol.log li.he
 .pv header,.pv .panel,.pv .tm,.pv .clock,.pv .hint,.pv .news,.pv .card,.pv .heroChip,.pv .pastTag,.pv .away{display:none!important}
 .pv .stage{position:fixed!important;inset:0;width:100%!important;height:100%!important;margin:0!important;border-radius:0;box-shadow:none;aspect-ratio:auto!important;max-height:none;cursor:default}
 .fsB{display:inline-flex;align-items:center;gap:8px}.fsB svg{width:18px;height:18px;flex:none}
+#awayOk{background:var(--acc);color:#1d1206;border-color:var(--acc);font-weight:800;font-size:16px;min-height:50px;padding:0 24px;border-radius:14px;box-shadow:0 8px 24px -8px var(--acc);animation:okP 1.8s ease-in-out infinite}#awayOk:hover{filter:brightness(1.08)}@keyframes okP{50%{box-shadow:0 8px 30px -4px var(--acc)}}@media(prefers-reduced-motion:reduce){#awayOk{animation:none}}
+@media(max-height:500px){.news{width:min(400px,calc(100% - 24px))!important}.news b{font-size:14px!important}.news small{font-size:11px}}
+.sndB{display:inline-flex;align-items:center;gap:8px}.sndB svg{width:18px;height:18px;flex:none}@media(max-width:559px){.sndL{display:none}}
 .fsBar{display:none}
 .app.fs .stage{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;margin:0!important;border-radius:0!important;box-shadow:none!important;z-index:100}
 .app.fs .fsBar{display:flex;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));gap:6px;z-index:8}
@@ -162,7 +165,7 @@ header{grid-column:1/-1}
 <div class="controls">
 <button id="play" aria-pressed="false">Pausa</button>
 <div class="seg speed" role="group" aria-label="Velocidad"><button data-s="1" aria-pressed="true">1×</button><button data-s="5" aria-pressed="false">5×</button><button data-s="20" aria-pressed="false">20×</button><button data-s="50" aria-pressed="false">50×</button></div>
-<button id="snd" aria-pressed="false">Sonido</button>
+<button id="snd" aria-pressed="false" title="Sonido" class="sndB"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="M13 7.5a3.5 3.5 0 0 1 0 5M15 5.5a6.5 6.5 0 0 1 0 9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span class="sndL">Sonido</span></button>
 <button id="pnl">Ocultar panel</button>
 <button id="reset">Nueva pradera</button>
 <button id="fsB" class="fsB" title="Pantalla completa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fsL">Pantalla completa</span></button>
@@ -178,7 +181,7 @@ header{grid-column:1/-1}
 <div class="card" id="card" hidden><button class="x" id="cx" aria-label="Cerrar">×</button><b id="cT"></b><div id="cR"></div><div class="brain" id="cB" hidden></div><ol class="dy" id="cD" hidden></ol><button id="cF" class="fol">Seguir</button></div>
 <div class="pastTag" id="pastTag" hidden></div>
 <button class="heroChip" id="heroB" hidden></button>
-<div class="away" id="away" hidden><div class="abox"><b id="awayT">Mientras no estabas…</b><p id="awayP"></p><div class="pbar"><i id="awayBar"></i></div><ul id="awayL"></ul><button id="awayOk" hidden>Ver la pradera</button></div></div>
+<div class="away" id="away" hidden><div class="abox"><b id="awayT">Mientras no estabas…</b><p id="awayP"></p><div class="pbar"><i id="awayBar"></i></div><ul id="awayL"></ul><button id="awayOk" hidden>Ver la pradera →</button></div></div>
 </div>
 
 <div class="tm" id="tm">
@@ -216,7 +219,8 @@ function cx(c){return c*CS+CS/2}function cy(r){return S.surf+r*CS+CS/2}
 function dayOf(t){return Math.floor(t/DAY)+1}
 
 function offY(h){const d=h-S.H*Z;return d<0?d*.04:d/2}
-function fitZ(w,h){const a=w/S.W,b=h/S.H,lo=Math.min(a,b),hi=Math.max(a,b);return Math.min(hi,lo*(document.getElementById('app').classList.contains('fs')?1.6:1.22))}
+let VX0=0,VX1=0,VY0=0;const soilX=document.createElement('canvas'),sxctx=soilX.getContext('2d');
+function fitZ(w,h){const a=w/S.W,b=h/S.H;if(a>=b)return b;return Math.min(b,a*(document.getElementById('app').classList.contains('fs')?1.6:1.22))}
 function newWorld(seed){
 RS=seed;const r=stage.getBoundingClientRect(),port=r.height>r.width*1.05;
 const asp=r.width&&r.height?r.width/r.height:1.45,W=port?190:Math.round(cl(290*asp,320,720)),H=port?Math.round(cl(190/asp,250,420)):290,surf=Math.round(H*(port?.3:.34));
@@ -275,6 +279,7 @@ for(let i=0;i<7;i++){const y0=SH*(.1+i*.13)+r2()*5,h=3+r2()*7,ph=r2()*6;sctx.fil
 for(let i=0;i<S.W*SH*.07;i++){const x=r2()*S.W,y=r2()*SH,v=r2();sctx.fillStyle=v<.4?'rgba(25,14,6,.25)':v<.78?'rgba(255,228,190,.10)':'rgba(205,185,150,.32)';const z=.35+r2()*.5;sctx.beginPath();sctx.ellipse(x,y,z,z*.7,r2()*3,0,7);sctx.fill()}
 // piedrecillas
 for(let i=0;i<S.W*SH*.0016;i++){const x=r2()*S.W,y=SH*.06+r2()*SH*.94,z=.8+r2()*1.6;sctx.fillStyle='rgba(30,20,12,.35)';sctx.beginPath();sctx.ellipse(x+.3,y+.4,z,z*.7,0,0,7);sctx.fill();const g=Math.round(120+r2()*60);sctx.fillStyle='rgb('+g+','+(g-8)+','+(g-20)+')';sctx.beginPath();sctx.ellipse(x,y,z,z*.7,r2(),0,7);sctx.fill();sctx.fillStyle='rgba(255,255,255,.25)';sctx.beginPath();sctx.ellipse(x-z*.3,y-z*.25,z*.35,z*.2,0,0,7);sctx.fill()}
+soilX.width=soil.width;soilX.height=soil.height;sxctx.setTransform(1,0,0,1,0,0);sxctx.drawImage(soil,0,0);
 // raíces
 const branch=(x0,y0,len,w,dep)=>{let px=x0,py=y0,a=Math.PI/2+(r2()<.5?-.9:.9);for(let k=0;k<len*.6;k++){const nx=px+Math.cos(a)*1.6,ny=py+Math.sin(a)*1.6;sctx.strokeStyle='rgba(58,36,20,.35)';sctx.lineWidth=Math.max(.12,w*(1-k/len));sctx.beginPath();sctx.moveTo(px,py);sctx.lineTo(nx,ny);sctx.stroke();px=nx;py=ny;a+=(r2()-.5)*.5}};
 const rootAt=(x,len,w)=>{let px=x,py=0,a=Math.PI/2+(r2()-.5)*.5;sctx.lineCap='round';for(let k=0;k<len;k++){const nx=px+Math.cos(a)*2,ny=py+Math.sin(a)*2;sctx.strokeStyle='rgba(58,36,20,'+(.6-k/len*.4)+')';sctx.lineWidth=Math.max(.15,w*(1-k/len));sctx.beginPath();sctx.moveTo(px,py);sctx.lineTo(nx,ny);sctx.stroke();px=nx;py=ny;a=cl(a+(r2()-.5)*.6,.3,2.8);if(r2()<.1)branch(px,py,len-k,w*.6,1)}};
@@ -1061,8 +1066,8 @@ ctx.restore()}
 
 function drawHills(t,L){const k=.35+.65*L,c1=seasonCol([[120,150,110],[140,150,100],[150,130,95],[175,180,185]]),c2=seasonCol([[78,120,62],[104,128,64],[128,104,56],[200,205,210]]);
 const mul=c=>{const m=c.match(/\d+/g).map(Number);return'rgb('+m.map(v=>Math.round(v*k*(1-S.cloud*.15))).join(',')+')'};
-ctx.fillStyle=mul(c1);ctx.beginPath();ctx.moveTo(0,S.surf);for(let x=0;x<=S.W;x+=6)ctx.lineTo(x,S.surf-14-Math.sin(x*.012+1.3)*6-Math.sin(x*.031)*3);ctx.lineTo(S.W,S.surf);ctx.fill();
-ctx.fillStyle=mul(c2);ctx.beginPath();ctx.moveTo(0,S.surf);for(let x=0;x<=S.W;x+=6)ctx.lineTo(x,S.surf-6-Math.sin(x*.02+4)*4-Math.sin(x*.05+2)*1.5);ctx.lineTo(S.W,S.surf);ctx.fill()}
+const hx0=Math.floor(VX0/6)*6,hx1=VX1+6;ctx.fillStyle=mul(c1);ctx.beginPath();ctx.moveTo(hx0,S.surf);for(let x=hx0;x<=hx1;x+=6)ctx.lineTo(x,S.surf-14-Math.sin(x*.012+1.3)*6-Math.sin(x*.031)*3);ctx.lineTo(hx1,S.surf);ctx.fill();
+ctx.fillStyle=mul(c2);ctx.beginPath();ctx.moveTo(hx0,S.surf);for(let x=hx0;x<=hx1;x+=6)ctx.lineTo(x,S.surf-6-Math.sin(x*.02+4)*4-Math.sin(x*.05+2)*1.5);ctx.lineTo(hx1,S.surf);ctx.fill()}
 function drawMoon(t,L){if(L>.35||S.cloud>.8)return;const dl=dayLen(t),h=(t%DAY)/DAY*24,ss=12+dl/2,nl=24-dl;let fr=((h-ss+24)%24)/nl;if(fr<0||fr>1)return;
 const ph=((dayOf(t)%28)/28);if(ph<.07||ph>.93){return}const x=S.W*(.08+.84*fr),y=S.surf*.85-Math.sin(fr*Math.PI)*S.surf*.6,a=(1-L/.35)*(1-S.cloud*.7);
 ctx.fillStyle='rgba(240,236,215,'+(.12*a)+')';ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill();
@@ -1079,14 +1084,14 @@ function draw(){const t=S.t,L=light(t),h=(t%DAY)/DAY*24;
 ctx.setTransform(dpr,0,0,dpr,0,0);const sw=stage.clientWidth,sh=stage.clientHeight;ctx.fillStyle='#0d0a07';ctx.fillRect(0,0,sw,sh);
 {CAM.z+=(CAM.tz-CAM.z)*.08;const fol=CAM.on&&sel&&!(CAM.dead&&performance.now()-CAM.dead>2500);if(CAM.dead&&performance.now()-CAM.dead>2500&&CAM.on){CAM.on=false;CAM.tz=1;setTimeout(buildSoil,0)}
 const tx=fol?sel.x:S.W/2,ty=fol?sel.y:PV?S.H*.4:S.H/2;if(!CAM.x){CAM.x=tx;CAM.y=ty}CAM.x+=(tx-CAM.x)*(fol?.12:.08);CAM.y+=(ty-CAM.y)*(fol?.12:.08);
-const k=Z*CAM.z,hw=sw/(2*k),hh=sh/(2*k),vx=S.W>2*hw?cl(CAM.x,hw,S.W-hw):S.W/2,vy=S.H>2*hh?cl(CAM.y,hh,S.H-hh):S.H/2;CAM.k=k;CAM.ox=sw/2-vx*k;CAM.oy=sh/2-vy*k;ctx.setTransform(dpr*k,0,0,dpr*k,dpr*CAM.ox,dpr*CAM.oy)}
+const k=Z*CAM.z,hw=sw/(2*k),hh=sh/(2*k),vx=S.W>2*hw?cl(CAM.x,hw,S.W-hw):S.W/2,vy=S.H>2*hh?cl(CAM.y,hh,S.H-hh):S.H/2;CAM.k=k;CAM.ox=sw/2-vx*k;CAM.oy=sh/2-vy*k;ctx.setTransform(dpr*k,0,0,dpr*k,dpr*CAM.ox,dpr*CAM.oy);VX0=Math.min(0,-CAM.ox/k-1);VX1=Math.max(S.W,(sw-CAM.ox)/k+1);VY0=Math.min(0,-CAM.oy/k-1)}
 const top=[Math.round(14+96*L),Math.round(20+150*L),Math.round(44+190*L)],bot=[Math.round(40+170*L),Math.round(44+190*L),Math.round(70+180*L)];
-const g=ctx.createLinearGradient(0,0,0,S.surf);g.addColorStop(0,'rgb('+top+')');g.addColorStop(1,'rgb('+bot+')');ctx.fillStyle=g;ctx.fillRect(0,0,S.W,S.surf);
-if(S.cloud>.05){ctx.fillStyle='rgba('+Math.round(40+90*L-S.rain*40)+','+Math.round(44+95*L-S.rain*40)+','+Math.round(52+100*L-S.rain*35)+','+Math.min(.85,S.cloud*.55+S.rain*.3)+')';ctx.fillRect(0,0,S.W,S.surf)}
-if(L<.6&&S.cloud<.7){ctx.fillStyle='rgba(255,255,255,'+(.6-L)*(1-S.cloud)+')';for(let i=0;i<40;i++)ctx.fillRect((i*97.3)%S.W,(i*41.7)%(S.surf*.8),.6,.6)}
+const g=ctx.createLinearGradient(0,0,0,S.surf);g.addColorStop(0,'rgb('+top+')');g.addColorStop(1,'rgb('+bot+')');ctx.fillStyle=g;ctx.fillRect(VX0,VY0,VX1-VX0,S.surf-VY0);
+if(S.cloud>.05){ctx.fillStyle='rgba('+Math.round(40+90*L-S.rain*40)+','+Math.round(44+95*L-S.rain*40)+','+Math.round(52+100*L-S.rain*35)+','+Math.min(.85,S.cloud*.55+S.rain*.3)+')';ctx.fillRect(VX0,VY0,VX1-VX0,S.surf-VY0)}
+if(L<.6&&S.cloud<.7){ctx.fillStyle='rgba(255,255,255,'+(.6-L)*(1-S.cloud)+')';{const sw3=VX1-VX0,n=Math.round(40*sw3/S.W);for(let i=0;i<n;i++)ctx.fillRect(VX0+(i*97.3)%sw3,(i*41.7)%(S.surf*.8),.6,.6)}}
 {const dl=dayLen(t),sr=12-dl/2;if(h>sr-.3&&h<sr+dl+.3){const fr=(h-sr)/dl,sx=S.W*(.08+.84*fr),sy=S.surf*.85-Math.sin(fr*Math.PI)*S.surf*(.45+.3*(dl-9)/6);ctx.fillStyle=S.wx.k==='calor'?'rgba(255,200,110,'+(1-S.cloud*.85)+')':'rgba(255,226,140,'+(.95-S.cloud*.85)+')';ctx.beginPath();ctx.arc(sx,sy,6,0,7);ctx.fill()}}
 drawMoon(t,L);drawSkyWx(t,L);drawHills(t,L);
-ctx.drawImage(soil,0,S.surf,S.W,S.H-S.surf);
+if(VX0<0||VX1>S.W){const sw4=S.W-2,sx=soilX.width*(1/S.W),sh4=S.H-S.surf;for(let x=1-sw4;x>VX0-sw4;x-=sw4)ctx.drawImage(soilX,sx,0,soilX.width-2*sx,soilX.height,x-.5,S.surf,sw4+1,sh4);for(let x=S.W-1;x<VX1;x+=sw4)ctx.drawImage(soilX,sx,0,soilX.width-2*sx,soilX.height,x-.5,S.surf,sw4+1,sh4)}ctx.drawImage(soil,0,S.surf,S.W,S.H-S.surf);
 drawScenery(t,L);drawFlood();drawWorms(t);
 // brood & food piles
 for(const col of S.colonies){if(!col.alive&&!col.founding)continue;const n=Math.min(40,col.food|0);for(let i=0;i<n;i++){const P2=col.pan,fx=P2?cx(P2.c)+((i%9)-4)*1.15-(col.id?-1:1)*6:cx(col.qc)+(col.id?-1:1)*(8+((i*7)%9)),fy=P2?cy(P2.r+1)+.7-((i/9)|0)*.9:cy(col.qr+2)-((i/9)|0)*.9;ctx.fillStyle=i%3?'#b08a4e':'#e8d9b8';ctx.beginPath();ctx.ellipse(fx+(col.id?-1:1)*6,fy,.7,.5,0,0,7);ctx.fill()}
@@ -1096,7 +1101,8 @@ for(const q of S.corpses){if(q.held)continue;ctx.globalAlpha=Math.max(0,1-q.a/(q
 // mounds
 for(const col of S.colonies){if(!col.mound)continue;const x=(col.ent>=0?col.ent:col.ex)*CS+CS,r=Math.sqrt(col.mound)*1.1+2;const mg=ctx.createLinearGradient(0,S.surf-r*.5,0,S.surf);mg.addColorStop(0,'#8c6038');mg.addColorStop(1,'#6a4526');ctx.fillStyle=mg;ctx.beginPath();ctx.ellipse(x,S.surf+.5,r,r*.42,0,Math.PI,0);ctx.fill();ctx.fillStyle='#24160d';ctx.beginPath();ctx.ellipse(x,S.surf-.2,1.8,.9,0,Math.PI,0);ctx.fill()}
 // ground line + pheromones
-ctx.fillStyle=seasonCol(GRASS.map(c=>c.map(v=>v*.82)));ctx.fillRect(0,S.surf-.8,S.W,1.4);const gc1=seasonCol(GRASS),gc2=seasonCol(GRASS2);
+ctx.fillStyle=seasonCol(GRASS.map(c=>c.map(v=>v*.82)));ctx.fillRect(VX0,S.surf-.8,VX1-VX0,1.4);const gc1=seasonCol(GRASS),gc2=seasonCol(GRASS2);
+if(VX0<0||VX1>S.W){ctx.lineWidth=.6;ctx.lineCap='round';const side=(a,b)=>{for(let x=Math.ceil(a/1.3)*1.3;x<b;x+=1.3){const hs=Math.abs(Math.sin(x*12.9898)*43758.5453)%1,hh=2.5+hs*4.5,sw2=Math.sin(t*.02+hs*6)*.8;ctx.strokeStyle=hs<.5?gc1:gc2;ctx.beginPath();ctx.moveTo(x,S.surf);ctx.quadraticCurveTo(x+sw2*.4,S.surf-hh*.6,x+sw2,S.surf-hh);ctx.stroke()}};side(VX0,-.5);side(S.W+.5,VX1)}
 for(const col of S.colonies){const p=col.ph;ctx.fillStyle='rgba('+PAL[col.id].ph+',1)';for(let x=0;x<S.W;x+=1){const v=p[x];if(v>.3){ctx.globalAlpha=Math.min(.55,v/14);ctx.fillRect(x,S.surf-1.6,1,.9)}}ctx.globalAlpha=1}
 for(const s of S.stones){ctx.fillStyle='#8a847a';ctx.beginPath();ctx.ellipse(s.x,S.surf,s.r,s.r*.6,0,Math.PI,0);ctx.fill()}
 ctx.lineCap='round';

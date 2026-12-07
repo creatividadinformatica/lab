@@ -123,6 +123,8 @@ ol.log li.hero span{color:#ffd6ee}
 .app.fs .heroChip{top:calc(54px + env(safe-area-inset-top,0px))}
 @media(max-height:500px) and (orientation:landscape){.stage{height:calc(100svh - 24px);min-height:0}}
 .fsB{display:inline-flex;align-items:center;gap:8px}.fsB svg{width:18px;height:18px;flex:none}
+#awayOk{background:var(--acc);color:#05231a;border-color:var(--acc);font-weight:800;font-size:16px;min-height:50px;padding:0 24px;border-radius:14px;box-shadow:0 8px 24px -8px var(--acc);animation:okP 1.8s ease-in-out infinite}#awayOk:hover{filter:brightness(1.08)}@keyframes okP{50%{box-shadow:0 8px 30px -4px var(--acc)}}@media(prefers-reduced-motion:reduce){#awayOk{animation:none}}
+@media(max-height:500px){.news{width:min(400px,calc(100% - 24px))!important}.news b{font-size:14px!important}.news small{font-size:11px}}
 .fsBar{display:none}
 .app.fs .stage{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;margin:0!important;border-radius:0!important;box-shadow:none!important;z-index:100}
 .app.fs .fsBar{display:flex;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));gap:6px;z-index:8}
@@ -248,7 +250,7 @@ header{grid-column:1/-1}
 <div class="pastTag" id="pastTag" hidden></div>
 <button class="heroChip" id="heroChip" hidden></button>
 <div class="news" id="news" aria-live="polite"><small id="newsK"></small><b id="newsT"></b></div>
-<div class="away" id="away" hidden><div class="awayBox"><b id="awayT"></b><p id="awayP"></p><div class="prog"><i id="awayBar"></i></div><ol id="awayL"></ol><button id="awayOk" hidden>Ver mi mundo</button></div></div>
+<div class="away" id="away" hidden><div class="awayBox"><b id="awayT"></b><p id="awayP"></p><div class="prog"><i id="awayBar"></i></div><ol id="awayL"></ol><button id="awayOk" hidden>Ver mi mundo →</button></div></div>
 </div>
 <div class="tm" id="tm">
 <svg class="tmIco" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 6.5A7 7 0 1 1 3 10" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M2.5 3.5v3.5H6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 6v4l2.6 1.8" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
