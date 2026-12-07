@@ -4,221 +4,411 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lab · Creatividad Informática</title>
-<meta name="description" content="Laboratorio de Creatividad Informática: donde pruebo ideas y tecnologías nuevas antes de llevarlas a los proyectos de mis clientes.">
+<meta name="description" content="El laboratorio de Creatividad Informática: ideas, algoritmos y tecnologías que probamos antes de que se conviertan en software de verdad.">
 <meta property="og:title" content="Lab · Creatividad Informática">
-<meta property="og:description" content="Donde pruebo ideas y tecnologías nuevas antes de llevarlas a los proyectos de mis clientes.">
+<meta property="og:description" content="Todo software empezó como un experimento. Ideas, algoritmos y tecnologías antes de convertirse en software de verdad.">
 <meta property="og:image" content="https://lab.creatividadinformatica.cl/assets/og-lab.jpg">
 <meta property="og:url" content="https://lab.creatividadinformatica.cl/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#05070C">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion-portfolio: calm, nocturnal, elegant, with an arcade wink
-   IDEA "Kuu" (moon) and "Continuum": one moon, half pixel and half smooth, and one luminous line that runs down the page joining the projects through time
-   PICTURE hero moon drawn live: left half in 8-bit blocks, right half smooth; the line falls from it to each project node
-   COLOUR night #07090d, moon cream #efe9dd, mist #9aa3ae, one warm accent: brand orange #e4572e
-   TYPE Press Start 2P for LAB and tiny labels; Manrope for reading; JetBrains Mono for small data
-   LAYOUT laptop: hero split title left / moon right; below, the continuum line on the left with project entries; phone: moon above title, line hugging the left edge */
-:root{color-scheme:dark;--bg:#07090d;--ink:#efe9dd;--txt:#b9bec6;--mist:#7d8692;--line:#1b212a;--or:#e4572e;--or2:#ff8a5c;--grn:#8fe3b0}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#05070C;--card:#0B0F17;--line:#18202D;--text:#ECF3F7;--muted:#98A5B5;--dim:#74818F;--acc:#7FD4FF;--acc-l:#D3F1FF;--ink:#03131F;--blue:#3B5BFF;--mesh:#4E6A8C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.7 Manrope,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.px{font-family:'Press Start 2P',ui-monospace,monospace;font-weight:400;letter-spacing:0}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:max(6vw,20px,env(safe-area-inset-left,0px));padding-right:max(6vw,20px,env(safe-area-inset-right,0px))}
-#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-header,main,footer{position:relative;z-index:1}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:calc(26px + env(safe-area-inset-top,0px)) 0}
-.top img{height:34px;width:auto;display:block}
-.top a.gh{font:500 13px/1 'JetBrains Mono',monospace;color:var(--txt);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px;transition:color .2s,border-color .2s}
-.top a.gh:hover{color:var(--ink);border-color:var(--or)}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);min-height:min(78svh,700px);padding-block:30px 0}
-h1{font:400 clamp(64px,10.5vw,150px)/1 'Press Start 2P',monospace;margin:0;letter-spacing:-.02em;color:var(--ink);text-shadow:0 0 40px rgba(239,233,221,.12)}
-h1 span{color:var(--or)}
-.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:var(--txt);max-width:27em;margin:34px 0 0}
-.lead b{color:var(--ink);font-weight:600}
-.meta{margin-top:30px;display:flex;gap:10px 26px;flex-wrap:wrap;font:400 12.5px/1.4 'JetBrains Mono',monospace;color:var(--mist)}
-.meta b{color:var(--ink);font-weight:500}
-.moon{position:relative;aspect-ratio:1;width:100%;max-width:520px;justify-self:end}
-.moon canvas{position:absolute;inset:0;width:100%;height:100%}
-.moonCap{position:absolute;left:22%;right:22%;bottom:4%;display:flex;justify-content:space-between;font:400 9px/1 'Press Start 2P',monospace;color:var(--mist)}
-.moonCap span:last-child{font:500 12px/1 'JetBrains Mono',monospace}
-.cont{--pad:clamp(34px,5vw,64px);position:relative;padding-left:var(--pad);margin-top:clamp(20px,4vw,40px)}
-.cont::before{content:"";position:absolute;left:8px;top:0;bottom:60px;width:1px;background:linear-gradient(180deg,rgba(239,233,221,.5),rgba(239,233,221,.18) 70%,rgba(239,233,221,0))}
-.node{position:absolute;left:calc(3px - var(--pad));width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--ink)}
-.node.on{background:var(--or);border-color:var(--or);box-shadow:0 0 0 6px rgba(228,87,46,.14),0 0 24px rgba(228,87,46,.6)}
-.node.soon{border-style:dashed;border-color:var(--mist)}
-.proj{position:relative;padding-bottom:clamp(70px,9vw,120px)}
-.proj>.node{top:10px}
-.kicker{font:400 10px/1.6 'Press Start 2P',monospace;color:var(--or2);margin:0 0 14px}
-h2{font:600 clamp(34px,4vw,54px)/1.05 Manrope,sans-serif;letter-spacing:-.03em;margin:0}
-.span{display:flex;align-items:center;gap:14px;margin:16px 0 26px;font:500 13px/1 'JetBrains Mono',monospace;color:var(--mist)}
-.span i{flex:0 1 160px;height:1px;background:linear-gradient(90deg,var(--grn),var(--or2))}
-.span b{color:var(--grn);font-weight:500;white-space:nowrap}.span em{white-space:nowrap}.span em{font-style:normal;color:var(--or2)}
-.ba{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#0a3b5c url(aquarius/img/ahora.jpg) center/cover;user-select:none;touch-action:pan-y;box-shadow:0 40px 90px -50px rgba(0,0,0,.9),0 0 0 1px var(--line)}
-.ba iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
-.ba iframe.on{opacity:1}
-.baTop{position:absolute;inset:0;clip-path:inset(0 50% 0 0);z-index:2}
-.baTop img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
-.baLine{position:absolute;z-index:3;top:0;bottom:0;left:50%;width:1px;background:var(--ink);pointer-events:none}
-.baLine i{position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
-.baLine svg{width:20px;height:20px}
-.baTag{position:absolute;z-index:3;top:14px;font:400 9px/1 'Press Start 2P',monospace;padding:8px 10px;background:rgba(7,9,13,.75);border-radius:3px;pointer-events:none}
-.baTag.l{left:14px;color:var(--grn)}.baTag.r{right:14px;color:var(--or2);font:500 12px/1 'JetBrains Mono',monospace;padding:7px 10px}
-#baR{position:absolute;z-index:4;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.ba:has(#baR:focus-visible){outline:2px solid var(--or);outline-offset:4px}
-.live{position:relative;display:block;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#3a2616 url(antopolis/og.jpg) center/cover;box-shadow:0 40px 90px -50px rgba(0,0,0,.9),0 0 0 1px var(--line)}
-.live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity 1.2s}.live iframe.on{opacity:1}
-.live:focus-visible{outline:2px solid var(--or);outline-offset:4px}
-.tagl{margin:8px 0 0;font:400 clamp(17px,1.8vw,20px)/1.3 Manrope,sans-serif;color:var(--txt)}
-.txt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,64px);margin-top:34px}
-.txt p{margin:0 0 16px;color:var(--txt)}
-.txt p:last-child{margin:0}
-.txt b{color:var(--ink);font-weight:600}
-.vs{margin:0 0 26px;display:grid;gap:18px}
-.vs dt{font:400 9px/1.6 'Press Start 2P',monospace;color:var(--grn);margin-bottom:6px}
-.vs div+div dt{color:var(--or2)}
-.vs dd{margin:0;color:var(--txt);font-size:16px;line-height:1.6}
-.acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px/1 Manrope,sans-serif;text-decoration:none;transition:transform .2s,background .2s}
-.btn:hover{background:#fff;transform:translateY(-2px)}
-.btn svg{width:17px;height:17px}
-.lnk{font:500 13px/1 'JetBrains Mono',monospace;color:var(--txt);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:4px}
-.lnk:hover{color:var(--ink);border-color:var(--or)}
-.soon{position:relative;padding-bottom:40px}
-.soon>.node{top:4px}
-.soon p{margin:0;font:400 10px/1.8 'Press Start 2P',monospace;color:var(--mist)}
-.soon p span{animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-footer{border-top:1px solid var(--line);margin-top:30px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font:400 12.5px/1.4 'JetBrains Mono',monospace;color:var(--mist)}
-footer img{height:28px;width:auto;display:block}
-footer nav{display:flex;gap:20px}
-footer a{text-decoration:none}footer nav a:hover{color:var(--ink)}
-@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0;padding-block:24px 10px}.moon{order:-1;max-width:300px;justify-self:center}.txt{grid-template-columns:1fr}}
-@media(max-width:520px){.lg2{display:none}.top img{height:28px}.baTag{font-size:7px}.baTag.r{font-size:11px}.cont{--pad:28px}.cont::before{left:6px}.node{left:calc(1px - var(--pad))}}
-@media(prefers-reduced-motion:reduce){.soon p span{animation:none}}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none;transition:opacity .2s}
+a:hover{opacity:.82}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:'Geist Mono',monospace;letter-spacing:.06em}
+.disp{font-family:Geist,sans-serif;font-weight:600;letter-spacing:-.045em}
+.eyebrow{margin:0;font-size:11px;letter-spacing:.16em;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--acc);color:var(--ink);font-size:16px;font-weight:500}
+.btn.sm{min-height:46px;padding:0 20px;font-size:15px}
+.ghost{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:999px;border:1px solid var(--line);font-size:16px}
+.ghost.sm{min-height:46px;padding:0 18px;font-size:15px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--acc);display:inline-block}
+strong.hl{color:var(--text);font-weight:500}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 40% 50% at 70% 52%,#7FD4FF24,transparent 65%),radial-gradient(ellipse 45% 55% at 82% 30%,rgba(59,91,255,.24),transparent 70%),radial-gradient(ellipse 60% 50% at 5% 100%,rgba(59,91,255,.10),transparent 70%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#7FD4FF0D 1px,transparent 1px),linear-gradient(90deg,#7FD4FF0D 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 70% 45%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 70% 45%,#000,transparent 75%);pointer-events:none}
+.nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:32px;width:auto;display:block}
+.badge{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.links{display:flex;gap:32px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.heroIn{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:32px;padding-top:72px;padding-bottom:112px}
+.heroTxt{flex:3 1 520px;display:flex;flex-direction:column;gap:28px;min-width:0}
+.heroTxt .eyebrow{color:var(--acc)}
+h1{margin:0;font-size:clamp(46px,6vw,88px);line-height:.98}
+h1 span{color:var(--acc)}
+.lead{margin:0;max-width:500px;font-size:19px;color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--dim);margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--text)}
+.bitWrap{flex:2 1 340px;min-width:0;display:flex;justify-content:center}
+#bit{background:none;border:0;padding:0;cursor:pointer;line-height:0;width:100%;max-width:480px;border-radius:24px}
+#bit svg{width:100%;height:auto;display:block;overflow:visible}
+
+/* experimentos */
+.secHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:128px;padding-bottom:56px}
+.secHead h2,.proc h2{margin:0;font-size:clamp(36px,4.4vw,60px);line-height:1}
+.secHead p{margin:0;max-width:340px;color:var(--muted)}
+.cards{display:flex;flex-direction:column;gap:24px}
+.card{scroll-margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.media{flex:3 1 520px;min-width:0}
+.info{flex:2 1 340px;min-width:0;padding:28px 26px;display:flex;flex-direction:column;gap:16px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.live{font-size:13px;color:var(--acc);display:flex;align-items:center;gap:6px}
+.info h3{margin:0;font-size:40px;line-height:1}
+.tag{margin:0;font-size:19px;line-height:1.4}
+.info p.body{margin:0;color:var(--muted);line-height:1.65}
+.hint{margin:0;font-size:13px;color:var(--dim)}
+.use{border-top:1px solid var(--line);padding-top:16px;font-size:14px;line-height:1.5;color:var(--muted)}
+.use b{color:var(--text);font-weight:400}
+.shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px}
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:18px;background:#0B1020;user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .before{image-rendering:pixelated;clip-path:inset(0 50% 0 0)}
+.ba .line{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:rgba(255,255,255,.9);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);color:#08090B;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.baCap{display:flex;justify-content:space-between;gap:12px;padding:12px 8px 4px;font-size:13px;color:var(--dim)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.next{border:1px dashed var(--line);border-radius:28px;padding:28px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+
+/* proceso */
+.proc{padding-top:152px;padding-bottom:136px;display:flex;flex-direction:column;gap:64px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:48px}
+.steps li{display:flex;flex-direction:column;gap:14px}
+.num{display:flex;align-items:center;gap:14px}
+.num span:first-child{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--acc)}
+.num span:last-child{flex:1;height:1px;background:var(--line)}
+.steps b{font-size:26px;line-height:1.1;font-weight:600;letter-spacing:-.045em}
+.steps p{margin:0;color:var(--muted);line-height:1.65}
+
+/* cierre */
+.cta{margin-bottom:128px;border-radius:32px;border:1px solid var(--line);background:radial-gradient(ellipse 60% 120% at 100% 100%,#7FD4FF22,transparent 60%),radial-gradient(ellipse 55% 110% at 70% 0%,rgba(59,91,255,.18),transparent 60%),var(--card);padding:clamp(40px,7vw,88px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
+.cta h2{margin:0;max-width:640px;font-size:clamp(32px,4vw,54px);line-height:1.02}
+.cta p{margin:16px 0 0;max-width:640px;font-size:17px;color:var(--muted)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-top:28px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--dim)}
+footer nav{display:flex;gap:24px;color:var(--muted)}
+
+/* Bit */
+@keyframes q-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes q-jump{0%{transform:translateY(0) scale(1,1)}15%{transform:translateY(4px) scale(1.12,.86)}45%{transform:translateY(-44px) scale(.92,1.1)}70%{transform:translateY(0) scale(1.1,.9)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes q-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes q-heart{0%,36%,100%{transform:scale(1);opacity:.82}7%{transform:scale(1.1);opacity:1}14%{transform:scale(.98);opacity:.88}21%{transform:scale(1.06);opacity:1}}
+@keyframes q-heartslow{0%,100%{transform:scale(.96);opacity:.35}50%{transform:scale(1);opacity:.55}}
+@keyframes q-in{0%{transform:translate(var(--dx),var(--dy));opacity:0}25%{opacity:1}100%{transform:translate(0,0);opacity:.9}}
+@keyframes q-dream{0%{transform:translate(0,0) scale(.5);opacity:0}25%{opacity:.85}70%{opacity:.5}100%{transform:translate(20px,-52px) scale(1.25);opacity:0}}
+@keyframes q-breath{0%,100%{opacity:.3}50%{opacity:.85}}
+.q-float{animation:q-float 3.6s ease-in-out infinite}
+.q-sleep{animation:q-float 6s ease-in-out infinite}
+.q-jump{transform-origin:120px 182px;animation:q-jump .75s cubic-bezier(.3,.6,.3,1)}
+.q-pulse{animation:q-pulse 1.1s ease-in-out infinite}
+.q-heart{animation:q-heart 1.7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.q-heartslow{animation:q-heartslow 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.q-in{animation:q-in 1s cubic-bezier(.2,.7,.1,1) both}
+.q-dream{animation:q-dream 3.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.q-breath{animation:q-breath 3.2s ease-in-out infinite}
+#bitEyes{transition:transform .22s cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 0 1.5px var(--acc))}
+#bitTilt{transition:transform .4s cubic-bezier(.2,.7,.1,1)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.q-float,.q-sleep,.q-jump,.q-pulse,.q-heart,.q-heartslow,.q-in,.q-dream,.q-breath{animation:none}#bitEyes,#bitTilt{transition:none}}
+@media (max-width:640px){.links a:not(:last-child){display:none}.heroIn{padding-top:32px;padding-bottom:72px}.bitWrap{order:-1}#bit{max-width:300px}.info{padding:20px 12px 16px}.info h3{font-size:34px}.secHead{padding-top:96px}.proc{padding-top:112px;padding-bottom:104px}}
 </style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
 
-<header class="wrap top">
-<a href="https://creatividadinformatica.cl" target="_blank" rel="noopener" aria-label="Creatividad Informática"><img src="assets/brand/logo-oscuro.svg" alt="Creatividad Informática" width="100" height="34"></a>
-<a class="gh" href="https://github.com/creatividadinformatica/lab" target="_blank" rel="noopener">github ↗</a>
+<section class="hero" aria-label="Presentación">
+<header class="wrap nav">
+<a class="brand" href="https://creatividadinformatica.cl"><img src="assets/brand/logo-una-tinta-blanco.svg" alt="Creatividad Informática" width="469" height="196"><span class="badge mono">LAB</span></a>
+<nav class="links" aria-label="Secciones"><a href="#experimentos">Experimentos</a><a href="#proceso">Cómo trabajamos</a><a href="https://github.com/creatividadinformatica/lab" target="_blank" rel="noopener">GitHub ↗</a></nav>
 </header>
-
-<main class="wrap">
-<section class="hero">
-<div>
-<h1>LAB<span>.</span></h1>
-<p class="lead">Aquí pruebo ideas y tecnologías nuevas antes de llevarlas a los proyectos de mis clientes. Algunas son experimentos; todas me hacen <b>mejor programador</b>.</p>
-<div class="meta"><span><b>Creatividad Informática</b></span><span>de los píxeles a la IA generativa</span></div>
+<div class="wrap heroIn">
+<div class="heroTxt">
+<p class="eyebrow mono">DEL 0 Y 1 A LA IA GENERATIVA</p>
+<h1 class="disp">Todo software empezó como un experimento<span>.</span></h1>
+<p class="lead">El laboratorio de Creatividad Informática. Aquí probamos ideas, algoritmos y tecnologías antes de que se conviertan en software de verdad.</p>
+<div class="row">
+<a class="btn" href="#experimentos">Explorar experimentos <span aria-hidden="true">→</span></a>
+<a class="ghost" href="https://github.com/creatividadinformatica/lab" target="_blank" rel="noopener">Ver el código</a>
 </div>
-<div class="moon" aria-hidden="true"><canvas id="moon"></canvas><div class="moonCap"><span>2001</span><span>hoy</span></div></div>
+<div class="chips"><span>En vivo:</span>
+<a class="chip" href="#exp-aquarius" data-hover="pez"><span class="dot"></span>Aquarius</a>
+<a class="chip" href="#exp-antopolis" data-hover="hormiga"><span class="dot"></span>Antópolis</a>
+</div>
+</div>
+<div class="bitWrap">
+<button id="bit" type="button" aria-label="Bit, la mascota del Lab">
+<svg viewBox="20 30 200 210" aria-hidden="true">
+<defs>
+<radialGradient id="qHalo"><stop offset="0" stop-color="#7FD4FF" stop-opacity=".75"/><stop offset="1" stop-color="#7FD4FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="qFade"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="qFloorMask"><ellipse cx="120" cy="198" rx="92" ry="48" fill="url(#qFade)"/></mask>
+<linearGradient id="qGlassL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F3250" stop-opacity=".8"/><stop offset="1" stop-color="#0E1626" stop-opacity=".9"/></linearGradient>
+<linearGradient id="qGlassR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1F29" stop-opacity=".86"/><stop offset="1" stop-color="#0B0E14" stop-opacity=".94"/></linearGradient>
+<linearGradient id="qGlassT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4E7398" stop-opacity=".7"/><stop offset="1" stop-color="#22344F" stop-opacity=".7"/></linearGradient>
+<g id="qMini"><polygon points="0,-6 5,-3 0,0 -5,-3" fill="#D3F1FF"/><polygon points="-5,-3 0,0 0,6 -5,3" fill="#7FD4FF"/><polygon points="0,0 5,-3 5,3 0,6" fill="#2B5BFF"/></g>
+</defs>
+<path id="bitFloor" stroke="#4E6A8C" stroke-width=".55" fill="none" mask="url(#qFloorMask)"/>
+<rect x="-2" y="-2" width="4" height="4" fill="#D3F1FF"><animateMotion dur="2.6s" repeatCount="indefinite" path="M48 156.6 L120 198"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" repeatCount="indefinite"/></rect>
+<rect x="-2" y="-2" width="4" height="4" fill="#D3F1FF"><animateMotion dur="3.1s" begin=".7s" repeatCount="indefinite" path="M192 239.4 L120 198"/><animate attributeName="opacity" values="0;1;1;0" dur="3.1s" begin=".7s" repeatCount="indefinite"/></rect>
+<rect x="-2" y="-2" width="4" height="4" fill="#7B93FF"><animateMotion dur="2.9s" begin="1.3s" repeatCount="indefinite" path="M192 156.6 L120 198"/><animate attributeName="opacity" values="0;1;1;0" dur="2.9s" begin="1.3s" repeatCount="indefinite"/></rect>
+<rect x="-2" y="-2" width="4" height="4" fill="#7B93FF"><animateMotion dur="3.4s" begin=".3s" repeatCount="indefinite" path="M48 239.4 L120 198"/><animate attributeName="opacity" values="0;1;1;0" dur="3.4s" begin=".3s" repeatCount="indefinite"/></rect>
+<ellipse id="bitShadow" cx="120" cy="200" rx="44" ry="6" fill="#000" opacity=".5"/>
+<g id="bitAssemble" transform="translate(120 124)" style="display:none">
+<use href="#qMini" class="q-in" style="--dx:-110px;--dy:-70px"/>
+<use href="#qMini" class="q-in" style="--dx:95px;--dy:-85px;animation-delay:.06s"/>
+<use href="#qMini" class="q-in" style="--dx:-80px;--dy:80px;animation-delay:.12s"/>
+<use href="#qMini" class="q-in" style="--dx:110px;--dy:60px;animation-delay:.18s"/>
+<use href="#qMini" class="q-in" style="--dx:10px;--dy:-110px;animation-delay:.1s"/>
+<use href="#qMini" class="q-in" style="--dx:-120px;--dy:10px;animation-delay:.22s"/>
+<use href="#qMini" class="q-in" style="--dx:120px;--dy:-10px;animation-delay:.26s"/>
+<use href="#qMini" class="q-in" style="--dx:30px;--dy:105px;animation-delay:.3s"/>
+</g>
+<g id="bitBody" class="q-float" style="visibility:hidden">
+<g id="bitTilt">
+<circle id="bitHalo" cx="120" cy="124" r="30" fill="url(#qHalo)" class="q-heart"/>
+<g id="bitCore" class="q-heart">
+<polygon points="120,104 137,114 120,124 103,114" fill="#D3F1FF"/>
+<polygon points="103,114 120,124 120,144 103,134" fill="#7FD4FF"/>
+<polygon points="120,124 137,114 137,134 120,144" fill="#7FD4FF"/>
+<polygon points="120,124 137,114 137,134 120,144" fill="#05070C" opacity=".38"/>
+</g>
+<polygon points="66,89 120,120 120,182 66,151" fill="url(#qGlassL)"/>
+<polygon points="120,120 174,89 174,151 120,182" fill="url(#qGlassR)"/>
+<polygon points="120,58 174,89 120,120 66,89" fill="url(#qGlassT)"/>
+<g fill="none" stroke="#C9CFDA" stroke-opacity=".38" stroke-width="1" stroke-linejoin="round">
+<polygon points="120,58 174,89 174,151 120,182 66,151 66,89"/>
+<polyline points="66,89 120,120 174,89"/>
+</g>
+<line id="bitEdge" x1="120" y1="120" x2="120" y2="182" stroke="#D3F1FF" stroke-width="1.4" opacity=".6"/>
+<path d="M141 101 L163 88 M141 109 L152 102.6 M141 117 L158 107" stroke="#C9CFDA" stroke-opacity=".18" stroke-width="1" fill="none"/>
+<g transform="translate(120 120) matrix(1 -0.574 0 1 0 0)"><text x="48" y="56" text-anchor="end" font-family="monospace" font-size="6.2" font-weight="700" letter-spacing="1.3" fill="#D3F1FF" opacity=".18">BIT</text></g>
+<g transform="translate(66 89) matrix(1 0.574 0 1 0 0)">
+<path id="bitGrid" fill="#F3EFE8" opacity=".07"/>
+<path id="bitEyes" fill="#F4FAFF"/>
+</g>
+</g>
+</g>
+<g id="bitDream" fill="#D3F1FF" font-family="monospace" font-weight="700" style="display:none">
+<text class="q-dream" x="160" y="72" font-size="7">0</text>
+<text class="q-dream" x="166" y="66" font-size="9" style="animation-delay:.9s">1</text>
+<text class="q-dream" x="158" y="70" font-size="8" style="animation-delay:1.8s">1</text>
+<text class="q-dream" x="168" y="74" font-size="10" style="animation-delay:2.7s">0</text>
+</g>
+</svg>
+</button>
+</div>
+</div>
 </section>
 
-<div class="cont">
-<article class="proj" aria-labelledby="p1">
-<span class="node on"></span>
-<p class="kicker">01 · EN VIVO</p>
-<h2 id="p1">Aquarius</h2>
-<p class="tagl">Un mar que evoluciona solo.</p>
-<div class="span"><b>2001<span class="lg2"> · Prolog</span></b><i></i><em>hoy<span class="lg2"> · JavaScript</span></em></div>
+<main>
+<section id="experimentos" class="wrap secHead">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:640px">
+<p class="eyebrow mono">EXPERIMENTOS</p>
+<h2 class="disp">Ideas que no caben en un proyecto de cliente.</h2>
+</div>
+<p>Cada uno funciona en vivo y tiene su código abierto.</p>
+</section>
+
+<div class="wrap cards">
+<article id="exp-aquarius" class="card">
+<div class="media">
 <div class="ba" id="ba">
-<div class="baTop" id="baTop"><img src="aquarius/img/antes.jpg" alt="Recreación del acuario original en Prolog: puntos de colores sobre fondo azul, con la consola abajo" width="1280" height="800"></div>
-<div class="baLine" id="baLine"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
-<span class="baTag l">PROLOG</span><span class="baTag r">● en vivo</span>
-<input type="range" id="baR" min="0" max="100" value="50" aria-label="Deslizar entre el acuario original y el actual">
+<img src="aquarius/img/ahora.jpg" alt="Aquarius hoy: isla con palmeras, peces, tiburones y algas bajo el agua" width="1280" height="800" loading="lazy">
+<img class="before" id="baBefore" src="aquarius/img/antes.jpg" alt="Aquarius en su versión original en Prolog: peces de un píxel, plancton y la consola de simulación" width="1280" height="800" loading="lazy">
+<div class="line" id="baLine" aria-hidden="true"><span class="knob">⇆</span></div>
+<input type="range" id="baRange" min="0" max="100" value="50" aria-label="Comparar la versión original en Prolog con la versión actual de Aquarius">
 </div>
-<div class="txt">
-<div>
-<p>En mi juventud programé en Prolog un acuario donde cada pez era un píxel que seguía reglas. Hoy ese mismo mundo evoluciona y aprende: cada pez tiene un pequeño cerebro de neuronas que hereda de su madre con mutaciones. Los que deciden mejor cuándo huir, comer o cazar sobreviven, y generación tras generación la especie aprende. Además, cada uno gana experiencia y recuerda dónde comió y dónde lo atacaron. Con los días nacen especies que nadie diseñó.</p>
-<p>La primera versión la programé en la universidad en <b>Prolog</b>, un lenguaje de inteligencia artificial donde no le dices al computador cómo hacer las cosas, sino qué es verdad, y él deduce el resto. Cada pez era un píxel.</p>
+<div class="baCap"><span>← Antes · Prolog</span><span>Ahora · IA generativa →</span></div>
 </div>
-<div>
-<dl class="vs">
-<div><dt>IA DE REGLAS</dt><dd>Yo escribía a mano cada regla: «si tengo hambre y veo un pez más chico, me lo como».</dd></div>
-<div><dt>IA GENERATIVA</dt><dd>Una IA que aprendió de millones de textos entiende lo que le pido en palabras y escribe el código. Así lo reconstruí: conversando con ella.</dd></div>
-</dl>
-<div class="acts"><a class="btn" href="aquarius/" target="_blank" rel="noopener">Entrar a Aquarius<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lnk" href="https://github.com/creatividadinformatica/aquarius" target="_blank" rel="noopener">ver código ↗</a></div>
-</div>
+<div class="info">
+<div class="meta"><span class="eyebrow mono">01 · VIDA ARTIFICIAL</span><span class="live"><span class="dot"></span>En vivo</span></div>
+<h3 class="disp">Aquarius</h3>
+<p class="tag">Un mar que evoluciona solo.</p>
+<p class="body">En mi juventud programé un acuario donde cada pez era un píxel que seguía reglas. Lo escribí en Prolog, un lenguaje de la <strong class="hl">IA clásica</strong> en el que no le dices al computador cómo hacer las cosas, <strong class="hl">sino qué es verdad, y él deduce el resto</strong>. Hoy ese mismo mundo evoluciona y aprende: cada pez tiene un <strong class="hl">pequeño cerebro de neuronas</strong> que hereda de su madre con mutaciones. Los que deciden mejor cuándo huir, comer o cazar sobreviven, y generación tras generación la especie aprende. Además, cada uno gana experiencia y recuerda dónde comió y dónde lo atacaron. Con los días <strong class="hl">nacen especies que nadie diseñó</strong>.</p>
+<p class="hint">Arrastra la imagen para comparar el Prolog original con la versión de hoy.</p>
+<div class="use"><b>Aplicación posible:</b> simulación de escenarios y modelos “qué pasaría si”.</div>
+<div class="row"><a class="btn sm" href="aquarius/" data-hover="pez">Abrir <span aria-hidden="true">→</span></a><a class="ghost sm" href="https://github.com/creatividadinformatica/aquarius" target="_blank" rel="noopener">Código</a></div>
 </div>
 </article>
 
-<article class="proj" aria-labelledby="p2">
-<span class="node on"></span>
-<p class="kicker">02 · EN VIVO</p>
-<h2 id="p2">Antópolis</h2>
-<p class="tagl">Una ciudad que se organiza sola.</p>
-<div class="span"><b>4 especies</b><i></i><em>4 estaciones</em></div>
-<a class="live" id="live2" href="antopolis/" target="_blank" rel="noopener" aria-label="Entrar a Antópolis"><span class="baTag r">● en vivo</span></a>
-<div class="txt">
-<div>
-<p>Ninguna hormiga sabe dónde está la comida ni cuál es el mejor camino, pero la colonia sí lo descubre. Cada una deja un rastro al volver, los caminos útiles se refuerzan y el orden aparece solo: túneles, guerras, alianzas con pulgones y reinas que heredan rasgos a sus hijas. Y aprenden: las veteranas trabajan y pelean mejor, recuerdan dónde hay comida y dónde las atacaron, y cada colonia hereda un pequeño cerebro de neuronas que evoluciona con cada reina.</p>
-<p>Puedes dejar azúcar y ver cómo, en un rato, llegan decenas de hormigas siguiendo el rastro; poner una ramita de puente sobre un charco o seguir a una sola hormiga y leer su diario.</p>
-</div>
-<div>
-<dl class="vs">
-<div><dt>APRENDEN</dt><dd>Cerebros de neuronas que se heredan y mutan, más memoria y experiencia propia: la colonia mejora sin que nadie la programe para eso.</dd></div>
-<div><dt>IA INSPIRADA</dt><dd>El mismo truco inspira un algoritmo real, la optimización por colonia de hormigas, que se usa para rutas de reparto y redes.</dd></div>
-</dl>
-<div class="acts"><a class="btn" href="antopolis/" target="_blank" rel="noopener">Entrar a Antópolis<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lnk" href="https://github.com/creatividadinformatica/antopolis" target="_blank" rel="noopener">ver código ↗</a></div>
-</div>
+<article id="exp-antopolis" class="card">
+<div class="media"><img class="shot" src="assets/antopolis-captura.jpg" alt="Antópolis: hormiguero en corte con túneles, colmena, avispero y abejas polinizando flores" width="1280" height="800" loading="lazy"></div>
+<div class="info">
+<div class="meta"><span class="eyebrow mono">02 · INTELIGENCIA EMERGENTE</span><span class="live"><span class="dot"></span>En vivo</span></div>
+<h3 class="disp">Antópolis</h3>
+<p class="tag">Una ciudad que se organiza sola.</p>
+<p class="body">Ninguna hormiga sabe dónde está la comida ni cuál es el mejor camino, pero la colonia sí lo descubre. Cada una deja un rastro al volver, los caminos útiles se refuerzan y <strong class="hl">el orden aparece solo</strong>: túneles, guerras, alianzas con pulgones y reinas que heredan rasgos a sus hijas. Y aprenden: las veteranas trabajan y pelean mejor, recuerdan dónde hay comida y dónde las atacaron, y cada colonia hereda un <strong class="hl">pequeño cerebro de neuronas</strong> que evoluciona con cada reina.</p>
+<div class="use"><b>Aplicación posible:</b> optimización de rutas de reparto y de redes.</div>
+<div class="row"><a class="btn sm" href="antopolis/" data-hover="hormiga">Abrir <span aria-hidden="true">→</span></a><a class="ghost sm" href="https://github.com/creatividadinformatica/antopolis" target="_blank" rel="noopener">Código</a></div>
 </div>
 </article>
 
-<article class="soon">
-<span class="node soon"></span>
-<p>03 · SIGUIENTE<span>_</span></p>
-</article>
+<div class="next">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span class="eyebrow mono">03 · PRÓXIMAMENTE</span><span style="font-size:18px">El siguiente experimento ya está en marcha.</span></div>
+<a href="https://github.com/creatividadinformatica/lab" target="_blank" rel="noopener" style="color:var(--muted);min-height:44px;display:flex;align-items:center">Seguir en GitHub ↗</a>
+</div>
+</div>
+
+<section id="proceso" class="wrap proc">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<p class="eyebrow mono">CÓMO TRABAJAMOS</p>
+<h2 class="disp">Del laboratorio a tu empresa.</h2>
+</div>
+<ol class="steps">
+<li><span class="num"><span class="mono">01</span><span></span></span><b>Exploramos</b><p>Probamos una idea nueva sin la presión de un proyecto: un algoritmo, una tecnología o una forma distinta de resolver algo.</p></li>
+<li><span class="num"><span class="mono">02</span><span></span></span><b>Lo publicamos</b><p>Si funciona, queda en vivo y con código abierto para que cualquiera lo vea y lo pruebe.</p></li>
+<li><span class="num"><span class="mono">03</span><span></span></span><b>Lo aplicamos</b><p>Lo que demuestra valor se convierte en una función de software o una aplicación web para nuestros clientes.</p></li>
+</ol>
+</section>
+
+<div class="wrap">
+<section class="cta">
+<div><h2 class="disp">¿Una de estas ideas podría resolver algo en tu empresa?</h2><p>Cuéntanos qué necesitas y vemos cómo llevarlo a producción.</p></div>
+<a class="btn" href="https://creatividadinformatica.cl">Conversemos <span aria-hidden="true">→</span></a>
+</section>
 </div>
 </main>
 
 <footer>
-<div class="wrap">
-<a href="https://creatividadinformatica.cl" target="_blank" rel="noopener"><img src="assets/brand/logo-oscuro.svg" alt="Creatividad Informática" width="82" height="28"></a>
-<nav><a href="https://creatividadinformatica.cl" target="_blank" rel="noopener">creatividadinformatica.cl ↗</a><a href="https://github.com/creatividadinformatica/lab" target="_blank" rel="noopener">github ↗</a></nav>
-<span>© 2026 · código abierto MIT</span>
-</div>
+<div class="wrap"><span>© 2026 Creatividad Informática · Código abierto MIT</span><nav><a href="https://creatividadinformatica.cl">creatividadinformatica.cl</a><a href="https://github.com/creatividadinformatica/lab" target="_blank" rel="noopener">GitHub</a></nav></div>
 </footer>
 
 <script>
-{
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sky=document.getElementById('sky'),sx=sky.getContext('2d');let SW=0,SH=0,stars=[];
-function skySize(){const d=Math.min(2,devicePixelRatio||1);SW=innerWidth;SH=innerHeight;sky.width=SW*d;sky.height=SH*d;sx.setTransform(d,0,0,d,0,0);stars=[];let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<Math.round(SW*SH/9000);i++)stars.push({x:r()*SW,y:r()*SH,a:.15+r()*.45,p:r()*6,z:r()<.12})}
-function drawSky(t){sx.clearRect(0,0,SW,SH);for(const st of stars){const a=st.a*(.65+.35*Math.sin(t*.0012+st.p));sx.fillStyle='rgba(239,233,221,'+a+')';const z=st.z?2:1;sx.fillRect(Math.round(st.x),Math.round(st.y),z,z)}}
-const mc=document.getElementById('moon'),mx=mc.getContext('2d');let M=0;
-function moonSize(){const d=Math.min(2,devicePixelRatio||1),r=mc.getBoundingClientRect();M=r.width;mc.width=M*d;mc.height=M*d;mx.setTransform(d,0,0,d,0,0)}
-const CR=[[-.32,-.22,.17],[.18,.28,.22],[.34,-.3,.12],[-.2,.42,.1],[.05,-.05,.09],[-.48,.12,.08],[.42,.08,.07]];
-function shade(x,y,R,cx,cy,t){const dx=(x-cx)/R,dy=(y-cy)/R,d2=dx*dx+dy*dy;if(d2>1)return null;const z=Math.sqrt(1-d2),lx=-.45,ly=-.35,lz=.82,l=Math.max(0,dx*lx+dy*ly+z*lz);let v=.42+.58*l;for(const [a,b,c] of CR){const q=((dx-a)**2+(dy-b)**2)/(c*c);if(q<1)v*=.82+.18*q}return v}
-function drawMoon(t){const W=M,R=W*.36,cx=W/2,cy=W/2-W*.02;mx.clearRect(0,0,W,W);
-const g=mx.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.36);g.addColorStop(0,'rgba(239,233,221,'+(.16+.04*Math.sin(t*.001))+')');g.addColorStop(1,'rgba(239,233,221,0)');mx.fillStyle=g;mx.fillRect(0,0,W,W);
-const P=Math.max(6,Math.round(W/46));
-for(let y=cy-R;y<cy+R;y+=P)for(let x=cx-R;x<cx;x+=P){const v=shade(x+P/2,y+P/2,R,cx,cy,t);if(v===null)continue;const q=Math.round(v*5)/5;mx.fillStyle='rgb('+Math.round(70+170*q)+','+Math.round(66+164*q)+','+Math.round(60+150*q)+')';mx.fillRect(Math.floor(x),Math.floor(y),P-1,P-1)}
-mx.save();mx.beginPath();mx.rect(cx,0,W,W);mx.clip();
-const lg=mx.createRadialGradient(cx-R*.35,cy-R*.35,R*.1,cx,cy,R*1.05);lg.addColorStop(0,'#fbf7ee');lg.addColorStop(.6,'#d9d2c4');lg.addColorStop(1,'#6e6a63');mx.fillStyle=lg;mx.beginPath();mx.arc(cx,cy,R,0,7);mx.fill();
-for(const [a,b,c] of CR){if(a<0)continue;const x=cx+a*R,y=cy+b*R,rr=c*R;const cg=mx.createRadialGradient(x+rr*.25,y+rr*.25,0,x,y,rr);cg.addColorStop(0,'rgba(120,112,100,.35)');cg.addColorStop(.8,'rgba(120,112,100,.18)');cg.addColorStop(1,'rgba(255,255,255,.08)');mx.fillStyle=cg;mx.beginPath();mx.arc(x,y,rr,0,7);mx.fill()}
-mx.restore();
-mx.strokeStyle='rgba(228,87,46,.9)';mx.lineWidth=1.5;mx.beginPath();mx.moveTo(cx,cy-R*1.22);mx.lineTo(cx,cy+R*1.22);mx.stroke();
-const k=(t*.00025)%1,oy=cy-R*1.22+k*R*2.44;mx.fillStyle='#ff8a5c';mx.beginPath();mx.arc(cx,oy,3,0,7);mx.fill()}
-function loop(t){drawSky(t);drawMoon(t);if(!reduce)requestAnimationFrame(loop)}
-addEventListener('resize',()=>{skySize();moonSize();if(reduce)loop(0)});
-skySize();moonSize();if(reduce)loop(0);else requestAnimationFrame(loop);
-const baR=document.getElementById('baR'),baTop=document.getElementById('baTop'),baLine=document.getElementById('baLine'),ba=document.getElementById('ba');
-const setBA=v=>{baTop.style.clipPath='inset(0 '+(100-v)+'% 0 0)';baLine.style.left=v+'%'};baR.addEventListener('input',()=>setBA(+baR.value));setBA(50);
-const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();const f=document.createElement('iframe');f.src='aquarius/?vista';f.title='Vista en vivo del acuario';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.onload=()=>setTimeout(()=>f.classList.add('on'),400);ba.prepend(f)}},{rootMargin:'200px'});
-io.observe(ba);
-const lv=document.getElementById('live2'),io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();const f=document.createElement('iframe');f.src='antopolis/?vista';f.title='Vista en vivo de Antópolis';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.onload=()=>setTimeout(()=>f.classList.add('on'),600);lv.prepend(f)}},{rootMargin:'200px'});io2.observe(lv);
-}
+// Comparador antes / ahora
+(function(){
+  var r=document.getElementById('baRange'),b=document.getElementById('baBefore'),l=document.getElementById('baLine');
+  function set(v){b.style.clipPath='inset(0 '+(100-v)+'% 0 0)';l.style.left=v+'%'}
+  r.addEventListener('input',function(){set(+r.value)});set(50);
+})();
+
+// Bit, la mascota del Lab
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var btn=$('bit'),body=$('bitBody'),tilt=$('bitTilt'),halo=$('bitHalo'),core=$('bitCore'),edge=$('bitEdge'),eyes=$('bitEyes'),dream=$('bitDream'),shadow=$('bitShadow'),asm=$('bitAssemble');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var P=function(rows){return rows.map(function(r){return r.split('')})};
+  var S={
+    ojos:P(['.........','.##...##.','.##...##.','.##...##.','.........','.........','.........']),
+    curioso:P(['.##...##.','.##...##.','.##...##.','.##...##.','.........','.........','.........']),
+    parpadeo:P(['.........','.........','.........','.##...##.','.........','.........','.........']),
+    feliz:P(['.........','..#...#..','.#.#.#.#.','.........','.........','.........','.........']),
+    standby:P(['.........','.........','.........','#..#.#..#','.##...##.','.........','.........']),
+    habla:P(['.........','.........','.##...##.','.##...##.','.........','.........','.........']),
+    pez:P(['.........','..###....','.#####.##','##.######','.#####.##','..###....','.........']),
+    hormiga:P(['#.#......','.#.......','##.##.###','##.##.###','#.#.#.#.#','.........','.........'])
+  };
+  var CELL=5,OX=4.5,OY=14,PX=4;
+  var sq=function(r,c){var x=OX+c*CELL,y=OY+r*CELL;return 'M'+x+' '+y+'h'+PX+'v'+PX+'h-'+PX+'z'};
+  var grid='';for(var r=0;r<7;r++)for(var c=0;c<9;c++)grid+=sq(r,c);
+  $('bitGrid').setAttribute('d',grid);
+  var floor='',cx=120,cy=198,u=[12,6.9],v=[-12,6.9],n=7;
+  for(var i=-n;i<=n;i++){
+    floor+='M'+(cx+i*u[0]-n*v[0])+' '+(cy+i*u[1]-n*v[1])+'L'+(cx+i*u[0]+n*v[0])+' '+(cy+i*u[1]+n*v[1]);
+    floor+='M'+(cx+i*v[0]-n*u[0])+' '+(cy+i*v[1]-n*u[1])+'L'+(cx+i*v[0]+n*u[0])+' '+(cy+i*v[1]+n*u[1]);
+  }
+  $('bitFloor').setAttribute('d',floor);
+
+  var st={mode:'reposo',sx:0,sy:0,sleeping:false,jump:false,happy:false,booting:true,hover:'',tick:0};
+  var last=Date.now(),greeted=false,bootEnd=Date.now()+1400,mx=null,my=null,raf=0,visible=true,lastSprite='';
+
+  function sprite(){
+    if(st.hover)return [S[st.hover],false];
+    if(st.sleeping)return [S.standby,false];
+    if(st.happy)return [S.feliz,false];
+    if(st.mode==='pensando'){var k=st.tick%10,rows=S.parpadeo.map(function(r){return r.map(function(){return '.'})});for(var c=0;c<9;c++)if(c<=k)rows[3][c]='#';return [rows,false]}
+    if(st.mode==='respondiendo')return [S.habla,false];
+    if(Date.now()%4200<160)return [S.parpadeo,true];
+    return [st.mode==='curioso'?S.curioso:S.ojos,true];
+  }
+  function render(){
+    var mode=st.hover?'curioso':st.mode,sp=sprite(),d='';
+    for(var r=0;r<7;r++)for(var c=0;c<9;c++)if(sp[0][r][c]==='#')d+=sq(r,c);
+    if(d!==lastSprite){eyes.setAttribute('d',d||'M0 0');lastSprite=d}
+    var gy=mode==='curioso'?Math.max(0,st.sy):st.sy;
+    eyes.style.transform=sp[1]?'translate('+st.sx*5+'px,'+gy*5+'px)':'translate(0px,0px)';
+    eyes.setAttribute('class',st.sleeping?'q-breath':'');
+    var active=mode==='pensando'||mode==='respondiendo';
+    var cc=active?'q-pulse':(st.sleeping?'q-heartslow':'q-heart');
+    core.setAttribute('class',cc);halo.setAttribute('class',cc);
+    halo.setAttribute('r',active?46:(st.sleeping?16:30));
+    edge.setAttribute('opacity',active?1:(st.sleeping?.2:.6));
+    shadow.setAttribute('rx',st.jump?32:44);
+    body.setAttribute('class',st.jump?'q-jump':(st.sleeping?'q-sleep':'q-float'));
+    tilt.setAttribute('transform',mode==='curioso'?'rotate(-5 120 120)':'rotate(0 120 120)');
+    dream.style.display=st.sleeping?'':'none';
+  }
+  function set(o){for(var k in o)st[k]=o[k];render()}
+  var timers=[];function later(fn,ms){timers.push(setTimeout(fn,ms))}
+  function hop(happy){set({jump:false,happy:!!happy});later(function(){set({jump:true})},20);later(function(){set({jump:false,happy:false})},800)}
+
+  // arranque: se arma con cubitos
+  if(reduce){body.style.visibility='visible';set({booting:false})}
+  else{
+    later(function(){asm.style.display=''},300);
+    later(function(){asm.style.display='none';body.style.visibility='visible';set({booting:false})},1400);
+  }
+
+  // reloj de estados
+  setInterval(function(){
+    if(!visible||document.hidden)return;
+    var now=Date.now();st.tick++;
+    if(!greeted&&!st.booting&&!st.sleeping&&!st.hover&&now-bootEnd>1500){
+      greeted=true;set({mode:'pensando'});
+      later(function(){set({mode:'respondiendo'})},1400);
+      later(function(){last=Date.now();set({mode:'reposo'});hop(true)},4200);
+    }else if(!st.sleeping&&st.mode==='reposo'&&!st.hover&&!st.booting&&now-last>9000){
+      set({sleeping:true});return;
+    }
+    if(st.mode==='pensando'||(!st.sleeping&&!st.happy))render();
+  },140);
+
+  // mirada: sigue el mouse en toda la página
+  function track(){
+    var r=btn.getBoundingClientRect(),ex=r.left+r.width*.34,ey=r.top+r.height*.46;
+    var dx=mx-ex,dy=my-ey,cl=function(x){return Math.max(-1,Math.min(1,x))};
+    var gx=cl(dx/(innerWidth*.3)),gy=cl(dy/(innerHeight*.32)),sx=st.sx,sy=st.sy,o={};
+    if(Math.hypot(dx,dy)<r.width*.16){sx=0;sy=0}
+    else{var tx=gx,ty=gy<0?gy:gy*2;if(Math.abs(tx-sx)>.62)sx=Math.max(-1,Math.min(1,Math.round(tx)));if(Math.abs(ty-sy)>.62)sy=Math.max(-1,Math.min(2,Math.round(ty)))}
+    if(sx!==st.sx)o.sx=sx;if(sy!==st.sy)o.sy=sy;
+    last=Date.now();
+    if(st.sleeping){o.sleeping=false;hop(false)}
+    if(!st.booting&&(st.mode==='reposo'||st.mode==='curioso')){var near=Math.hypot(dx,dy)<r.width*.25;if(near&&st.mode==='reposo')o.mode='curioso';if(!near&&st.mode==='curioso')o.mode='reposo'}
+    if(Object.keys(o).length)set(o);
+  }
+  function schedule(){if(mx==null||raf)return;raf=requestAnimationFrame(function(){raf=0;track()})}
+  addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;schedule()},{passive:true});
+  addEventListener('scroll',schedule,{passive:true});
+  document.documentElement.addEventListener('mouseleave',function(){var o={sx:0,sy:0};if(st.mode==='curioso')o.mode='reposo';set(o)});
+  addEventListener('touchstart',function(){last=Date.now();if(st.sleeping){set({sleeping:false});hop(false)}},{passive:true});
+
+  // clic: salta feliz
+  btn.addEventListener('click',function(){last=Date.now();set({sleeping:false});hop(true)});
+
+  // leer experimentos: pez u hormiga en su pantalla
+  document.querySelectorAll('[data-hover]').forEach(function(a){
+    var on=function(){last=Date.now();var w=st.sleeping;set({hover:a.getAttribute('data-hover'),sleeping:false});if(w||true)hop(false)};
+    var off=function(){set({hover:''})};
+    a.addEventListener('mouseenter',on);a.addEventListener('focus',on);
+    a.addEventListener('mouseleave',off);a.addEventListener('blur',off);
+  });
+
+  // pausa cuando el hero no está en pantalla
+  new IntersectionObserver(function(es){visible=es[0].isIntersecting},{rootMargin:'100px'}).observe(btn);
+  render();
+})();
 </script>
 </body>
 </html>
