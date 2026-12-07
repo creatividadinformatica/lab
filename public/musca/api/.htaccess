@@ -1,0 +1,3 @@
+<FilesMatch "^(_lib|vigilante)\.php$">
+  Require all denied
+</FilesMatch>
