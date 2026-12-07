@@ -125,6 +125,11 @@ ol.log li.hero span{color:#ffd6ee}
 .fsB{display:inline-flex;align-items:center;gap:8px}.fsB svg{width:18px;height:18px;flex:none}
 #awayOk{background:var(--acc);color:#05231a;border-color:var(--acc);font-weight:800;font-size:16px;min-height:50px;padding:0 24px;border-radius:14px;box-shadow:0 8px 24px -8px var(--acc);animation:okP 1.8s ease-in-out infinite}#awayOk:hover{filter:brightness(1.08)}@keyframes okP{50%{box-shadow:0 8px 30px -4px var(--acc)}}@media(prefers-reduced-motion:reduce){#awayOk{animation:none}}
 @media(max-height:500px){.news{width:min(400px,calc(100% - 24px))!important}.news b{font-size:14px!important}.news small{font-size:11px}}
+
+.away{position:fixed!important;inset:0!important;z-index:200!important;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.awayBox{display:flex;flex-direction:column;max-height:calc(100dvh - 32px);overflow:hidden}
+.awayBox ol{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto;-webkit-overflow-scrolling:touch}
+.awayBox #awayOk{flex:none;width:100%;margin-top:14px}
 .fsBar{display:none}
 .app.fs .stage{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;margin:0!important;border-radius:0!important;box-shadow:none!important;z-index:100}
 .app.fs .fsBar{display:flex;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));gap:6px;z-index:8}
