@@ -56,6 +56,8 @@ button[aria-pressed=true]{background:var(--acc);color:#2a1a05;border-color:var(-
 .card .row{display:flex;justify-content:space-between;gap:8px}
 .card .row span:last-child{font-weight:700}
 .card .fol{width:100%;min-height:36px;margin-top:8px;font-size:14px}.card .row.dead span{color:#ff9a8a}
+.brain{margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12)}.brain small{display:block;font-size:11.5px;color:var(--mute);margin-bottom:2px}
+.lchart{width:100%;height:120px;display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px}.lleg{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:12.5px;color:var(--mute);margin:6px 0 0}.lleg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:-6px}
 .dy{list-style:none;margin:8px 0 0;padding:6px 0 0;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:2px;font-size:12.5px;color:#e6d9c5}.dy b{display:inline;font:700 12px Nunito,system-ui,sans-serif;color:var(--acc);padding:0;margin-right:4px}
 .card .x{position:absolute;top:4px;right:4px;min-height:32px;min-width:32px;padding:0;border:0;background:none;font-size:18px;color:var(--mute)}
 .panel{padding-block:16px 28px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:grid;gap:18px;align-content:start}
@@ -159,7 +161,7 @@ header{grid-column:1/-1}
 <div class="clock wx" id="wx">Primavera</div>
 <div class="news" id="news"><small id="newsK"></small><b id="newsT"></b></div>
 <div class="hint" id="hint">Toca un bicho para seguirlo, o el pasto para usar la herramienta de abajo</div>
-<div class="card" id="card" hidden><button class="x" id="cx" aria-label="Cerrar">×</button><b id="cT"></b><div id="cR"></div><ol class="dy" id="cD" hidden></ol><button id="cF" class="fol">Seguir</button></div>
+<div class="card" id="card" hidden><button class="x" id="cx" aria-label="Cerrar">×</button><b id="cT"></b><div id="cR"></div><div class="brain" id="cB" hidden></div><ol class="dy" id="cD" hidden></ol><button id="cF" class="fol">Seguir</button></div>
 <div class="pastTag" id="pastTag" hidden></div>
 <button class="heroChip" id="heroB" hidden></button>
 <div class="away" id="away" hidden><div class="abox"><b id="awayT">Mientras no estabas…</b><p id="awayP"></p><div class="pbar"><i id="awayBar"></i></div><ul id="awayL"></ul><button id="awayOk" hidden>Ver la pradera</button></div></div>
@@ -177,9 +179,10 @@ header{grid-column:1/-1}
 <div class="panel" id="panel">
 <section><h2>Pradera <span class="cnt" id="seedTxt"></span> <button class="seedB" id="shareSeed">Copiar enlace de esta pradera</button></h2><div class="cols" id="cols"></div>
 <p class="note">Las recolectoras dejan un rastro de feromonas al volver con comida; las demás lo siguen y el camino se refuerza. Nadie las dirige: el orden aparece solo. Las abejas llevan polen de flor en flor; solo las flores polinizadas dan semillas y brotes nuevos. Cada estación dura 8 días: en invierno todo se detiene y vive de lo que guardó.</p></section>
+<section><h2>Cómo aprenden</h2><canvas class="lchart" id="lchart"></canvas><p class="lleg"><i style="background:#8d847c"></i>comida por obrera negra <i style="background:#d9583a"></i>por obrera roja <i style="background:#f2b54a"></i>néctar por abeja <i style="background:#d9c23a"></i>caza de avispas</p><div class="genes lst" id="lstats"></div><p class="note">Cada hormiga gana experiencia: las veteranas caminan más rápido y pelean mejor. Recuerdan dónde encontraron comida y vuelven ahí, y evitan los lugares donde las atacaron. Las abejas memorizan su flor favorita y las avispas aprenden a no meterse con los soldados. Además, cada colonia tiene un pequeño cerebro de neuronas que decide cuánto confiar en el rastro, explorar o recordar; la reina lo hereda a sus hijas con mutaciones y los linajes que deciden mejor sobreviven.</p></section>
 <section><h2>Linajes</h2><div id="lines"></div><p class="note">Cada reina nueva hereda los genes de su madre con pequeñas mutaciones: tamaño, mandíbulas, color, agresividad. Las colonias que sobreviven transmiten sus rasgos; las que mueren son reemplazadas por reinas de otras praderas.</p></section>
 <section><h2>Hitos <span class="cnt" id="hiN"></span></h2><div class="hitos" id="hitos"></div></section>
-<section><h2>Sobre Antópolis</h2><p class="note">Un hormiguero en corte que vive solo: dos colonias, una colmena, un avispero, arañas, pulgones y lombrices, con estaciones, clima y evolución. Nadie dirige a las hormigas: cada una sigue reglas simples y el orden aparece solo. La construí conversando con una IA generativa, fase por fase.</p><p class="note"><a href="../" class="tl">Más experimentos en el Lab</a> · <a href="https://github.com/creatividadinformatica/lab/tree/main/public/antopolis" target="_blank" rel="noopener" class="tl">código en GitHub ↗</a></p></section>
+<section><h2>Sobre Antópolis</h2><p class="note">Una ciudad que se organiza sola. Ninguna hormiga sabe dónde está la comida ni cuál es el mejor camino, pero la colonia sí lo descubre: cada una deja un rastro al volver y los caminos útiles se refuerzan. Y aprenden: ganan experiencia, recuerdan, y cada colonia hereda un pequeño cerebro de neuronas que evoluciona con cada reina. La construí conversando con una IA generativa, fase por fase.</p><p class="note"><a href="../" class="tl">Más experimentos en el Lab</a> · <a href="https://github.com/creatividadinformatica/lab/tree/main/public/antopolis" target="_blank" rel="noopener" class="tl">código en GitHub ↗</a></p></section>
 <section><h2>Crónica</h2><ol class="log" id="log"></ol></section>
 </div>
 </div>
@@ -210,7 +213,7 @@ for(let i=0;i<(port?3:Math.round(5*W/420));i++)S.flowers.push({x:rr(14,W-14),h:r
 for(let i=0;i<8;i++)S.stones.push({x:rr(5,W-5),r:rr(1.5,3.5)});
 const hd=Math.round(Math.min(S.cols*.26,58)),ex=[Math.round(S.cols/2)-hd,Math.round(S.cols/2)+hd];
 for(let k=0;k<2;k++)S.colonies.push(makeColony(k,ex[k],{agg:rr(.35,.65),sold:rr(.1,.18),spd:rr(.95,1.05),range:rr(.55,.75),size:rr(.92,1.08),mand:rr(.9,1.1),tone:rr(-.08,.08)},true));
-initFlyers(port);initClima();initSpiders();initBichos();S.hitos={};S.lines=[[],[]];for(const col of S.colonies)newLine(col,'inicio');fixS();buildSoil();
+initFlyers(port);initClima();initSpiders();initBichos();S.hitos={};S.lines=[[],[]];for(const col of S.colonies){col.genes.nn=nnNew(5,3,3,.4);newLine(col,'inicio')}fixS();buildSoil();
 log('Amanece en la pradera: dos colonias de hormigas bajo tierra, una colmena colgando del árbol y un avispero de papel en la rama del otro lado.','good');
 closeCard();
 }
@@ -335,6 +338,14 @@ function fxTick(t){for(const q of S.fx){q.a++;if(q.a<0)continue;if(q.k==='wing')
 S.fx=S.fx.filter(q=>q.a<(q.life||30));
 if(S.season===2&&rnd()<.03&&S.fx.length<60){const T=S.tree;S.fx.push({k:'leaf',x:T.x+rr(-14,20),y:T.top+rr(0,16),vx:rr(.05,.25),vy:rr(.12,.25),a:0,life:900,c:['#c0702a','#d99a3a','#a8501e'][ri(0,2)]})}}
 
+const g2=()=>(rnd()+rnd()+rnd()-1.5)*1.15;
+function nnNew(ni,nh,no,s){const w=[];for(let i=0;i<(ni+1)*nh+(nh+1)*no;i++)w.push(Math.round(g2()*s*1000)/1000);return{ni,nh,no,w}}
+function nnRun(n,x){const h=[];let k=0;for(let j=0;j<n.nh;j++){let s=n.w[k++];for(let i=0;i<n.ni;i++)s+=n.w[k++]*x[i];h.push(Math.tanh(s))}const o=[];for(let j=0;j<n.no;j++){let s=n.w[k++];for(let i=0;i<n.nh;i++)s+=n.w[k++]*h[i];o.push(1/(1+Math.exp(-s)))}return o}
+function nnMut(n,r){return{ni:n.ni,nh:n.nh,no:n.no,w:n.w.map(v=>Math.round(cl(v+g2()*r,-4,4)*1000)/1000)}}
+function nnSvg(n,labels){const W2=230,H2=80,L=[n.ni,n.nh,n.no],X=[10,95,170],pos=L.map((c,l)=>Array.from({length:c},(_,i)=>[X[l],10+(H2-20)*(c===1?.5:i/(c-1))]));let k=0,s='';const ln=(a,b,w)=>{const a2=Math.min(1,Math.abs(w)/2);s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(w>0?'#f2b54a':'#8fc6ff')+'" stroke-opacity="'+(.3+a2*.7).toFixed(2)+'" stroke-width="'+(.6+a2*2).toFixed(2)+'"/>'};
+for(let j=0;j<n.nh;j++){k++;for(let i=0;i<n.ni;i++)ln(pos[0][i],pos[1][j],n.w[k++])}for(let j=0;j<n.no;j++){k++;for(let i=0;i<n.nh;i++)ln(pos[1][i],pos[2][j],n.w[k++])}
+pos.forEach((col,l)=>col.forEach(([x,y],i)=>{s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#1c1611" stroke="#f3ebe0" stroke-width="1"/>';if(l===2)s+='<text x="'+(x+8)+'" y="'+(y+3.5)+'" font-size="9.5" fill="#f3ebe0">'+labels[i]+'</text>'}));
+return '<svg viewBox="0 0 '+W2+' '+H2+'" width="100%" role="img" aria-label="Cerebro de la colonia: sensores, neuronas y decisiones">'+s+'</svg>'}
 /* ---------- ants ---------- */
 const NAMES=['Ana','Bea','Cata','Dora','Eli','Fran','Gabi','Hilda','Isa','Juana','Kira','Lola','Mila','Nina','Olga','Pía','Rita','Sofi','Tere','Vale','Abril','Blanca','Celia','Dafne','Elvira','Flor','Greta','Inés','Jimena','Luna','Maite','Noa','Paz','Rosa','Sara','Trini','Úrsula','Vera','Yuli','Zoe'];
 function mkAnt(k,caste,x,y){const col=S.colonies[k]||{genes:{spd:1}};const a={id:++S.uid,k,caste,x,y,vx:0,vy:0,state:'tun',goal:'wander',role:caste==='w'?'nurse':caste==='s'?'guard':'queen',hp:caste==='q'?90:caste==='s'?24:10,max:0,age:0,life:caste==='q'?DAY*rr(70,110):caste==='s'?DAY*rr(22,30):DAY*rr(16,24),carry:null,tc:-1,tr:-1,head:[rnd()<.5?1:-1,rnd()<.4?1:0],dig:0,ph:rnd()*6,fight:0,face:1,spd:(caste==='q'?.18:caste==='s'?.42:.5)*(col.genes?col.genes.spd:1),born:dayOf(S.t),kills:0,trips:0};const G=col.genes||{};a.sz=caste==='q'?1:(G.size||1)*rr(.94,1.06);a.tn=G.tone||0;a.hp*=a.sz;a.spd/=Math.sqrt(a.sz);a.max=a.hp;S.ants.push(a);return a}
@@ -369,7 +380,7 @@ if(a.goal==='wander'&&a.caste==='q'&&col.distQ[i]>3)a.goal='down';
 if(col.distE[i]<0&&col.distQ[i]<0&&a.goal!=='wander')a.goal='wander'}}
 function arrive(a,col){
 if(a.host!=null){a.goal='wander';return}
-if(a.carry&&a.carry.t==='food'){diary(a,'Deja la comida en la despensa');col.food+=a.carry.v;const f=a.carry.f;a.carry=null;a.trips++;
+if(a.carry&&a.carry.t==='food'){diary(a,'Deja la comida en la despensa');col.food+=a.carry.v;col.dayFood=(col.dayFood||0)+a.carry.v;a.xp=(a.xp||0)+1;if(a.xp===5)diary(a,'Ya es una recolectora experta');const f=a.carry.f;a.carry=null;a.trips++;
 if(f&&S.food.includes(f)&&f.v>0){a.role='forage';a.goal='up';a.tgtF=f;let n=0;const want=3+Math.round(col.genes.agg*3);for(const o of S.ants){if(n>=want)break;if(o.k===a.k&&o.caste==='w'&&o.state==='tun'&&!o.carry&&o.role!=='dig'&&o.host==null&&!o.tgtF&&Math.hypot(o.x-a.x,o.y-a.y)<40){o.role='forage';o.goal='up';o.tgtF=f;o.tc=-1;n++;diary(o,'Una compañera la recluta para ir por azúcar')}}return}
 assign(a);return}
 if(a.caste==='q'){a.goal='wander';return}
@@ -389,7 +400,7 @@ function dropSoil(a,col){a.carry=null;col.mound=Math.min(260,col.mound+1);a.stat
 
 function stepSurface(a,col){
 const L=light(S.t),ent=(col.ent>=0?col.ent:col.ex)*CS+CS,range=S.W*col.genes.range*.5,ph=col.ph,xi=Math.round(cl(a.x,0,S.W-1));
-let sp=a.spd*(a.carry?.8:1)*S.cf;
+let sp=a.spd*(a.carry?.8:1)*S.cf*(1+Math.min(.25,(a.xp||0)*.03));
 if(a.milk>0){a.milk--;const d=a.milkF,f=d&&d.f,h=f?f.h*.42:4,u=a.milk>35?(70-a.milk)/35:a.milk/35;a.climbY=h*u;a.vx=0;if(a.milk===0){a.climbY=0;if(d&&f&&S.flowers.includes(f)&&d.v>=1){f.hd-=1;d.v--;a.carry={t:'food',v:1.3*(a.sz||1),c:'#d8eaa0',sug:true,f:d};diary(a,'Ordeña a los pulgones y bebe mielada');if(!S.flags.milk){S.flags.milk=1;log('Las hormigas descubren los pulgones: les acarician el lomo con las antenas y beben la mielada. A cambio, los cuidan.','good')}}else a.tgtF=null}return}
 if(a.raidGo){const o=S.colonies[1-a.k];if(!o||!o.alive||o.founding||o.ent<0){a.raidGo=0;return}const ox=o.ent*CS+CS,d=ox-a.x;a.face=Math.sign(d)||1;a.x+=Math.sign(d)*Math.min(Math.abs(d),sp*1.1);if(Math.abs(d)<1){a.raidGo=0;a.host=1-a.k;a.raidT=0;a.state='tun';a.x=cx(o.ent);a.y=cy(0);a.tc=-1;a.goal='down'}return}
 if(a.carry||!antOut()||a.goal==='home'||(a.role!=='forage'&&a.caste==='w')){
@@ -401,10 +412,15 @@ if(a.caste==='s'){if(a.tgtX===undefined||Math.abs(a.tgtX-a.x)<1)a.tgtX=cl(ent+rr
 if(a.tgtF){const f=a.tgtF;if(!S.food.includes(f)||f.v<=0||f.dead)a.tgtF=null}
 let best=a.tgtF,bd=best?Math.abs(best.x-a.x):14;if(!best)for(const f of S.food){if(f.v<=0||(f.k==='dew'&&f.v<1))continue;const d=Math.abs(f.x-a.x),rich=f.k==='sugar'||f.k==='honey'?150:f.k==='beetle'||f.k==='worm'?60:f.k==='dew'?(f.v>=1?85:-99):0;if(d<bd||d<rich&&d<bd+rich*.5){bd=d;best=f}}
 if(best){const d=best.x-a.x;a.face=Math.sign(d)||a.face;if(Math.abs(d)<1.5&&best.k==='dew'){if(best.v>=1&&best.f){a.milk=70;a.milkF=best;a.face=1}else a.tgtF=null;return}
-if(Math.abs(d)<1.5){diary(a,best.k==='honey'?'¡Encontró miel!':best.k==='sugar'?'¡Encontró azúcar!':best.k==='worm'?'Corta un trozo de lombriz':best.k==='beetle'?'Corta un trozo de escarabajo':best.k==='corpse'?'Recoge un insecto muerto':'Recoge una semilla');best.v--;const rich=best.k==='sugar'||best.k==='honey'||best.k==='beetle'||best.k==='worm';a.carry={t:'food',v:(best.k==='sugar'||best.k==='honey'?1.6:1)*(a.sz||1),c:best.k==='sugar'?'#fbf7ef':best.col,sug:rich,f:rich?best:null};if(rich&&!S.flags['sug'+a.k]&&(best.k==='sugar'||best.k==='honey')){S.flags['sug'+a.k]=1;log('Una exploradora '+(a.k?'roja':'negra')+' encontró el azúcar y vuelve dejando un rastro fuerte. Pronto llegarán muchas más.','good')}if(best.v<=0)best.dead=true;a.trips=a.trips;return}a.x+=Math.sign(d)*Math.min(Math.abs(d),sp);return}
+if(Math.abs(d)<1.5){if(best.k==='seed'||best.k==='crumb'||best.k==='corpse'){if(!a.mem||Math.abs(a.mem.x-best.x)>6)diary(a,'Memoriza el lugar donde encontró comida');a.mem={x:best.x,n:3}}diary(a,best.k==='honey'?'¡Encontró miel!':best.k==='sugar'?'¡Encontró azúcar!':best.k==='worm'?'Corta un trozo de lombriz':best.k==='beetle'?'Corta un trozo de escarabajo':best.k==='corpse'?'Recoge un insecto muerto':'Recoge una semilla');best.v--;const rich=best.k==='sugar'||best.k==='honey'||best.k==='beetle'||best.k==='worm';a.carry={t:'food',v:(best.k==='sugar'||best.k==='honey'?1.6:1)*(a.sz||1),c:best.k==='sugar'?'#fbf7ef':best.col,sug:rich,f:rich?best:null};if(rich&&!S.flags['sug'+a.k]&&(best.k==='sugar'||best.k==='honey')){S.flags['sug'+a.k]=1;log('Una exploradora '+(a.k?'roja':'negra')+' encontró el azúcar y vuelve dejando un rastro fuerte. Pronto llegarán muchas más.','good')}if(best.v<=0)best.dead=true;a.trips=a.trips;return}a.x+=Math.sign(d)*Math.min(Math.abs(d),sp);return}
 const l=ph[cl(xi-6,0,S.W-1)],rr2=ph[cl(xi+6,0,S.W-1)];
 const near=Math.abs(a.x-ent)<5,out=near?(rr2>l?1:-1):Math.sign(a.x-ent),ahead=ph[cl(xi+out*6,0,S.W-1)];
-if(ahead>.35&&(near?Math.max(l,rr2)>.35:true)&&rnd()<.97){a.face=out}else if(rnd()<.02)a.face*=-1;
+const fearOn=a.fear&&S.t-a.fear.t<DAY*1.5&&Math.abs(a.x-a.fear.x)<22;
+if(!a.o||(S.t+a.id)%12===0)a.o=nnRun(col.genes.nn,[Math.min(1,ahead/8),Math.min(1,Math.abs(a.x-ent)/range),a.mem?1:0,fearOn?1:0,L]);const trailP=.55+.44*a.o[0],expl=.04*a.o[1],memP=a.o[2];
+if(fearOn){a.face=Math.sign(a.x-a.fear.x)||a.face}
+else if(a.mem&&memP>.35&&Math.abs(a.mem.x-a.x)>2.5){a.face=Math.sign(a.mem.x-a.x)}
+else{if(a.mem&&Math.abs(a.mem.x-a.x)<=2.5){a.mem.n--;if(a.mem.n<=0){a.mem=null;diary(a,'Ya no queda comida donde recordaba')}}
+if(ahead>.35&&(near?Math.max(l,rr2)>.35:true)&&rnd()<trailP){a.face=out}else if(rnd()<expl)a.face*=-1}
 if(Math.abs(a.x-ent)>range)a.face=Math.sign(ent-a.x)||1;
 a.x+=a.face*sp;if(a.x<2||a.x>S.W-2){a.face*=-1;a.x=cl(a.x,2,S.W-2)}
 }
@@ -424,11 +440,11 @@ if(col.flood>.5&&flooded(a)){a.hp-=.012;a.cause='flood';if(a.goal==='up'||a.goal
 if(a.age>a.life&&a.caste!=='q'){a.hp=0;a.cause='old';continue}
 if(a.age>a.life&&a.caste==='q'){a.hp=0;a.cause='old';continue}
 if(a.zombie){a.fight=0;stepZombie(a);continue}
-if(a.fight){const b=S.ants.find(o=>o.id===a.fight);if(!b||b.hp<=0){a.fight=0;if(b&&b.hp<=0){a.kills++;col.kills++;diary(a,'Venció a su rival')}}else{b.hp-=(a.caste==='s'?.5:a.caste==='q'?.7:.16)*(1+(col.genes.agg-.5)*.4)*(col.genes.mand||1)*Math.sqrt(a.sz||1)*(a.state==='tun'&&(()=>{const [c,r]=cellOf(a.x,a.y);return c>=0&&c<S.cols&&r>=0&&r<S.rows&&S.own[idx(c,r)]===a.k+1})()?1.7:1);a.x+=(rnd()-.5)*.6;if(a.state!=='surf')a.y+=(rnd()-.5)*.4;if(b.hp<=0){b.cause='fight';b.killer=a.k}continue}}
+if(a.fight){const b=S.ants.find(o=>o.id===a.fight);if(!b||b.hp<=0){a.fight=0;if(b&&b.hp<=0){a.kills++;col.kills++;a.xp=(a.xp||0)+3;diary(a,'Venció a su rival')}}else{b.hp-=(a.caste==='s'?.5:a.caste==='q'?.7:.16)*(1+(col.genes.agg-.5)*.4)*(col.genes.mand||1)*Math.sqrt(a.sz||1)*(1+Math.min(.5,(a.xp||0)*.03))*(a.state==='tun'&&(()=>{const [c,r]=cellOf(a.x,a.y);return c>=0&&c<S.cols&&r>=0&&r<S.rows&&S.own[idx(c,r)]===a.k+1})()?1.7:1);a.x+=(rnd()-.5)*.6;if(a.state!=='surf')a.y+=(rnd()-.5)*.4;if(b.hp<=0){b.cause='fight';b.killer=a.k}continue}}
 // enemies nearby
 if(!a.fight&&(a.caste!=='w'||rnd()<col.genes.agg*.25)){const gx=(a.x/8)|0,gy=(a.y/8)|0,pre=a.state==='surf'?'s':'t';let foe=null;
 for(let dx=-1;dx<=1&&!foe;dx++)for(let dy=-1;dy<=1&&!foe;dy++){const g=grid.get(pre+(gx+dx)+','+(gy+dy));if(!g)continue;for(const b of g)if(b.k!==a.k&&b.hp>0&&Math.hypot(b.x-a.x,b.y-a.y)<4.5){foe=b;break}}
-if(foe){a.fight=foe.id;if(!foe.fight)foe.fight=a.id;diary(a,'Pelea con una '+(foe.k?'roja':'negra'));diary(foe,'La ataca una '+(a.k?'roja':'negra'));if(rnd()<.15)snd('clash');if(!S.flags.war){S.flags.war=1;log('Primera pelea: una hormiga negra y una roja se enfrentan por el territorio.','war')}continue}}
+if(foe){a.fight=foe.id;if(!foe.fight)foe.fight=a.id;if(a.state==='surf'){a.fear={x:a.x,t:S.t};foe.fear={x:foe.x,t:S.t}}diary(a,'Pelea con una '+(foe.k?'roja':'negra'));diary(foe,'La ataca una '+(a.k?'roja':'negra'));if(rnd()<.15)snd('clash');if(!S.flags.war){S.flags.war=1;log('Primera pelea: una hormiga negra y una roja se enfrentan por el territorio.','war')}continue}}
 if(a.digT>0){a.digT--;a.x+=(rnd()-.5)*.3;if(a.digT===0){diary(a,'Cava el túnel un poco más');const f=a.fi;if(f&&!f.done)advanceFront(col,f);a.carry={t:'soil'};a.goal='up';a.tc=-1}continue}
 if(col.founding&&a.caste==='q')continue;
 if(a.init&&S.colonies[a.k]===col){a.init=0;assign(a)}
@@ -437,7 +453,7 @@ const nav=a.host!=null&&S.colonies[a.host]&&S.colonies[a.host].alive?S.colonies[
 if(a.caste==='w'&&a.state==='tun'&&!a.carry&&a.role==='nurse'&&(a.id+t)%240===0)assign(a);
 if(a.state==='tun'&&a.goal==='wander'&&a.caste==='w'&&(a.id+t)%90===0&&!(col.flood>.5&&flooded(a))){if(a.carry&&a.carry.t==='soil')a.goal='up';else if(a.carry)a.goal='down';else if(a.role==='forage'){if(antOut())a.goal='up';else if(rnd()<.3)a.role='nurse'}}
 if(a.state==='surf'){const x0=a.x;stepSurface(a,col);if(a.state==='surf')puddleCheck(a,x0)}else stepTunnel(a,nav)}
-stepFlyers(t);stepSpiders(t,L);stepBichos(t,L);if(t%30===0)hitosTick();rareTick(t);puddleTick(t);if(t%DAY===Math.round(DAY*8/24)&&(!S.hero||S.hero.dead||dayOf(t)-S.hero.day>=2||!findAny(S.hero.id)))pickHero();if(TL.mode==='live'&&t%DAY===DAY/2)pushSnap();
+stepFlyers(t);stepSpiders(t,L);stepBichos(t,L);if(t%30===0)hitosTick();if(t%DAY===0)learnDay(t);rareTick(t);puddleTick(t);if(t%DAY===Math.round(DAY*8/24)&&(!S.hero||S.hero.dead||dayOf(t)-S.hero.day>=2||!findAny(S.hero.id)))pickHero();if(TL.mode==='live'&&t%DAY===DAY/2)pushSnap();
 // deaths
 for(const a of S.ants){if(a.hp>0||a.gone)continue;a.gone=1;const col=S.colonies[a.k];col.lost++;
 if(a.cause==='wasp'||a.cause==='fungus'){}else if(a.state==='surf'&&a.cause==='fight')S.food.push({x:a.x,v:a.caste==='s'?3:2,k:'corpse',col:PAL[a.k].body,ph:0});
@@ -498,7 +514,7 @@ const b={id:++S.uid,type,caste,x:ex,y:ey,vx:0,vy:0,state:'in',inT:ri(30,200),tgt
 const flyOut=b=>b.state!=='in'&&b.hp>0;
 function steer(b,tx,ty,sp,wob){const dx=tx-b.x,dy=ty-b.y,d=Math.hypot(dx,dy)||1;const k=.12;b.vx=b.vx*(1-k)+(dx/d*sp)*k+(rnd()-.5)*wob;b.vy=b.vy*(1-k)+(dy/d*sp)*k+(rnd()-.5)*wob;const v=Math.hypot(b.vx,b.vy);if(v>sp*1.3){b.vx*=sp*1.3/v;b.vy*=sp*1.3/v}b.x+=b.vx;b.y+=b.vy;if(b.y>S.surf-1.5){b.y=S.surf-1.5;b.vy=-Math.abs(b.vy)}return d}
 function fTop(f){return[f.x+Math.sin(S.t*.015+f.ph)*1.2,S.surf-f.h*f.grow-1.6]}
-function pickFlower(b,near){let best=null,bv=-1;for(const f of S.flowers){if(f.grow<.8||f.wilt)continue;let v=f.n+rnd()*.5-Math.abs(f.x-b.x)/S.W*(near?2:1.2);if(f===b.last)v-=.6;if(v>bv){bv=v;best=f}}return best}
+function pickFlower(b,near){let best=null,bv=-1;for(const f of S.flowers){if(f.grow<.8||f.wilt)continue;let v=f.n+rnd()*.5-Math.abs(f.x-b.x)/S.W*(near?2:1.2);if(f===b.last)v-=.6;if(f===b.fav&&f.n>.3)v+=.5;if(v>bv){bv=v;best=f}}return best}
 
 function stepFlyers(t){const L=light(t),H=S.hive,N=S.wn;
 // flowers
@@ -558,10 +574,10 @@ const d=steer(b,w.x,w.y,sp*1.25,.05);if(d<2.5){b.latch=w.id;w.on.push(b.id);if(!
 if((L<.15||S.temp<9||S.rain>.45)&&b.state!=='home'){b.state='home'}
 if(b.state==='out'){const f=b.tgt;if(!f||!S.flowers.includes(f)||f.wilt){b.tgt=pickFlower(b,true);if(!b.tgt)b.state='home';return}const [tx,ty]=fTop(f);if(steer(b,tx,ty,sp,.04)<1.6){b.state='sip';b.sipT=ri(40,70)}return}
 if(b.state==='sip'){const f=b.tgt;if(!f||!S.flowers.includes(f)){b.state='home';return}const [tx,ty]=fTop(f);b.x+=(tx-b.x)*.3;b.y+=(ty-.5-b.y)*.3;b.vx*=.5;b.vy*=.5;
-if(--b.sipT>0)return;const take=Math.min(f.n,.3);if(f.n>.55)b.rich=f;f.n-=take;b.load+=take;
+if(--b.sipT>0)return;const take=Math.min(f.n,.3);if(f.n>.55){b.rich=f;if(b.fav!==f){b.fav=f;diary(b,'Memoriza una flor llena de néctar')}}f.n-=take;b.load+=take;
 diary(b,'Toma néctar de una flor');if(b.pollen&&b.last&&b.last!==f&&!f.pol){f.pol=1;S.pollinated++;diary(b,'¡Polinizó una flor!');if(!S.flags.pol){S.flags.pol=1;log('Una abeja lleva polen de una flor a otra: la flor queda polinizada y pronto dará semillas.','good')}}
 b.pollen=1;b.last=f;if(b.load<.55&&rnd()<.7){b.tgt=pickFlower(b,true);b.state=b.tgt?'out':'home'}else b.state='home';return}
-if(b.state==='home'){if(steer(b,hx,hy,sp,.03)<1.8){H.honey=Math.min(120,H.honey+b.load*1.15);if(b.load>0){b.trips++;H.trips++}b.load=0;
+if(b.state==='home'){if(steer(b,hx,hy,sp,.03)<1.8){H.honey=Math.min(120,H.honey+b.load*1.15);if(b.load>0){b.trips++;H.trips++;H.dayN=(H.dayN||0)+b.load}b.load=0;
 if(b.rich&&S.flowers.includes(b.rich)&&rnd()<H.genes.dance&&L>.3){b.state='dance';diary(b,'Baila para avisar dónde hay néctar');b.dT=110;let n=0;for(const o of S.bees)if(o.type==='bee'&&o.state==='in'&&o.caste==='w'&&n<3){o.tgt=b.rich;o.inT=Math.min(o.inT,ri(60,120));n++}
 if(!S.flags.dance){S.flags.dance=1;log('Una abeja baila en la entrada de la colmena: con su danza le indica a las demás dónde hay flores llenas de néctar.','good')}b.rich=null}
 else{b.state='in';b.inT=ri(40,160);b.tgt=null}}return}
@@ -574,19 +590,19 @@ if(w.hp<=0){w.cause='ball';for(const id of w.on){const o=S.bees.find(x=>x.id===i
 if(w.state==='in'){if(--w.inT>0)return;if(L<.3||S.temp<13||S.rain>.3||!N.alive){w.inT=100;return}if(N.food>14&&rnd()<.7){w.inT=ri(300,700);return}w.state='hunt';w.x=nx;w.y=ny;w.px=rr(10,S.W-10);w.py=rr(S.surf*.35,S.surf*.85);return}
 if((L<.12||S.rain>.45)&&w.state!=='carry'&&w.state!=='home'&&w.state!=='raid')w.state='home';
 if(w.state==='home'){if(steer(w,nx,ny,sp,.03)<2){w.state='in';w.inT=ri(150,300)}return}
-if(w.state==='hunt'){if(steer(w,w.px,w.py,sp*.75,.05)<4){w.px=rr(10,S.W-10);w.py=rr(S.surf*.35,S.surf*.88);if(rnd()<.12){w.state='home';return}}
+if(w.state==='hunt'){if(steer(w,w.px,w.py,sp*.75,.05)<4){if(w.mH&&rnd()<.6){w.px=cl(w.mH.x+rr(-25,25),10,S.W-10);w.py=cl(w.mH.y+rr(-10,10),S.surf*.3,S.surf*.9)}else{w.px=rr(10,S.W-10);w.py=rr(S.surf*.35,S.surf*.88)}if(rnd()<.12){w.state='home';return}}
 if(w.cd<=0&&(t+w.id)%15===0){let best=null,bd=46*(.7+N.genes.agg*.6);
-for(const a of S.ants){if(a.hp<=0||a.state!=='surf'||a.caste==='q')continue;const d=Math.hypot(a.x-w.x,S.surf-2-w.y);if(d<bd){bd=d;best=a}}
-for(const b of bees){if(b.state!=='out'&&b.state!=='sip'&&b.state!=='home')continue;const d=Math.hypot(b.x-w.x,b.y-w.y)*1.2;if(d<bd){bd=d;best=b}}
+for(const a of S.ants){if(a.hp<=0||a.state!=='surf'||a.caste==='q'||(w.fearS&&a.caste==='s'))continue;const d=Math.hypot(a.x-w.x,S.surf-2-w.y)*(w.likeB?1.4:1);if(d<bd){bd=d;best=a}}
+for(const b of bees){if(b.state!=='out'&&b.state!=='sip'&&b.state!=='home')continue;const d=Math.hypot(b.x-w.x,b.y-w.y)*(w.likeB?.8:1.2);if(d<bd){bd=d;best=b}}
 if(best){w.prey=best;w.state='dive';diary(w,'Se lanza en picada sobre '+(best.type?'una abeja':'una hormiga'))}}
 const sug=S.food.find(f=>(f.k==='beetle'||f.k==='worm'||f.k==='sugar'||f.k==='honey'||(f.k==='corpse'&&f.col==='#d9a53a'))&&Math.abs(f.x-w.x)<30&&f.v>0);if(sug&&w.cd<=0&&rnd()<.05){w.prey={food:sug};w.state='dive'}return}
 if(w.state==='dive'){const p=w.prey;
 if(p&&p.food){if(!S.food.includes(p.food)||p.food.v<=0){w.state='hunt';return}if(steer(w,p.food.x,S.surf-2.5,sp,.02)<2){p.food.v-=1;if(p.food.v<=0)p.food.dead=true;w.carry={c:'#e8d9b8'};w.state='carry';w.gain=1.5}return}
 if(!p||p.hp<=0||(p.type?p.state==='in'||p.latch:p.state!=='surf')){w.state='hunt';w.cd=60;return}
 const ty=p.type?p.y:S.surf-2;if(steer(w,p.x,ty,sp*1.1,.02)<2.2){
-if(p.type){if(rnd()<.35){p.hp=0;p.cause='wasp';w.carry={c:'#f2c230'};w.gain=3;w.state='carry';w.kills++;N.prey++;if(!S.flags.wbee){S.flags.wbee=1;log('Una avispa caza una abeja en pleno vuelo y se la lleva al avispero.','war')}}else{w.hp-=1.5;w.cd=120;w.state='hunt';p.state='home'}}
-else{const ch=p.caste==='s'?.3:.65;if(rnd()<ch){p.hp=0;p.cause='wasp';w.carry={c:PAL[p.k].body};w.gain=2;w.state='carry';w.kills++;N.prey++;if(!S.flags.want){S.flags.want=1;log('Una avispa baja en picada y se lleva una hormiga '+(p.k?'roja':'negra')+' al avispero, para alimentar a sus larvas.','war')}}
-else{if(p.caste==='s'){w.hp-=3;p.hp-=3;if(!S.flags.wsold){S.flags.wsold=1;log('Un soldado '+(p.k?'rojo':'negro')+' muerde a una avispa y la espanta.','good')}}w.cd=150;w.state='hunt'}}}return}
+if(p.type){if(rnd()<.35+Math.min(.2,w.kills*.03)){p.hp=0;p.cause='wasp';w.carry={c:'#f2c230'};w.gain=3;w.state='carry';w.kills++;N.prey++;w.mH={x:w.x,y:w.y};w.likeB=(w.likeB||0)+1;N.wins=(N.wins||0)+1;diary(w,'Cazó una abeja y memoriza el lugar');if(!S.flags.wbee){S.flags.wbee=1;log('Una avispa caza una abeja en pleno vuelo y se la lleva al avispero.','war')}}else{w.hp-=1.5;w.cd=120;w.state='hunt';p.state='home';N.fails=(N.fails||0)+1}}
+else{const ch=(p.caste==='s'?.3:.65)+Math.min(.15,w.kills*.02);if(rnd()<ch){p.hp=0;p.cause='wasp';w.carry={c:PAL[p.k].body};w.gain=2;w.state='carry';w.kills++;N.prey++;w.mH={x:w.x,y:w.y};N.wins=(N.wins||0)+1;if(!S.flags.want){S.flags.want=1;log('Una avispa baja en picada y se lleva una hormiga '+(p.k?'roja':'negra')+' al avispero, para alimentar a sus larvas.','war')}}
+else{N.fails=(N.fails||0)+1;if(p.caste==='s'){w.hp-=3;p.hp-=3;if(!w.fearS){w.fearS=1;diary(w,'Aprendió a no atacar soldados');if(!S.flags.wlearn){S.flags.wlearn=1;log('Una avispa mordida por un soldado aprendió la lección: ya no ataca soldados, solo obreras y abejas.','good')}}p.xp=(p.xp||0)+2;if(!S.flags.wsold){S.flags.wsold=1;log('Un soldado '+(p.k?'rojo':'negro')+' muerde a una avispa y la espanta.','good')}}w.cd=150;w.state='hunt'}}}return}
 if(w.state==='carry'){if(steer(w,nx,ny,sp*.85,.03)<2.2){N.food+=w.gain||2;w.gain=0;w.carry=null;w.trips++;w.state='in';w.inT=ri(120,260)}return}
 if(w.state==='raid'){const [hx,hy]=hEnt();w.raidT++;if(!S.hive.alive||w.raidT>500){w.state='home';return}
 if(steer(w,hx+Math.sin(t*.05+w.id)*4,hy+2,sp,.04)<6&&t%30===0){const g=Math.min(.6,S.hive.honey);S.hive.honey-=g;w.gain=(w.gain||0)+g*2;if(w.gain>3){w.carry={c:'#f2a81a'};w.state='carry'}}return}}
@@ -798,6 +814,9 @@ const HITOS=[
 ['worm','Después de la lluvia','Las lombrices salen a respirar',()=>S.flags.worm],
 ['day100','Día 100','Cien días de pradera',()=>dayOf(S.t)>=100],
 ['year3','Tres años','La pradera cumple tres años',()=>yearOf(S.t)>=4]];
+function learnDay(t){for(const col of S.colonies){const n=colCounts(col.id);col.effH=col.effH||[];col.effH.push({d:dayOf(t)-1,v:col.alive&&n.w?(col.dayFood||0)/n.w:null});if(col.effH.length>120)col.effH.shift();col.dayFood=0}
+const N=S.wn;N.effH=N.effH||[];const tot=(N.wins||0)+(N.fails||0);N.effH.push({d:dayOf(t)-1,v:tot?N.wins/tot:null});if(N.effH.length>120)N.effH.shift();N.wins=0;N.fails=0;
+const H=S.hive,nb=S.bees.filter(b=>b.type==='bee'&&b.caste==='w').length;H.effH=H.effH||[];H.effH.push({d:dayOf(t)-1,v:nb&&S.season<=2?(H.dayN||0)/nb:null});if(H.effH.length>120)H.effH.shift();H.dayN=0}
 function hitosTick(){if(!S.hitos)S.hitos={};for(const [k,n] of HITOS){if(S.hitos[k])continue;let ok=false;try{ok=!!HITOS.find(h=>h[0]===k)[3]()}catch(e){}if(ok){S.hitos[k]=dayOf(S.t);log('Hito: '+n+'.','hito');snd('chime')}}}
 const HICO={milk:'M8 3v6M5 12a3 3 0 0 0 6 0c0-2-3-4-3-4s-3 2-3 4z',ladyShoo:'M3 9a5 5 0 0 1 10 0zM8 4v5M5 6h.1M11 6h.1',worm:'M2 10q2-4 4 0t4 0 4 0',bridge:'M2 11h12M4 11V8M12 11V8M3 8q5-4 10 0',supersede:'M3 11l2-6 3 4 3-4 2 6zM8 14v-2',lin3:'M8 2v4M4 10v4M12 10v4M4 10h8M8 6v4',hero:'M8 2l2 4 4 .5-3 3 1 4.5-4-2-4 2 1-4.5-3-3 4-.5z',butterfly:'M8 4v9M8 7C4 2 1 6 4 9M8 7c4-5 7-1 4 2M8 9c-3 0-4 3-2 4M8 9c3 0 4 3 2 4',rainbow:'M2 13a6 6 0 0 1 12 0M5 13a3 3 0 0 1 6 0',fireflies:'M5 5h.1M11 4h.1M8 9h.1M4 12h.1M12 11h.1',petals:'M8 3c2 2 2 4 0 6-2-2-2-4 0-6zM4 11c2-1 4 0 4 2-2 1-4 0-4-2z',zombie:'M8 14V8M8 8c0-3 2-4 2-6M6 10h4',war:'M3 13 13 3M3 3l10 10',raid:'M2 12h12M5 8h6M7 4h2',regicide:'M3 11l2-6 3 4 3-4 2 6z',refound:'M8 14V6M8 6c-3 0-4-2-4-4 3 0 4 2 4 4zM8 8c3 0 4-2 4-4-3 0-4 2-4 4z',ant100:'M4 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0',dance:'M3 8c2-4 4 4 5 0s3 4 5 0',ball:'M8 3a5 5 0 1 0 .01 0',swarm:'M3 5h2M8 3h2M12 6h2M5 10h2M10 11h2',pol:'M8 3a2 2 0 1 0 .01 0M8 7v7',meadow:'M2 14q3-6 6 0q3-6 6 0',spider:'M8 2v12M2 8h12M4 4l8 8M12 4l-8 8',balloon:'M8 2q3 6 0 12M6 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0',flood:'M2 9q3-3 6 0t6 0M2 13q3-3 6 0t6 0',heat:'M8 4a4 4 0 1 0 .01 0',snow:'M8 2v12M3 5l10 6M13 5 3 11',winter:'M8 2l2 4h-4zM4 14h8',nuptial:'M3 9q5-6 10 0M5 12h6',sugar:'M5 5h6v6H5z',day100:'M3 3h10v10H3zM3 7h10',year3:'M8 2a6 6 0 1 0 .01 0M8 5v3l2 2'};
 let hiKey='';
@@ -836,14 +855,14 @@ const fl=document.getElementById('tmFill');if(fl)fl.style.width=((cur-1)/Math.ma
 /* ---------- fase 6: linajes, protagonista, herramientas y rarezas ---------- */
 const GR={agg:[.1,1.2],sold:[.03,.4],spd:[.7,1.35],range:[.35,1],size:[.75,1.35],mand:[.7,1.5],tone:[-.32,.32]};
 const LN=[['Azabache','Obsidiana','Carbón','Tinta','Sombra','Ébano','Grafito','Noche','Hollín','Basalto'],['Rubí','Brasa','Cobre','Granate','Óxido','Ámbar','Coral','Fuego','Canela','Cinabrio']];
-function mutGenes(g,amt){const o={};for(const k in GR){const v=g[k]??(k==='tone'?0:k==='size'||k==='mand'?1:(GR[k][0]+GR[k][1])/2);o[k]=k==='tone'?cl(v+(rnd()-.5)*amt*.8,...GR[k]):cl(v*(1+(rnd()-.5)*amt),...GR[k])}return o}
+function mutGenes(g,amt){const o={nn:g.nn?nnMut(g.nn,amt*.7):nnNew(5,3,3,.4)};for(const k in GR){const v=g[k]??(k==='tone'?0:k==='size'||k==='mand'?1:(GR[k][0]+GR[k][1])/2);o[k]=k==='tone'?cl(v+(rnd()-.5)*amt*.8,...GR[k]):cl(v*(1+(rnd()-.5)*amt),...GR[k])}return o}
 function linName(k){const L=LN[k];return L[ri(0,L.length-1)]}
 function newLine(col,why){col.lin={name:linName(col.id),gen:col.gen,from:dayOf(S.t),max:0,why};(S.lines[col.id]=S.lines[col.id]||[]).unshift(col.lin);if(S.lines[col.id].length>8)S.lines[col.id].pop()}
 function traitTxt(g,p){const d=[];const pc=(v,a,b)=>v>1.06?a:v<.94?b:null;const s=pc(g.size/(p?p.size:1),'más grandes','más pequeñas'),m=pc(g.mand/(p?p.mand:1),'de mandíbulas más fuertes','de mandíbulas más débiles');if(s)d.push(s);if(m)d.push(m);const tn=g.tone-(p?p.tone:0);if(tn>.08)d.push('de color más claro');if(tn<-.08)d.push('más oscuras');return d.length?d.join(' y '):'parecidas a su madre'}
 const TCACHE=new Map();
 function tint(hex,t){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=v=>Math.round(t>0?v+(255-v)*t*.55:v*(1+t*.6));return'rgb('+f(r)+','+f(g)+','+f(b)+')'}
 function palOf(k,tone){const key=k+':'+Math.round(tone*40);let p=TCACHE.get(key);if(!p){const P=PAL[k],t=Math.round(tone*40)/40;p=Object.assign({},P,{body:tint(P.body,t),hi:tint(P.hi,t),head:tint(P.head,t)});TCACHE.set(key,p)}return p}
-function fixS(){S.lines=S.lines||[[],[]];for(const col of S.colonies){col.genes=Object.assign({size:1,mand:1,tone:0},col.genes);if(!col.lin){col.lin={name:linName(col.id),gen:col.gen,from:1,max:0};S.lines[col.id].unshift(col.lin)}}
+function fixS(){S.lines=S.lines||[[],[]];for(const col of S.colonies){col.genes=Object.assign({size:1,mand:1,tone:0},col.genes);if(!col.genes.nn)col.genes.nn=nnNew(5,3,3,.4);if(!col.effH)col.effH=[];if(!col.lin){col.lin={name:linName(col.id),gen:col.gen,from:1,max:0};S.lines[col.id].unshift(col.lin)}}
 for(const a of S.ants){if(a.sz==null){a.sz=1;a.tn=0}}S.bfly=S.bfly||[];initBichos();S.pud=S.pud||[];S.twigs=S.twigs||[];S.cat=S.cat||null;S.zomb=S.zomb||[];S.ev=S.ev||{};S.hero=S.hero||null;if(!S.flags)S.flags={}}
 // sucesión de reina
 function supersede(col,old){const k=col.id;const prev=col.genes;col.genes=mutGenes(prev,.22);col.gen++;col.queenDead=false;
@@ -1059,17 +1078,25 @@ const SPST={build:'tejiendo su tela',wait:'esperando en la tela',go:'yendo por u
 const CAUSE={fungus:'controlada por un hongo',old:'de vejez',fight:'en combate',hunger:'de hambre',wasp:'cazada por una avispa',spider:'en una telaraña',flood:'ahogada en la inundación',cold:'de frío',ball:'cocinada por las abejas',swarm:'se fue con el enjambre'};
 const CAM={on:false,z:1,tz:1,x:0,y:0,k:1,ox:0,oy:0,dead:0};
 function diary(a,txt){if(sel!==a&&!(S.hero&&S.hero.id===a.id))return;if(!a.dy)a.dy=[];if(a.dy[0]&&a.dy[0].x===txt)return;const h=(S.t%DAY)/DAY*24;a.dy.unshift({d:dayOf(S.t),h:String(Math.floor(h)).padStart(2,'0')+':'+String(Math.floor((h%1)*4)*15).padStart(2,'0'),x:txt});if(a.dy.length>6)a.dy.pop()}
+function xpTxt(x){x=x||0;return(x<2?'novata':x<5?'con experiencia':'experta')+' ('+Math.round(x)+')'}
 function cardData(a){if(a.type==='worm')return['Lombriz de tierra',[['Tarea',a.state==='surf'?'en la superficie':'cavando bajo tierra'],['Edad',(a.age/DAY).toFixed(1)+' de ~'+Math.round(a.life/DAY)+' días'],['Salud',Math.round(Math.max(0,a.hp)/a.max*100)+'%']]];
 if(a.type==='lady')return['Mariquita',[['Tarea',{fly:'volando',eat:'comiendo pulgones',leave:'se va'}[a.state]],['Pulgones comidos',a.kills],['Edad',(a.age/DAY).toFixed(1)+' días']]];
 if(a.type==='spider')return['Araña tejedora',[['Especie','araña de jardín'],['Tarea',SPST[a.state]||a.state],['Edad',(a.age/DAY).toFixed(1)+' días'],['Tela',Math.round(a.web*100)+'%'],['Presas',a.kills]]];
-if(a.type){const w=a.type==='wasp';a.nm=a.nm||NAMES[(a.id*7)%NAMES.length];return[(a.caste==='d'?'Zángano':a.nm)+' · '+(w?'avispa':'abeja'),[['Casta',w?'obrera':a.caste==='d'?'zángano':'obrera'],['Tarea',a.stuck?'atrapada en una tela':a.latch?'en la bola de calor':w&&a.on.length?'atrapada por abejas':FST[a.state]||a.state],['Edad',(a.age/DAY).toFixed(1)+' de ~'+Math.round(a.life/DAY)+' días'],['Salud',Math.round(Math.max(0,a.hp)/a.max*100)+'%'],w?['Presas',a.kills]:['Viajes con néctar',a.trips]]]}
-const P=PAL[a.k];a.nm=a.nm||NAMES[a.id%NAMES.length];return[(a.caste==='q'?'Reina':a.nm)+' · '+P.short,[['Casta',a.caste==='q'?'reina':a.caste==='s'?'soldado':'obrera'],['Tarea',a.fight?'peleando':a.host!=null?'asaltando el hormiguero rival':a.raidGo?'marchando al asalto':a.carry?(a.carry.t==='soil'?'sacando tierra':a.carry.sug?'llevando azúcar':'llevando comida'):a.tgtF?'yendo por azúcar':ROLE[a.role]],['Edad',(a.age/DAY).toFixed(1)+' de ~'+Math.round(a.life/DAY)+' días'],['Salud',Math.round(Math.max(0,a.hp)/a.max*100)+'%'],['Viajes con comida',a.trips],['Rivales vencidos',a.kills]]]}
+if(a.type){const w=a.type==='wasp';a.nm=a.nm||NAMES[(a.id*7)%NAMES.length];return[(a.caste==='d'?'Zángano':a.nm)+' · '+(w?'avispa':'abeja'),[['Casta',w?'obrera':a.caste==='d'?'zángano':'obrera'],['Tarea',a.stuck?'atrapada en una tela':a.latch?'en la bola de calor':w&&a.on.length?'atrapada por abejas':FST[a.state]||a.state],['Edad',(a.age/DAY).toFixed(1)+' de ~'+Math.round(a.life/DAY)+' días'],['Salud',Math.round(Math.max(0,a.hp)/a.max*100)+'%'],w?['Presas',a.kills]:['Viajes con néctar',a.trips],['Aprendió',w?([a.fearS?'evitar soldados':null,a.likeB?'cazar abejas':null,a.mH?'un buen lugar de caza':null].filter(Boolean).join(' · ')||'nada aún'):(a.fav&&S.flowers.includes(a.fav)?'su flor favorita':'nada aún')]]]}
+const P=PAL[a.k];a.nm=a.nm||NAMES[a.id%NAMES.length];return[(a.caste==='q'?'Reina':a.nm)+' · '+P.short,[['Casta',a.caste==='q'?'reina':a.caste==='s'?'soldado':'obrera'],['Tarea',a.fight?'peleando':a.host!=null?'asaltando el hormiguero rival':a.raidGo?'marchando al asalto':a.carry?(a.carry.t==='soil'?'sacando tierra':a.carry.sug?'llevando azúcar':'llevando comida'):a.tgtF?'yendo por azúcar':ROLE[a.role]],['Edad',(a.age/DAY).toFixed(1)+' de ~'+Math.round(a.life/DAY)+' días'],['Salud',Math.round(Math.max(0,a.hp)/a.max*100)+'%'],['Viajes con comida',a.trips],['Rivales vencidos',a.kills],['Experiencia',xpTxt(a.xp)],['Recuerda',[a.mem?'dónde hay comida':null,a.fear&&S.t-a.fear.t<DAY*1.5?'una zona peligrosa':null].filter(Boolean).join(' · ')||'nada aún']]]}
+let lKey='';function learnUI(){const el=document.getElementById('lchart');if(!el)return;const ser=[[S.colonies[0].effH,'#8d847c'],[S.colonies[1].effH,'#d9583a'],[S.hive.effH,'#f2b54a'],[S.wn.effH,'#d9c23a']];
+const vets=k=>S.ants.filter(a=>a.k===k&&(a.xp||0)>=5).length,mems=k=>S.ants.filter(a=>a.k===k&&a.mem).length;
+document.getElementById('lstats').innerHTML=[0,1].map(k=>'<span><b style="color:'+PAL[k].ui+'">'+PAL[k].short+'</b> veteranas <b>'+vets(k)+'</b> · con recuerdos <b>'+mems(k)+'</b></span>').join('')+'<span><b>avispas</b> que evitan soldados <b>'+S.bees.filter(b=>b.type==='wasp'&&b.fearS).length+'</b></span>';
+const n0=Math.max(...ser.map(s=>(s[0]||[]).length)),key=n0+':'+el.clientWidth;if(key===lKey)return;lKey=key;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);const c=el.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+if(n0<2){c.fillStyle='#b5a690';c.font='14px Nunito,sans-serif';c.fillText('La curva aparece después de los primeros días…',12,h/2+5);return}
+const pad=10,N=Math.max(30,n0);for(const [arr,col] of ser){if(!arr||!arr.length)continue;const off=n0-arr.length,vals=arr.map(o=>o.v).filter(v=>v!=null),mx=Math.max(.01,...vals);c.strokeStyle=col;c.lineWidth=2;c.lineJoin='round';c.beginPath();let st=false;
+arr.forEach((o,i)=>{if(o.v==null){st=false;return}const sm=arr.slice(Math.max(0,i-2),i+1).map(q=>q.v).filter(q=>q!=null),m=sm.reduce((a,b)=>a+b,0)/sm.length,x=pad+(w-pad*2)*(i+off)/(N-1),y=h-pad-(h-pad*2)*m/mx;st?c.lineTo(x,y):c.moveTo(x,y);st=true});c.stroke()}}
 function heroUI(){const b=document.getElementById('heroB'),h=S.hero&&!S.hero.dead&&TL.mode==='live'?findAny(S.hero.id):null;b.hidden=!h||(CAM.on&&sel===h);if(h){b.textContent='★ Protagonista: '+(h.type==='spider'?'la araña':h.nm||'?')}}
 function linesUI(){const el=document.getElementById('lines');if(!el)return;const key=S.lines.map(l=>l.length+':'+(l[0]&&l[0].name)).join('|')+S.colonies.map(c=>c.lin&&c.lin.max).join(',');if(el.dataset.k===key)return;el.dataset.k=key;
 el.innerHTML=[0,1].map(k=>'<div class="lin"><b style="color:'+PAL[k].ui+'">'+PAL[k].name+'</b><ol>'+(S.lines[k]||[]).map((l,i)=>'<li><span>'+(i===0&&S.colonies[k].alive?'● ':'')+'Linaje '+l.name+' <i>gen '+l.gen+'</i></span><span>día '+l.from+(l.to?'–'+l.to:' – hoy')+' · máx '+l.max+'</span></li>').join('')+'</ol></div>').join('')}
 function fillCard(a){const c=document.getElementById('card');if(c.dataset.id!==String(a.id)){c.dataset.id=a.id;c.hidden=false;}const [t,rows]=cardData(a),dead=a.hp<=0||a.gone;
 document.getElementById('cT').textContent=(S.hero&&S.hero.id===a.id?'★ ':'')+t;document.getElementById('cR').innerHTML=(dead?'<div class="row dead"><span>Murió</span><span>'+(CAUSE[a.cause]||'')+'</span></div>':'')+rows.map(r=>'<div class="row"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('');
-const dy=a.dy||[];const td=dayOf(S.t);document.getElementById('cD').innerHTML=dy.map(e=>'<li><b>'+(e.d===td?e.h:'Día '+e.d)+'</b> '+e.x+'</li>').join('');document.getElementById('cD').hidden=!dy.length;
+const dy=a.dy||[];const td=dayOf(S.t);document.getElementById('cD').innerHTML=dy.map(e=>'<li><b>'+(e.d===td?e.h:'Día '+e.d)+'</b> '+e.x+'</li>').join('');document.getElementById('cD').hidden=!dy.length;const cb=document.getElementById('cB');if(!a.type&&S.colonies[a.k]&&S.colonies[a.k].genes.nn&&a.caste!=='q'){cb.innerHTML='<small>Cerebro de su colonia (heredado de la reina)</small>'+nnSvg(S.colonies[a.k].genes.nn,['Rastro','Explorar','Recordar']);cb.hidden=false}else cb.hidden=true;
 const f=document.getElementById('cF');f.hidden=dead;f.textContent=CAM.on?'Dejar de seguir':'Seguir';f.setAttribute('aria-pressed',CAM.on);c.hidden=false}
 function follow(on){if(on&&S.hero&&sel&&S.hero.id===sel.id)S.flags.heroF=1;CAM.on=on;CAM.tz=on?2.2:1;CAM.dead=0;buildSoil();if(sel)fillCard(sel)}
 function lost(a){if(S.hero&&S.hero.id===a.id&&!S.hero.dead){S.hero.dead=1;log('Murió '+(a.type==='spider'?'la araña':a.nm||'la protagonista')+', protagonista del día: '+(CAUSE[a.cause]||'')+'.','war')}if(sel!==a)return;diary(a,'Murió '+(CAUSE[a.cause]||''));fillCard(a);if(CAM.on){CAM.dead=performance.now()}}
@@ -1078,7 +1105,7 @@ function ui(){const t=S.t,h=(t%DAY)/DAY*24,hh=Math.floor(h),mm=Math.floor((h-hh)
 const dS=Math.floor((t/DAY)%SEASON)+1;document.getElementById('wx').textContent=SN[S.season]+' '+dS+'/'+SEASON+' · '+WXN[S.wx.k]+' · '+Math.round(S.temp)+' °C';
 document.getElementById('cols').innerHTML=S.colonies.map(col=>{const n=colCounts(col.id),P=PAL[col.id],q=S.ants.some(a=>a.k===col.id&&a.caste==='q'),st=col.founding?'fundándose':!col.alive?'desaparecida':q?'reina viva':'sin reina';
 return '<div class="col"><div class="hd"><b><i style="background:'+P.ui+'"></i>'+P.name+'</b><span class="'+(q||col.founding?'':'dead')+'">'+st+'</span></div><div class="figs"><div><b>'+n.w+'</b>obreras</div><div><b>'+n.s+'</b>soldados</div><div><b>'+col.brood.length+'</b>crías</div><div><b>'+Math.floor(col.food)+'</b>comida</div></div><div class="bar"><i style="width:'+Math.min(100,(n.w+n.s)/1.5)+'%;background:'+P.ui+'"></i></div><div class="genes"><span>linaje <b>'+(col.lin?col.lin.name:'')+'</b></span><span>tamaño <b>'+Math.round((col.genes.size||1)*100)+'%</b></span><span>mandíbulas <b>'+Math.round((col.genes.mand||1)*100)+'%</b></span><span>agresividad <b>'+Math.round(col.genes.agg*100)+'%</b></span><span>soldados <b>'+Math.round(col.genes.sold*100)+'%</b></span><span>bajas <b>'+col.lost+'</b></span><span>generación <b>'+col.gen+'</b></span></div></div>'}).join('')+flyCards();
-tmUI();hitosUI();heroUI();linesUI();document.getElementById('seedTxt').textContent='semilla '+S.seed;
+tmUI();hitosUI();heroUI();linesUI();learnUI();document.getElementById('seedTxt').textContent='semilla '+S.seed;
 if(sel)fillCard(sel)}
 function smallCard(){const ap=S.flowers.reduce((a,f)=>a+(f.wilt?0:f.aph||0),0),tend=S.ants.filter(a=>a.milk>0||(a.carry&&a.carry.c==='#d8eaa0')).length;return '<div class="col"><div class="hd"><b><i style="background:#8ccf5a"></i>Los pequeños</b><span>'+(tend?tend+' hormigas ordeñando':S.worms.some(w=>w.state==='surf')?'lombrices afuera':'')+'</span></div><div class="figs"><div><b>'+ap+'</b>pulgones</div><div><b>'+S.lady.length+'</b>mariquitas</div><div><b>'+S.worms.length+'</b>lombrices</div><div><b>'+S.flowers.filter(f=>f.aph&&!f.wilt).length+'</b>flores con pulgón</div></div></div>'}
 function spiderCard(){const sp=S.spiders,k=sp.reduce((a,s)=>a+s.kills,0);return '<div class="col"><div class="hd"><b><i style="background:#e6c25a"></i>Arañas</b><span>'+(sp.length?(sp.some(s=>s.state==='build')?'tejiendo':'al acecho'):S.sacs.length?'huevos invernando':'ninguna')+'</span></div><div class="figs"><div><b>'+sp.length+'</b>arañas</div><div><b>'+sp.filter(s=>s.web>.5).length+'</b>telas</div><div><b>'+S.stuck.length+'</b>en la tela</div><div><b>'+S.sacs.length+'</b>sacos</div></div></div>'}

@@ -77,6 +77,7 @@ h2{font:600 clamp(34px,4vw,54px)/1.05 Manrope,sans-serif;letter-spacing:-.03em;m
 .live{position:relative;display:block;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#3a2616 url(antopolis/og.jpg) center/cover;box-shadow:0 40px 90px -50px rgba(0,0,0,.9),0 0 0 1px var(--line)}
 .live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity 1.2s}.live iframe.on{opacity:1}
 .live:focus-visible{outline:2px solid var(--or);outline-offset:4px}
+.tagl{margin:8px 0 0;font:400 clamp(17px,1.8vw,20px)/1.3 Manrope,sans-serif;color:var(--txt)}
 .txt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,64px);margin-top:34px}
 .txt p{margin:0 0 16px;color:var(--txt)}
 .txt p:last-child{margin:0}
@@ -129,6 +130,7 @@ footer a{text-decoration:none}footer nav a:hover{color:var(--ink)}
 <span class="node on"></span>
 <p class="kicker">01 · EN VIVO</p>
 <h2 id="p1">Aquarius</h2>
+<p class="tagl">Un mar que evoluciona solo.</p>
 <div class="span"><b>2001<span class="lg2"> · Prolog</span></b><i></i><em>hoy<span class="lg2"> · JavaScript</span></em></div>
 <div class="ba" id="ba">
 <div class="baTop" id="baTop"><img src="aquarius/img/antes.jpg" alt="Recreación del acuario original en Prolog: puntos de colores sobre fondo azul, con la consola abajo" width="1280" height="800"></div>
@@ -138,7 +140,7 @@ footer a{text-decoration:none}footer nav a:hover{color:var(--ink)}
 </div>
 <div class="txt">
 <div>
-<p>Un mar que vive solo. Sardinas en cardumen, jureles que cazan en grupo, tiburones, cangrejos y piqueros. Cada cría hereda genes que mutan y, con el tiempo, nacen especies nuevas. Un islote se cubre de palmeras, la luna cambia de fase, pasan ballenas, y una máquina del tiempo permite volver a cualquier día.</p>
+<p>Hace 25 años programé en Prolog un acuario donde cada pez era un píxel que seguía reglas. Hoy ese mismo mundo evoluciona y aprende: cada pez tiene un pequeño cerebro de neuronas que hereda de su madre con mutaciones. Los que deciden mejor cuándo huir, comer o cazar sobreviven, y generación tras generación la especie aprende. Además, cada uno gana experiencia y recuerda dónde comió y dónde lo atacaron. Con los días nacen especies que nadie diseñó.</p>
 <p>La primera versión la programé en la universidad en <b>Prolog</b>, un lenguaje de inteligencia artificial donde no le dices al computador cómo hacer las cosas, sino qué es verdad, y él deduce el resto. Cada pez era un píxel.</p>
 </div>
 <div>
@@ -155,16 +157,17 @@ footer a{text-decoration:none}footer nav a:hover{color:var(--ink)}
 <span class="node on"></span>
 <p class="kicker">02 · EN VIVO</p>
 <h2 id="p2">Antópolis</h2>
+<p class="tagl">Una ciudad que se organiza sola.</p>
 <div class="span"><b>4 especies</b><i></i><em>4 estaciones</em></div>
 <a class="live" id="live2" href="antopolis/" target="_blank" rel="noopener" aria-label="Entrar a Antópolis"><span class="baTag r">● en vivo</span></a>
 <div class="txt">
 <div>
-<p>Un hormiguero en corte que vive solo. Dos colonias de hormigas, negras y rojas, cavan túneles, recolectan y se declaran la guerra. Arriba, una colmena poliniza las flores, un avispero caza y las arañas tejen sus telas. Pasan las estaciones: llueve, se inundan los túneles, nieva, y en primavera las reinas vuelan a fundar colonias nuevas.</p>
+<p>Ninguna hormiga sabe dónde está la comida ni cuál es el mejor camino, pero la colonia sí lo descubre. Cada una deja un rastro al volver, los caminos útiles se refuerzan y el orden aparece solo: túneles, guerras, alianzas con pulgones y reinas que heredan rasgos a sus hijas. Y aprenden: las veteranas trabajan y pelean mejor, recuerdan dónde hay comida y dónde las atacaron, y cada colonia hereda un pequeño cerebro de neuronas que evoluciona con cada reina.</p>
 <p>Puedes dejar azúcar y ver cómo, en un rato, llegan decenas de hormigas siguiendo el rastro; poner una ramita de puente sobre un charco o seguir a una sola hormiga y leer su diario.</p>
 </div>
 <div>
 <dl class="vs">
-<div><dt>EMERGENCIA</dt><dd>Ninguna hormiga sabe dónde está la comida. Cada una deja feromona al volver; el camino más usado se refuerza y el orden aparece solo.</dd></div>
+<div><dt>APRENDEN</dt><dd>Cerebros de neuronas que se heredan y mutan, más memoria y experiencia propia: la colonia mejora sin que nadie la programe para eso.</dd></div>
 <div><dt>IA INSPIRADA</dt><dd>El mismo truco inspira un algoritmo real, la optimización por colonia de hormigas, que se usa para rutas de reparto y redes.</dd></div>
 </dl>
 <div class="acts"><a class="btn" href="antopolis/" target="_blank" rel="noopener">Entrar a Antópolis<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="lnk" href="https://github.com/creatividadinformatica/lab/tree/main/public/antopolis" target="_blank" rel="noopener">ver código ↗</a></div>

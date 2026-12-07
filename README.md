@@ -8,6 +8,8 @@ Sitio: **https://lab.creatividadinformatica.cl**
 
 ## 01 · Aquarius
 
+*Un mar que evoluciona solo.*
+
 Un ecosistema de vida artificial que vive y evoluciona solo.
 
 A comienzos de los 2000, en la universidad, programé en Prolog un acuario: cada pez era un píxel, los más grandes eran 2 y 4 píxeles; nacían de huevos, comían plancton o se comían entre ellos. Era inteligencia artificial clásica: reglas lógicas que escribí a mano, una por una.
@@ -17,6 +19,7 @@ En 2026 lo reconstruí conversando con una IA generativa, fase por fase.
 **Qué tiene hoy**
 
 - **Ecosistema**: plancton, sardinas en cardumen, jureles que cazan en grupo, tiburones azulejo, cangrejos ermitaños y piqueros que pescan en picada.
+- **Aprendizaje**: cada pez tiene un pequeño cerebro de neuronas que hereda con mutaciones (neuroevolución); los que deciden mejor cuándo huir, comer o cazar sobreviven. Además gana experiencia y recuerda dónde comió y dónde lo atacaron.
 - **Evolución**: cada cría hereda genes (velocidad, tamaño, visión, color y, en los cangrejos, tolerancia al aire) con mutaciones. Los linajes que se alejan forman especies nuevas con nombre propio.
 - **El islote**: los cocos llegan flotando y germinan, llegan los piqueros y los frutales, y los cangrejos pueden conquistar la tierra.
 - **El cielo**: día y noche, clima variable, arcoíris y una luna con fases reales.
@@ -32,6 +35,8 @@ En 2026 lo reconstruí conversando con una IA generativa, fase por fase.
 
 ## 02 · Antópolis
 
+*Una ciudad que se organiza sola.*
+
 ![Antópolis](public/antopolis/og.jpg)
 
 Un hormiguero en corte que vive solo. Lo construí conversando con una IA generativa, fase por fase.
@@ -41,6 +46,7 @@ Un hormiguero en corte que vive solo. Lo construí conversando con una IA genera
 - **Hormigas**: dos colonias, negras y rojas, con reina, obreras y soldados. Cavan túneles de verdad, recolectan siguiendo rastros de feromonas, reclutan compañeras cuando encuentran algo dulce y se atacan en columnas.
 - **Abejas**: polinizan las flores (solo las flores polinizadas dan semillas y brotes), bailan para avisar dónde hay néctar, enjambran y forman una bola de calor contra las avispas.
 - **Avispas, arañas, pulgones, mariquitas y lombrices**: cazadoras, tejedoras, ganado de las hormigas y la vida bajo tierra.
+- **Aprendizaje**: las hormigas ganan experiencia, recuerdan dónde hay comida y dónde las atacaron; las abejas memorizan su flor favorita y las avispas aprenden a evitar a los soldados. Cada colonia hereda un pequeño cerebro de neuronas que evoluciona con cada reina.
 - **Estaciones y clima**: lluvia que borra los rastros, tormentas que inundan túneles, olas de calor, nieve e invierno.
 - **Evolución**: cada reina hereda los genes de su madre con mutaciones (tamaño, mandíbulas, color, agresividad) y nacen linajes con nombre propio.
 - **Para jugar**: azúcar, miel, regar, sembrar y ramitas de puente sobre los charcos; seguir a cualquier criatura con su diario; protagonista del día, rarezas, hitos, sonido y máquina del tiempo.

@@ -181,6 +181,8 @@ h2{font:600 18px/1.2 Fredoka,system-ui,sans-serif;margin:0 0 8px}
 .chip{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
 .chip small{display:block;color:var(--mute);font-weight:600;font-size:12px}
 .up{color:var(--up)}.down{color:var(--down)}.same{color:var(--mute)}
+.lleg{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:12.5px;color:#9fbdd3;margin:6px 0 0}.lleg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:-6px}
+.brain{margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12)}.brain small{display:block;font-size:11.5px;color:#9fbdd3;margin-bottom:2px}
 .chart{position:relative;height:130px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .chart canvas{position:absolute;inset:0;width:100%;height:100%}
 .note{color:var(--mute);font-size:13px;margin:6px 0 0}
@@ -267,6 +269,13 @@ header{grid-column:1/-1}
 <p class="note">Promedio de los genes vivos comparado con los fundadores del día 1. Aire es la adaptación para respirar fuera del agua.</p>
 </details>
 
+<details id="sec-learn" open><summary>Cómo aprenden</summary>
+<div class="chart"><canvas id="lchart"></canvas></div>
+<p class="lleg"><i style="background:hsl(46 100% 68%)"></i>escapes de sardinas <i style="background:hsl(16 100% 64%)"></i>capturas por jurel <i style="background:hsl(208 48% 64%)"></i>capturas por tiburón</p>
+<div class="genes" id="lstats"></div>
+<p class="note">Cada pez tiene un pequeño cerebro de neuronas que hereda de su madre con mutaciones: decide cuánto huir, comer, agruparse y acelerar. Los que deciden mejor sobreviven y tienen más crías, así que la especie aprende generación tras generación. Además, cada uno gana experiencia y recuerda dónde comió y dónde lo atacaron. Las curvas muestran el éxito diario: escapes de las sardinas y capturas por cazador.</p>
+</details>
+
 <details id="sec-chart"><summary>Ciclos depredador y presa</summary>
 <div class="chart"><canvas id="chart"></canvas></div>
 <p class="note">Cada línea va en su propia escala, para ver cómo suben y bajan unas tras otras.</p>
@@ -285,6 +294,8 @@ header{grid-column:1/-1}
 </div>
 </details>
 <p class="next">Hecho por <a href="https://creatividadinformatica.cl">Creatividad Informática</a> · <a href="../">más experimentos en el Lab</a> · <a href="https://github.com/creatividadinformatica/lab">código en GitHub</a></p>
+
+
 </div>
 </div>
 
@@ -326,9 +337,17 @@ function scl(f){return .45+.55*Math.min(1,f.age/(SP[f.sp].mature*DAY))}
 function caps(sp){return Math.max(SP[sp].min,Math.round(SP[sp].max*K))}
 function hueOf(sp,h){return((SP[sp].hsl[0]+h)%360+360)%360}
 function colors(sp,g){const [,s,l]=SP[sp].hsl,h=hueOf(sp,g.hue);return{col:`hsl(${h} ${s}% ${l}%)`,belly:`hsl(${h} ${s*.6}% 90%)`,fin:`hsl(${h} ${Math.min(100,s)}% ${l-18}%)`}}
-function mutate(g,mk=1){const big=(rnd()<.015?2.2:1)*mk,m=x=>x*Math.exp(gauss()*.06*big);return{size:cl(m(g.size),.75,1.7),spd:cl(m(g.spd),.6,1.7),vis:cl(m(g.vis),.5,1.9),hue:g.hue+gauss()*6*big,air:g.air>0?cl(g.air+gauss()*.07*big,.01,1):0}}
+function mutate(g,mk=1){const big=(rnd()<.015?2.2:1)*mk,m=x=>x*Math.exp(gauss()*.06*big);return{size:cl(m(g.size),.75,1.7),spd:cl(m(g.spd),.6,1.7),vis:cl(m(g.vis),.5,1.9),hue:g.hue+gauss()*6*big,air:g.air>0?cl(g.air+gauss()*.07*big,.01,1):0,nn:g.nn?nnMut(g.nn,.12*big):nnNew(5,4,4,.3)}}
 function gdist(a,b){const l=Math.log;return Math.hypot(l(a.size/b.size),l(a.spd/b.spd),l(a.vis/b.vis))+Math.abs(a.hue-b.hue)/90+Math.abs(a.air-b.air)}
-function seedG(sp){return{size:Math.exp(gauss()*.05),spd:Math.exp(gauss()*.05),vis:Math.exp(gauss()*.05),hue:gauss()*3,air:sp==='can'?rr(.05,.22):0}}
+function nnNew(ni,nh,no,s){const w=[];for(let i=0;i<(ni+1)*nh+(nh+1)*no;i++)w.push(Math.round(gauss()*s*1000)/1000);return{ni,nh,no,w}}
+function nnRun(n,x){const h=[];let k=0;for(let j=0;j<n.nh;j++){let s=n.w[k++];for(let i=0;i<n.ni;i++)s+=n.w[k++]*x[i];h.push(Math.tanh(s))}const o=[];for(let j=0;j<n.no;j++){let s=n.w[k++];for(let i=0;i<n.nh;i++)s+=n.w[k++]*h[i];o.push(1/(1+Math.exp(-s)))}return o}
+function nnMut(n,r){return{ni:n.ni,nh:n.nh,no:n.no,w:n.w.map(v=>Math.round(cl(v+gauss()*r,-4,4)*1000)/1000)}}
+function nnSvg(n,labels,ins){const W2=230,H2=80,L=[n.ni,n.nh,n.no],X=[10,95,170],pos=L.map((c,l)=>Array.from({length:c},(_,i)=>[X[l],10+(H2-20)*(c===1?.5:i/(c-1))]));let k=0,s='';const ln=(a,b,w)=>{const a2=Math.min(1,Math.abs(w)/2);s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(w>0?'#ffc56a':'#6fc3ff')+'" stroke-opacity="'+(.3+a2*.7).toFixed(2)+'" stroke-width="'+(.6+a2*2).toFixed(2)+'"/>'};
+for(let j=0;j<n.nh;j++){k++;for(let i=0;i<n.ni;i++)ln(pos[0][i],pos[1][j],n.w[k++])}for(let j=0;j<n.no;j++){k++;for(let i=0;i<n.nh;i++)ln(pos[1][i],pos[2][j],n.w[k++])}
+pos.forEach((col,l)=>col.forEach(([x,y],i)=>{s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#0f2233" stroke="#cfe6f5" stroke-width="1"/>';if(l===2)s+='<text x="'+(x+8)+'" y="'+(y+3.5)+'" font-size="9.5" fill="#cfe6f5">'+labels[i]+'</text>';if(l===0&&ins)s+='<title>'+ins[i]+'</title>'}));
+return '<svg viewBox="0 0 '+W2+' '+H2+'" width="100%" role="img" aria-label="Cerebro de esta criatura: '+n.ni+' sensores, '+n.nh+' neuronas y '+n.no+' decisiones">'+s+'</svg>'}
+const NNI=[5,4,4];
+function seedG(sp){return{size:Math.exp(gauss()*.05),spd:Math.exp(gauss()*.05),vis:Math.exp(gauss()*.05),hue:gauss()*3,air:sp==='can'?rr(.05,.22):0,nn:nnNew(5,4,4,.3)}}
 function bodyL(f){return SP[f.sp].size*f.g.size*scl(f)}
 function grow(p){return Math.min(1,p.age/((p.k==='palm'?6:5)*DAY))}
 function palmCount(){return S.plants.filter(p=>p.k==='palm').length}
@@ -391,7 +410,7 @@ if(S){rescaleS(W/ow,H/oh);buildBg()}
 ch.width=Math.round(ch.clientWidth*dpr);ch.height=Math.round(ch.clientHeight*dpr);
 }
 
-function fixS(){const D={corpse:[],fx:[],danger:{},album:{},jelly:[],vis:[],birds:[],plants:[],fruits:[],drift:[],bub:[],rip:[],clouds:[],stars:[],hist:[],log:[],ufo:null,ufoDone:false,crystal:null,rare:null,hero:null,isle:0,rb:null,wx:{type:'despejado',tc:.1,c:.1}};for(const k in D)if(S[k]===undefined)S[k]=D[k];if(S.nextRare===undefined)S.nextRare=S.t+DAY*5;if(S.nextVis===undefined)S.nextVis=S.t+DAY*2;if(S.moon0===undefined)S.moon0=3;if(S.lastPh===undefined)S.lastPh=-1}
+function fixS(){const D={corpse:[],fx:[],danger:{},album:{},jelly:[],vis:[],birds:[],plants:[],fruits:[],drift:[],bub:[],rip:[],clouds:[],stars:[],hist:[],log:[],ufo:null,ufoDone:false,crystal:null,rare:null,hero:null,isle:0,rb:null,wx:{type:'despejado',tc:.1,c:.1}};for(const k in D)if(S[k]===undefined)S[k]=D[k];if(S.nextRare===undefined)S.nextRare=S.t+DAY*5;if(S.nextVis===undefined)S.nextVis=S.t+DAY*2;if(S.moon0===undefined)S.moon0=3;if(S.lastPh===undefined)S.lastPh=-1;if(!S.lh)S.lh=[];if(!S.lc)S.lc={sarEsc:0,sarEat:0,jur:0,tib:0};for(const f of S.fish.concat(S.eggs))if(f.g&&!f.g.nn)f.g.nn=nnNew(5,4,4,.3)}
 function geom(){const g=(S&&S.isle)||0;icx=W*.78;ihw=Math.max(60,W*.24)*(1+g);peakY=surfY-skyH*(.2+g*.3);const r=(floorY-surfY)/(floorY-peakY),u=Math.pow(1-r,1/6);landL=icx-u*ihw;landR=icx+u*ihw}
 function rescaleS(sx,sy){if(sx===1&&sy===1)return;for(const o of [...S.fish,...S.pla,...S.eggs,...S.birds,...S.plants,...S.fruits,...S.drift,...(S.vis||[])]){o.x*=sx;if(o.y!==undefined)o.y*=sy}for(const o of S.pla)if(o.y>floorY-2)o.dead=true}
 function islandPath(b){b.beginPath();b.moveTo(icx-ihw,floorY+2);for(let x=icx-ihw;x<=icx+ihw;x+=2)b.lineTo(x,islandY(x));b.lineTo(icx+ihw,floorY+2);b.closePath()}
@@ -693,6 +712,7 @@ if(S.ev.id==='hurr'||S.ev.id==='quake'){const pr=S.ev.id==='hurr'?.35:.15;let n=
 log(txt,S.ev.id==='hurr'||S.ev.id==='quake'?'rare':undefined);if(S.ev.id==='hurr')disc('m:hurr');if(S.ev.id==='quake')disc('m:quake');banner(S.ev.name)}
 
 function step(){
+if(!S.lc){S.lc={sarEsc:0,sarEat:0,jur:0,tib:0};S.lh=S.lh||[]}
 const t=++S.t,L=light(t);let pm=1,cur=0;stepRare(t);heroTick(t);stepMile(t);stepCrystal(t);
 if(S.ev){if(t>S.evEnd){S.ev=null;banner(null);S.nextEv=t+Math.round(DAY*rr(2,4))}else{pm=S.ev.pm;cur=S.ev.cur}}
 else if(t>S.nextEv)startEvent(t);
@@ -714,13 +734,14 @@ near(gF,f.x,f.y,V,o=>{if(o===f||o.dead)return;const dx=o.x-f.x,dy=o.y-f.y,d2=dx*
 if(o.sp==='sar'){if(d2<1156){cx+=o.x;cy+=o.y;avx+=o.vx;avy+=o.vy;cn++;if(d2<(th?36:100)){sx-=dx;sy-=dy}}}
 else if((o.sp==='jur'||o.sp==='tib')&&d2<V*V){const d=Math.sqrt(d2)+.01;fx-=dx/d*(V-d);fy-=dy/d*(V-d);th=1}});
 for(const v of S.vis)if(v.type==='dol'&&!v.air){const dx=v.x-f.x,dy=v.y-f.y,d2=dx*dx+dy*dy;if(d2<V*V){const d=Math.sqrt(d2)+.01;fx-=dx/d*(V-d);fy-=dy/d*(V-d);th=1}}
-if(cn){const ck=th?.045:.01;ax+=(cx/cn-f.x)*ck;ay+=(cy/cn-f.y)*ck;ax+=(avx/cn-f.vx)*.5;ay+=(avy/cn-f.vy)*.5}
+if(!f.o||(t+f.id)%8===0)f.o=nnRun(f.g.nn,[th?1:0,f.pf||0,1-f.e,Math.min(1,cn/12),(f.y-surfY)/(floorY-surfY)]);const kF=(.5+f.o[0])*(1+Math.min(.3,(f.xp||0)*.03)),kC=.5+f.o[1],kK=.5+f.o[2],kB=.5+f.o[3];
+if(cn){const ck=(th?.045:.01)*kK;ax+=(cx/cn-f.x)*ck;ay+=(cy/cn-f.y)*ck;ax+=(avx/cn-f.vx)*.5*kK;ay+=(avy/cn-f.vy)*.5*kK}
 ax+=sx*.12;ay+=sy*.12;
-if(f.th&&!th)f.esc=(f.esc||0)+1;f.th=th;
+if(f.th&&!th){f.esc=(f.esc||0)+1;f.xp=(f.xp||0)+1;S.lc.sarEsc++}if(th&&!f.th)f.mD={x:f.x,y:f.y,t};f.th=th;f.hasT=th;
 if(S.rare&&S.rare.type==='frenzy'&&S.t>=S.rare.t0){ax+=(S.rare.x-f.x)*.012;ay+=(S.rare.y-f.y)*.012}
-if(th){ax+=fx*.06;ay+=fy*.06;boost=1.42}
+if(th){ax+=fx*.06*kF;ay+=fy*.06*kF;boost=1+.42*kB}
 else if(f.e<.95){let best=null,bd=V*V;near(gP,f.x,f.y,V,p=>{if(p.dead)return;const dx=p.x-f.x,dy=p.y-f.y,d2=dx*dx+dy*dy;if(d2<bd){bd=d2;best=p}});
-if(best){const d=Math.sqrt(bd)+.01;ax+=(best.x-f.x)/d*1.2;ay+=(best.y-f.y)/d*1.2;if(d<Lb+2.5){best.dead=true;f.e=Math.min(1,f.e+.07);f.ml=(f.ml||0)+1}}}
+f.pf=best?1-Math.sqrt(bd)/V:0;if(best){f.hasT=1;const d=Math.sqrt(bd)+.01;ax+=(best.x-f.x)/d*1.2*kC;ay+=(best.y-f.y)/d*1.2*kC;if(d<Lb+2.5){best.dead=true;f.e=Math.min(1,f.e+.07);f.ml=(f.ml||0)+1;if(f.ml%6===0)f.mF={x:best.x,y:best.y,t}}}}
 }else{
 const hungry=f.e<(f.sp==='jur'?.85:.45);let best=null,bd=1e9,fx=0,fy=0,th=0,sx=0,sy=0,cx=0,cy=0,avx=0,avy=0,cn=0,mate=null;
 near(gF,f.x,f.y,V,o=>{if(o===f||o.dead)return;const dx=o.x-f.x,dy=o.y-f.y,d2=dx*dx+dy*dy;if(d2>V*V)return;
@@ -731,15 +752,18 @@ else if(f.sp==='jur'&&o.sp==='tib'){if(d2<2025){const d=Math.sqrt(d2)+.01;fx-=dx
 else if(hungry&&preyOf(f.sp,o.sp)&&d2<bd){bd=d2;best=o}});
 if(!best&&mate&&hungry&&f.sp==='jur'){best=mate;bd=(mate.x-f.x)**2+(mate.y-f.y)**2}
 f.tgt=best;
-if(cn){ax+=(cx/cn-f.x)*.006;ay+=(cy/cn-f.y)*.006;ax+=(avx/cn-f.vx)*.25;ay+=(avy/cn-f.vy)*.25}
+if(!f.o||(t+f.id)%8===0)f.o=nnRun(f.g.nn,[th?1:0,best?1-Math.sqrt(bd)/V:0,1-f.e,Math.min(1,cn/8),(f.y-surfY)/(floorY-surfY)]);const kF=.5+f.o[0],kC=(.5+f.o[1])*(1+Math.min(.25,(f.xp||0)*.02)),kK=.5+f.o[2],kB=.5+f.o[3];
+if(cn){ax+=(cx/cn-f.x)*.006*kK;ay+=(cy/cn-f.y)*.006*kK;ax+=(avx/cn-f.vx)*.25*kK;ay+=(avy/cn-f.vy)*.25*kK}
 ax+=sx*.03;ay+=sy*.03;
-if(f.th&&!th)f.esc=(f.esc||0)+1;f.th=th;
-if(th){ax+=fx*1.4;ay+=fy*1.4;boost=1.35}
+if(f.th&&!th){f.esc=(f.esc||0)+1;f.xp=(f.xp||0)+.5}if(th&&!f.th)f.mD={x:f.x,y:f.y,t};f.th=th;f.hasT=th||!!best;
+if(th){ax+=fx*1.4*kF;ay+=fy*1.4*kF;boost=1+.35*kB}
 else if(best){const d=Math.sqrt(bd)+.01,ux=(best.x-f.x)/d,uy=(best.y-f.y)/d;
-if(f.sp==='tib'&&d>38){ax+=ux*.7-uy*.9;ay+=uy*.7+ux*.9;boost=1}
-else{ax+=ux*1.3;ay+=uy*1.3;boost=f.sp==='jur'?1.4:1.45}
-if(d<Lb*.9+bodyL(best)&&rnd()>Math.pow(bodyL(best)/Lb*1.5,2)&&!safe(best.sp,c)){best.dead=true;best.cause='by:'+f.sp;f.ml=(f.ml||0)+1;f.e=Math.min(1,f.e+SP[best.sp].value*scl(best)*Math.sqrt(best.g.size));S.rip.push({x:best.x,y:best.y,r:2,a:.6})}}
+if(f.sp==='tib'&&d>38){ax+=(ux*.7-uy*.9)*kC;ay+=(uy*.7+ux*.9)*kC;boost=1}
+else{ax+=ux*1.3*kC;ay+=uy*1.3*kC;boost=1+(f.sp==='jur'?.4:.45)*kB}
+if(d<Lb*.9+bodyL(best)&&rnd()*(1+Math.min(.3,(f.xp||0)*.015))>Math.pow(bodyL(best)/Lb*1.5,2)&&!safe(best.sp,c)){best.dead=true;best.cause='by:'+f.sp;f.ml=(f.ml||0)+1;f.xp=(f.xp||0)+1;f.mF={x:best.x,y:best.y,t};S.lc[f.sp]=(S.lc[f.sp]||0)+1;if(best.sp==='sar')S.lc.sarEat++;f.e=Math.min(1,f.e+SP[best.sp].value*scl(best)*Math.sqrt(best.g.size));S.rip.push({x:best.x,y:best.y,r:2,a:.6})}}
 }
+if(f.mD&&t-f.mD.t<DAY*.5){const dx=f.x-f.mD.x,dy=f.y-f.mD.y,d=Math.hypot(dx,dy)+.01;if(d<45){ax+=dx/d*.5;ay+=dy/d*.35}}
+if(!f.hasT&&f.mF&&t-f.mF.t<DAY*.8){const dx=f.mF.x-f.x,dy=f.mF.y-f.y,d=Math.hypot(dx,dy)+.01;if(d>14){ax+=dx/d*.3;ay+=dy/d*.2}else if(rnd()<.004)f.mF=null}
 for(const v of S.vis){if(v.type==='boat'&&v.dv){const dx=f.x-v.dv.x,dy=f.y-v.dv.y,d2=dx*dx+dy*dy;if(d2<784){const d=Math.sqrt(d2)+.01;ax+=dx/d*(f.sp==='tib'?.4:1.6);ay+=dy/d*(f.sp==='tib'?.4:1.6);boost=Math.max(boost,1.2)}}if(v.type!=='whale')continue;const dx=(f.x-v.x)/58,dy=(f.y-v.y)/17,q=dx*dx+dy*dy;if(q<2.4){const d=Math.sqrt(q)+.01;ax+=dx/d*2.2;ay+=dy/d*3.2;boost=Math.max(boost,1.3);if(q<1.1)f.vy+=(dy>=0?1:-1)*.25}}
 f.vx+=ax*.08+curx*.03;f.vy+=ay*.08;f.vy*=.97;f.vx*=.995;
 if(f.x<12)f.vx+=.1;if(f.x>W-12)f.vx-=.1;if(f.y<surfY+10)f.vy+=.1;
@@ -771,9 +795,13 @@ S.fish=S.fish.filter(f=>!f.dead);S.pla=S.pla.filter(p=>!p.dead);S.eggs=S.eggs.fi
 if(S.sel&&S.sel.dead){S.sel=null;closeCard()}
 if(rnd()<.03){const x=W*[.12,.38,.62][ri(0,2)]+rr(-3,3);S.bub.push({x,y:floorY-3,r:rr(1,2.2),ph:rnd()*6})}
 for(const b of S.bub){b.y-=.45+b.r*.12;b.x+=Math.sin(t*.05+b.ph)*.2}S.bub=S.bub.filter(b=>b.y>surfY);
+if(t%DAY===0)learnDay(t);
 if(t%Math.round(DAY/6)===0)census(t);
 }
 
+function learnDay(t){const lc=S.lc,cnt=k=>S.fish.filter(f=>f.sp===k).length,avg=(k,fn)=>{const fs=S.fish.filter(f=>f.sp===k&&f.o);return fs.length?fs.reduce((s,f)=>s+fn(f),0)/fs.length:null};
+S.lh.push({d:dayOf(t)-1,sar:lc.sarEsc+lc.sarEat?lc.sarEsc/(lc.sarEsc+lc.sarEat):null,jur:cnt('jur')?lc.jur/cnt('jur'):null,tib:cnt('tib')?lc.tib/cnt('tib'):null,bs:avg('sar',f=>f.o[0]),bj:avg('jur',f=>f.o[1]),bt:avg('tib',f=>f.o[1])});if(S.lh.length>120)S.lh.shift();S.lc={sarEsc:0,sarEat:0,jur:0,tib:0};
+if(S.lh.length===12&&!S.flags_learn){S.flags_learn=1;log('Las criaturas ya llevan varias generaciones de cerebros heredados: mira en «Cómo aprenden» si cazan o escapan mejor que al principio.',true)}}
 function census(t){
 const c=count();S.hist.push({sar:c.sar,jur:c.jur,tib:c.tib,can:c.can,pla:S.pla.length});if(S.hist.length>180)S.hist.shift();
 for(const cd of S.clades)cd.n=0;for(const f of S.fish)S.clades[f.clade].n++;for(const e of S.eggs)S.clades[e.clade].n+=.001;
@@ -1013,19 +1041,27 @@ document.getElementById('genes').innerHTML=ALL.map(k=>{const fs=S.fish.filter(f=
 const a=x=>fs.reduce((s,f)=>s+f.g[x],0)/fs.length;const gen=Math.max(...fs.map(f=>f.gen));
 return '<div class="gr"><b>'+SP[k].name+'<small>hasta generación '+gen+'</small></b><span class="chip"><small>Velocidad</small>'+pct(a('spd'))+'</span><span class="chip"><small>Tamaño</small>'+pct(a('size'))+'</span><span class="chip"><small>Visión</small>'+pct(a('vis'))+'</span>'+(k==='can'?'<span class="chip"><small>Aire</small>'+airTxt(a('air'))+'</span>':'')+'</div>'}).join('');
 if(S.sel)fillCard(S.sel);
-drawChart();
+drawChart();learnUI();
 }
 function fillCard(f){const cd=S.clades[f.clade],card=document.getElementById('card');
 const rowsC=[['Generación',f.gen],['Edad',(f.age/DAY).toFixed(1)+' días'],['Energía',Math.round(f.e*100)+'%'],['Velocidad',pct(f.g.spd)],['Tamaño',pct(f.g.size)],['Visión',pct(f.g.vis)]];if(f.sp==='can')rowsC.push(['Aire',airTxt(f.g.air)]);
 const story=(f.bd?'Nació el día '+f.bd+(f.cr?' junto al cristal':''):'Llegó con los fundadores')+' · comió '+(f.ml||0)+' veces · '+(f.esc||0)+' escapes · '+(f.kids||0)+' crías';
+const xp=f.xp||0,xpT=xp<3?'novato':xp<12?'con experiencia':'experto',mem=[f.mF&&S.t-f.mF.t<DAY*.8?'comida':null,f.mD&&S.t-f.mD.t<DAY*.5?'peligro':null].filter(Boolean);rowsC.push(['Experiencia',xpT+' ('+Math.round(xp)+')'],['Recuerda',mem.length?mem.join(' · '):'nada aún']);
 const fol=CAM.target===f.id,rowsH=rowsC.map(([a,b])=>'<div class="row"><span>'+a+'</span><span>'+b+'</span></div>').join(''),title=(f.name?f.name+' · ':'')+cd.name;
 if(card.dataset.id!==String(f.id)||card.hidden){card.dataset.id=f.id;
-card.innerHTML='<button class="x" id="cx" aria-label="Cerrar">×</button><b id="cT"></b><em id="cL"></em><p class="story" id="cS"></p><div id="cR"></div><button class="follow" id="cf"></button>';
+card.innerHTML='<button class="x" id="cx" aria-label="Cerrar">×</button><b id="cT"></b><em id="cL"></em><p class="story" id="cS"></p><div id="cR"></div><div class="brain"><small>Su cerebro: 5 sensores, 4 neuronas, 4 decisiones</small><div id="cB"></div></div><button class="follow" id="cf"></button>';
 document.getElementById('cx').onclick=e=>{e.stopPropagation();S.sel=null;CAM.target=null;closeCard()};
 document.getElementById('cf').onclick=e=>{e.stopPropagation();const g=S.fish.find(x=>x.id===+card.dataset.id);if(!g)return;if(CAM.target===g.id)CAM.target=null;else{if(!g.name)g.name=NAMES[Math.floor(Math.random()*NAMES.length)];CAM.target=g.id}fillCard(g);heroUI()};
 card.hidden=false}
-document.getElementById('cT').textContent=title;document.getElementById('cL').textContent=cd.lat;document.getElementById('cS').textContent=story;document.getElementById('cR').innerHTML=rowsH;document.getElementById('cf').textContent=fol?'Dejar de seguir':'Seguir con la cámara'}
+document.getElementById('cT').textContent=title;document.getElementById('cL').textContent=cd.lat;document.getElementById('cS').textContent=story;document.getElementById('cR').innerHTML=rowsH;if(f.g.nn&&f.sp!=='can'){document.getElementById('cB').innerHTML=nnSvg(f.g.nn,f.sp==='sar'?['Huir','Comer','Cardumen','Impulso']:['Huir','Cazar','Grupo','Impulso'],['Peligro','Comida cerca','Hambre','Compañeros','Profundidad']);document.getElementById('cB').parentElement.hidden=false}else document.getElementById('cB').parentElement.hidden=true;document.getElementById('cf').textContent=fol?'Dejar de seguir':'Seguir con la cámara'}
 function closeCard(){const c=document.getElementById('card');c.hidden=true;c.dataset.id=''}
+let lKey='';function learnUI(){const lh=S.lh||[],el=document.getElementById('lchart');if(!el)return;const key=lh.length+':'+(lh.length?lh[lh.length-1].d:0)+':'+el.clientWidth;
+const fs=k=>S.fish.filter(f=>f.sp===k),av=(a,fn)=>a.length?a.reduce((s,f)=>s+fn(f),0)/a.length:0;
+document.getElementById('lstats').innerHTML=[['sar','Sardinas',0,'huida'],['jur','Jureles',1,'caza'],['tib','Tiburones',1,'caza']].map(([k,nm,oi,lbl])=>{const a=fs(k).filter(f=>f.o);if(!a.length)return '<div class="gr"><b>'+nm+'</b><span class="same">sin ejemplares vivos</span></div>';const gen=Math.max(...a.map(f=>f.gen));return '<div class="gr"><b>'+nm+'<small>cerebros de la generación '+gen+'</small></b><span class="chip"><small>Instinto de '+lbl+'</small>'+Math.round((.5+av(a,f=>f.o[oi]))*100)+'%</span><span class="chip"><small>Experiencia media</small>'+av(a,f=>f.xp||0).toFixed(1)+'</span><span class="chip"><small>Con recuerdos</small>'+a.filter(f=>f.mF||f.mD).length+'</span></div>'}).join('');
+if(key===lKey)return;lKey=key;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);const c=el.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+if(lh.length<2){c.fillStyle='#93adc2';c.font='14px Nunito,sans-serif';c.fillText('La curva aparece después de los primeros días…',12,h/2+5);return}
+const pad=10,n=Math.max(30,lh.length);for(const [k,col] of [['sar',baseCol('sar')],['jur',baseCol('jur')],['tib',baseCol('tib')]]){const vals=lh.map(o=>o[k]);const mx=Math.max(.01,...vals.filter(v=>v!=null));c.strokeStyle=col;c.lineWidth=2;c.lineJoin='round';c.beginPath();let st=false;
+lh.forEach((o,i)=>{const v=o[k];if(v==null){st=false;return}const sm=lh.slice(Math.max(0,i-2),i+1).map(q=>q[k]).filter(q=>q!=null),m=sm.reduce((a,b)=>a+b,0)/sm.length;const x=pad+(w-pad*2)*i/(n-1),y=h-pad-(h-pad*2)*m/mx;st?c.lineTo(x,y):c.moveTo(x,y);st=true});c.stroke()}}
 function drawChart(){
 const w=ch.clientWidth,h=ch.clientHeight;if(!w||!h)return;if(ch.width!==Math.round(w*dpr)){ch.width=Math.round(w*dpr);ch.height=Math.round(h*dpr)}cx2.setTransform(dpr,0,0,dpr,0,0);cx2.clearRect(0,0,w,h);
 const hs=S.hist;if(hs.length<2){cx2.fillStyle='#93adc2';cx2.font='14px Nunito,sans-serif';cx2.fillText('Las curvas aparecen al pasar las primeras horas…',12,h/2+5);return}
@@ -1173,6 +1209,7 @@ let ERRN=0;function frame(){try{if(!paused)for(let i=0;i<speed;i++){if(TL.mode==
 if(UFOSLOW){UFOSLOW=false;if(TL.mode==='live'&&!CATCH&&speed>1){speed=1;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='1'))}}
 draw();if(++fc%10===0){ui();audioTick();tmUI();albumUI();heroUI()}}catch(e){if(ERRN++<5)console.error(e)}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
+window.__S=()=>S;window.__step=()=>step();
 }
 </script>
 </body>
