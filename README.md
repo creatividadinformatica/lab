@@ -1,6 +1,6 @@
 # Lab · Creatividad Informática
 
-Mi espacio para experimentos y proyectos: ideas que no caben en un proyecto de cliente, pero que me enseñan algo nuevo.
+Mi espacio para experimentos y proyectos: semillas de proyectos reales. Lo que aprendo aquí es la base de lo que después construyo para mis clientes.
 
 Sitio: **https://lab.creatividadinformatica.cl**
 

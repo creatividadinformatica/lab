@@ -119,7 +119,19 @@ ol.log li.hero span{color:#ffd6ee}
 .cr small{color:var(--mute);font-size:12px;font-weight:600}
 .cr.lock{opacity:.45;border-style:dashed}
 .cr.lock b{color:var(--mute)}
-@media(max-width:600px){.news{top:88px}.heroChip{top:auto;bottom:44px;right:10px}}
+@media(max-width:600px){.news{top:auto;bottom:10px;padding:8px 12px}.news b{font-size:15px}.news small{font-size:11.5px}.heroChip{top:48px;right:10px;min-height:32px;font-size:13px}.stage .clock{font-size:13px}.hint{font-size:12px;right:12px}}
+.app.fs .heroChip{top:calc(54px + env(safe-area-inset-top,0px))}
+@media(max-height:500px) and (orientation:landscape){.stage{height:calc(100svh - 24px);min-height:0}}
+.fsB{display:inline-flex;align-items:center;gap:8px}.fsB svg{width:18px;height:18px;flex:none}
+.fsBar{display:none}
+.app.fs .stage{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;margin:0!important;border-radius:0!important;box-shadow:none!important;z-index:100}
+.app.fs .fsBar{display:flex;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));gap:6px;z-index:8}
+.fsBar button{min-height:38px;min-width:42px;padding:0 10px;font-size:14px;border-radius:10px;background:rgba(10,14,20,.72);border:1px solid rgba(255,255,255,.2);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.app.fs .clock{top:calc(8px + env(safe-area-inset-top,0px));left:calc(8px + env(safe-area-inset-left,0px))}
+.app.fs .clock.wx{top:calc(40px + env(safe-area-inset-top,0px))}
+html.fsOn,html.fsOn body{overflow:hidden;overscroll-behavior:none}
+@media(max-width:559px){.fsL{display:none}.fsB{padding:0 12px}}
+
 .sub a{color:var(--ink);text-decoration:none;font-weight:700}
 .sub a:hover{color:var(--acc)}
 .about{display:grid;gap:10px;font-size:15px;color:#c6d6e3}
@@ -220,8 +232,9 @@ header{grid-column:1/-1}
 <button data-s="1" aria-pressed="true">1×</button><button data-s="5" aria-pressed="false">5×</button><button data-s="20" aria-pressed="false">20×</button>
 </div>
 <button id="snd" aria-pressed="false" title="Sonidos del mar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path id="sndw" d="M13 7.5a3.5 3.5 0 0 1 0 5M15 5.5a6.5 6.5 0 0 1 0 9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span id="sndTxt">Sonido</span></button>
-<button id="pnl" aria-pressed="true" title="Mostrar u ocultar el panel">Panel</button>
+<button id="pnl" aria-pressed="true" title="Mostrar u ocultar el panel">Ocultar panel</button>
 <button id="reset">Nuevo mundo</button>
+<button id="fsB" class="fsB" title="Pantalla completa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fsL">Pantalla completa</span></button>
 </div>
 </div>
 </header>
@@ -1109,8 +1122,8 @@ amb('bird',S.birds.length&&L>.2,9000,20000);amb('bubble',!paused,1500,5000);amb(
 
 const app=document.getElementById('app'),pnl=document.getElementById('pnl'),sndB=document.getElementById('snd');
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-function setPanel(on){app.classList.toggle('nopanel',!on);pnl.setAttribute('aria-pressed',on);pnl.innerHTML='<span class="lg">'+(on?'Ocultar panel':'Ver panel')+'</span><span class="sm">Panel</span>';ls.set('acu-panel',on?'1':'0')}
-setPanel(ls.get('acu-panel')!=='0');pnl.onclick=()=>setPanel(app.classList.contains('nopanel'));
+function setPanel(on){app.classList.toggle('nopanel',!on);pnl.setAttribute('aria-pressed',on);pnl.textContent=on?'Ocultar panel':'Ver panel';ls.set('acu-panel',on?'1':'0')}
+setPanel(ls.get('acu-panel')!=='0');pnl.onclick=()=>{const show=app.classList.contains('nopanel');setPanel(show);if(show&&matchMedia('(max-width:899px)').matches)setTimeout(()=>document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'}),60)};
 document.querySelectorAll('details').forEach(d=>{const v=ls.get('acu-'+d.id);if(v!==null)d.open=v==='1';d.addEventListener('toggle',()=>{ls.set('acu-'+d.id,d.open?'1':'0');if(d.open&&S)ui()})});
 sndB.onclick=()=>{if(AU.on){audioStop();sndB.setAttribute('aria-pressed','false');document.getElementById('sndTxt').textContent='Sonido'}else{try{audioStart();sndB.setAttribute('aria-pressed','true');document.getElementById('sndTxt').textContent='Sonido activo'}catch(e){document.getElementById('sndTxt').textContent='Sin audio'}}};
 
@@ -1196,6 +1209,23 @@ if(TL.mode!=='live'){const h=document.getElementById('hint');h.textContent='La m
 TL.inputs.push({t:S.t,x,y});food(x,y)});
 
 new ResizeObserver(()=>{resize();if(S)ui()}).observe(stage);
+(function(){const app=document.getElementById('app'),st=document.getElementById('stage'),fb=document.getElementById('fsB');if(!fb)return;
+const bar=document.createElement('div');bar.className='fsBar';bar.innerHTML='<button class="fsP" aria-label="Pausa o seguir"></button><button class="fsS" aria-label="Cambiar velocidad"></button><button class="fsX" aria-label="Salir de pantalla completa">✕</button>';st.appendChild(bar);
+['pointerdown','click','touchstart'].forEach(ev=>bar.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+const play=document.getElementById('play'),sp=()=>[...document.querySelectorAll('.seg button[data-s]')];
+function syncBar(){const p=play.textContent.trim();bar.querySelector('.fsP').textContent=/Pausa/.test(p)?'❚❚':'▶';const on=sp().find(b=>b.getAttribute('aria-pressed')==='true');bar.querySelector('.fsS').textContent=on?on.textContent:'1×'}
+bar.querySelector('.fsP').onclick=()=>{play.click();syncBar()};
+bar.querySelector('.fsS').onclick=()=>{const B=sp(),i=B.findIndex(b=>b.getAttribute('aria-pressed')==='true');B[(i+1)%B.length].click();syncBar()};
+let native=false;
+function enter(){app.classList.add('fs');document.documentElement.classList.add('fsOn');syncBar();const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(rq&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){try{const r=rq.call(el,{navigationUI:'hide'});native=true;if(r&&r.catch)r.catch(()=>{native=false})}catch(e){native=false}}
+try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}setTimeout(()=>window.dispatchEvent(new Event('resize')),60)}
+function exit(){app.classList.remove('fs');document.documentElement.classList.remove('fsOn');if(native){native=false;const ex=document.exitFullscreen||document.webkitExitFullscreen;if((document.fullscreenElement||document.webkitFullscreenElement)&&ex)try{const r=ex.call(document);if(r&&r.catch)r.catch(()=>{})}catch(e){}}setTimeout(()=>window.dispatchEvent(new Event('resize')),60)}
+fb.onclick=()=>app.classList.contains('fs')?exit():enter();bar.querySelector('.fsX').onclick=exit;
+const fc=()=>{if(native&&!(document.fullscreenElement||document.webkitFullscreenElement)){native=false;exit()}};document.addEventListener('fullscreenchange',fc);document.addEventListener('webkitfullscreenchange',fc);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&app.classList.contains('fs'))exit()});
+setInterval(()=>{if(app.classList.contains('fs'))syncBar()},700)})();
+const hintEl=document.getElementById('hint');if(hintEl&&matchMedia('(max-width:899px)').matches)setTimeout(()=>{hintEl.style.opacity=0},9000);
+
 const QS=+(new URLSearchParams(location.search).get('semilla')||0);
 resize();if(PV){newWorld(1+Math.floor(Math.random()*99999));for(let i=0;i<DAY*14;i++)step();S.t=Math.floor(S.t/DAY)*DAY+Math.round(DAY*15/24);S.log=[];paused=false}else if(QS>0?false:loadWorld()){}else{newWorld(QS>0?Math.floor(QS):1+Math.floor(Math.random()*99999));pushSnap();if(QS>0)history.replaceState(null,'',location.pathname)}if(!S.jelly)S.jelly=[];function hashCmd(){const h=location.hash;if(h!=='#ovni'&&h!=='#bote')return;
 if(CATCH||!document.getElementById('away').hidden){setTimeout(hashCmd,600);return}
