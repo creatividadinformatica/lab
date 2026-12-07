@@ -4,9 +4,9 @@ Mi espacio para experimentos y proyectos: ideas que no caben en un proyecto de c
 
 Sitio: **https://lab.creatividadinformatica.cl**
 
-![Acuario de vida: antes y ahora](public/acuario/img/antes-y-ahora.jpg)
+![Aquarius: antes y ahora](public/aquarius/img/antes-y-ahora.jpg)
 
-## 01 · Acuario de vida
+## 01 · Aquarius
 
 Un ecosistema de vida artificial que vive y evoluciona solo.
 
@@ -28,11 +28,11 @@ En 2026 lo reconstruí conversando con una IA generativa, fase por fase.
 - **Sonidos** sintetizados en el navegador, sin archivos de audio.
 - El mundo se guarda en el navegador y sigue vivo mientras no estás.
 
-**Tecnología.** Una sola página HTML con JavaScript y Canvas 2D, sin dependencias ni compilación. Cada mundo nace de una semilla: `/acuario/?semilla=12345` inicia un mundo con ese comienzo.
+**Tecnología.** Una sola página HTML con JavaScript y Canvas 2D, sin dependencias ni compilación. Cada mundo nace de una semilla: `/aquarius/?semilla=12345` inicia un mundo con ese comienzo.
 
-## 02 · Colonia
+## 02 · Antópolis
 
-![Colonia](public/colonia/og.jpg)
+![Antópolis](public/antopolis/og.jpg)
 
 Un hormiguero en corte que vive solo. Lo construí conversando con una IA generativa, fase por fase.
 
@@ -46,7 +46,7 @@ Un hormiguero en corte que vive solo. Lo construí conversando con una IA genera
 - **Para jugar**: azúcar, miel, regar, sembrar y ramitas de puente sobre los charcos; seguir a cualquier criatura con su diario; protagonista del día, rarezas, hitos, sonido y máquina del tiempo.
 - El mundo se guarda en el navegador y sigue vivo mientras no estás.
 
-`/colonia/?semilla=12345` inicia una pradera con ese comienzo.
+`/antopolis/?semilla=12345` inicia una pradera con ese comienzo.
 
 ## Estructura
 
@@ -54,8 +54,8 @@ Un hormiguero en corte que vive solo. Lo construí conversando con una IA genera
 public/            raíz del sitio
   index.html       portada del Lab
   assets/          marca e imágenes de la portada
-  acuario/         proyecto 01
-  colonia/         proyecto 02
+  aquarius/        proyecto 01
+  antopolis/       proyecto 02
 ```
 
 Para agregar un proyecto: una carpeta nueva en `public/` y su bloque en `public/index.html`.
