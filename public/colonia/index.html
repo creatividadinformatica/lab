@@ -198,16 +198,17 @@ function cellOf(x,y){return[Math.floor(x/CS),Math.floor((y-S.surf)/CS)]}
 function cx(c){return c*CS+CS/2}function cy(r){return S.surf+r*CS+CS/2}
 function dayOf(t){return Math.floor(t/DAY)+1}
 
+function fitZ(w,h){const a=w/S.W,b=h/S.H,lo=Math.min(a,b),hi=Math.max(a,b);return Math.min(hi,lo*1.22)}
 function newWorld(seed){
 RS=seed;const r=stage.getBoundingClientRect(),port=r.height>r.width*1.05;
-const W=port?190:420,H=port?310:290,surf=Math.round(H*(port?.3:.34));
+const asp=r.width&&r.height?r.width/r.height:1.45,W=port?190:Math.round(cl(290*asp,320,720)),H=port?Math.round(cl(190/asp,250,420)):290,surf=Math.round(H*(port?.3:.34));
 S={seed,t:Math.round(DAY*7/24),W,H,surf,cols:Math.floor(W/CS),rows:Math.floor((H-surf)/CS),uid:0,ants:[],food:[],fx:[],corpses:[],log:[],grass:[],flowers:[],stones:[],nextFood:60,flags:{},colonies:[]};
 S.G=new Uint8Array(S.cols*S.rows);S.own=new Uint8Array(S.cols*S.rows);
-for(let i=0;i<(port?8:11);i++){const c0=ri(4,S.cols-5),r0=ri(8,S.rows-4),rad=rr(1.5,4.5);for(let r=-5;r<=5;r++)for(let c=-6;c<=6;c++){if((c*c)/(rad*rad*1.4)+(r*r)/(rad*rad*.8)<1){const C=c0+c,R=r0+r;if(C>=0&&C<S.cols&&R>=0&&R<S.rows)S.G[idx(C,R)]=2}}}
+for(let i=0;i<Math.round((port?8:11)*W*H/(port?58900:121800));i++){const c0=ri(4,S.cols-5),r0=ri(8,S.rows-4),rad=rr(1.5,4.5);for(let r=-5;r<=5;r++)for(let c=-6;c<=6;c++){if((c*c)/(rad*rad*1.4)+(r*r)/(rad*rad*.8)<1){const C=c0+c,R=r0+r;if(C>=0&&C<S.cols&&R>=0&&R<S.rows)S.G[idx(C,R)]=2}}}
 for(let x=2;x<W;x+=rr(1.5,4))S.grass.push({x,h:rr(3,9),ph:rnd()*6,c:rnd()});
-for(let i=0;i<(port?3:5);i++)S.flowers.push({x:rr(14,W-14),h:rr(14,24),col:['#f2d14a','#f08bb8','#ffffff','#b48cf2'][ri(0,3)],ph:rnd()*6,seed:rr(0,DAY)});
+for(let i=0;i<(port?3:Math.round(5*W/420));i++)S.flowers.push({x:rr(14,W-14),h:rr(14,24),col:['#f2d14a','#f08bb8','#ffffff','#b48cf2'][ri(0,3)],ph:rnd()*6,seed:rr(0,DAY)});
 for(let i=0;i<8;i++)S.stones.push({x:rr(5,W-5),r:rr(1.5,3.5)});
-const ex=[Math.round(S.cols*.24),Math.round(S.cols*.76)];
+const hd=Math.round(Math.min(S.cols*.26,58)),ex=[Math.round(S.cols/2)-hd,Math.round(S.cols/2)+hd];
 for(let k=0;k<2;k++)S.colonies.push(makeColony(k,ex[k],{agg:rr(.35,.65),sold:rr(.1,.18),spd:rr(.95,1.05),range:rr(.55,.75),size:rr(.92,1.08),mand:rr(.9,1.1),tone:rr(-.08,.08)},true));
 initFlyers(port);initClima();initSpiders();initBichos();S.hitos={};S.lines=[[],[]];for(const col of S.colonies)newLine(col,'inicio');fixS();buildSoil();
 log('Amanece en la pradera: dos colonias de hormigas bajo tierra, una colmena colgando del árbol y un avispero de papel en la rama del otro lado.','good');
@@ -482,7 +483,7 @@ log('Vuelo nupcial: una reina '+(k?'roja':'negra')+' de otra pradera aterriza, s
 const BEE={name:'Colmena',ui:'#f2b54a'},WASP={name:'Avispero',ui:'#d9c23a'};
 function mkFlower(x,h,col,grown){return{x,h:h||rr(14,24),col:col||['#f2d14a','#f08bb8','#ffffff','#b48cf2'][ri(0,3)],ph:rnd()*6,seed:rr(0,DAY),n:rr(.4,1),pol:0,age:grown?rr(0,DAY*8):0,life:DAY*rr(20,32),grow:grown?1:0}}
 function initFlyers(port){
-S.port=port;S.bees=[];S.pollinated=0;S.maxF=port?8:14;
+S.port=port;S.bees=[];S.pollinated=0;S.maxF=port?8:Math.round(14*S.W/420);
 for(const f of S.flowers)Object.assign(f,mkFlower(f.x,f.h,f.col,true));
 const tx=port?11:Math.round(S.W*.045),ty=S.surf;
 S.tree={x:tx,top:Math.max(10,S.surf*.12),bx:tx+(port?22:30),by:S.surf*.36};
@@ -1087,7 +1088,7 @@ return '<div class="col"><div class="hd"><b><i style="background:'+BEE.ui+'"></i
 +spiderCard()+smallCard()+'<div class="col"><div class="hd"><b><i style="background:'+WASP.ui+'"></i>Avispero</b><span class="'+(N.alive?'':'dead')+'">'+nst+'</span></div><div class="figs"><div><b>'+ws.length+'</b>avispas</div><div><b>'+N.brood.length+'</b>crías</div><div><b>'+N.prey+'</b>presas</div><div><b>'+Math.floor(N.food)+'</b>comida</div></div><div class="bar"><i style="width:'+Math.min(100,ws.length*10)+'%;background:'+WASP.ui+'"></i></div><div class="genes"><span>agresividad <b>'+Math.round(N.genes.agg*100)+'%</b></span><span>bajas <b>'+N.lost+'</b></span><span>generación <b>'+N.gen+'</b></span></div></div>'}
 
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
-if(S){Z=Math.min(w/S.W,h/S.H);OX=(w-S.W*Z)/2;OY=(h-S.H*Z)/2;buildSoil()}}
+if(S){Z=fitZ(w,h);OX=(w-S.W*Z)/2;OY=(h-S.H*Z)/2;buildSoil()}}
 document.getElementById('heroB').onclick=e=>{e.stopPropagation();const h=S.hero&&findAny(S.hero.id);if(!h)return;if(CAM.on)follow(false);sel=h;fillCard(h);follow(true)};
 document.querySelectorAll('.tools button').forEach(b=>b.onclick=()=>{TOOL=b.dataset.t;document.querySelectorAll('.tools button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 document.getElementById('cx').onclick=e=>{e.stopPropagation();sel=null;closeCard()};document.getElementById('cF').onclick=e=>{e.stopPropagation();if(sel)follow(!CAM.on)};
@@ -1101,7 +1102,7 @@ const rs=document.getElementById('reset');let rsT=0;rs.onclick=()=>{if(!rs.class
 cv.addEventListener('pointerdown',e=>{if(PV)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-CAM.ox)/CAM.k,y=(e.clientY-r.top-CAM.oy)/CAM.k;document.getElementById('hint').style.opacity=0;
 let best=null,bd=6;for(const a of S.ants){if(a.hp<=0)continue;const d=Math.hypot(a.x-x,a.y-y);if(d<bd){bd=d;best=a}}for(const b of S.bees){if(b.state==='in')continue;const d=Math.hypot(b.x-x,b.y-y);if(d<bd){bd=d;best=b}}for(const sp of S.spiders){const d=Math.hypot(sp.x-x,sp.y+1-y);if(d<bd){bd=d;best=sp}}for(const o of S.worms.concat(S.lady)){const d=Math.hypot(o.x-x,o.y-y);if(d<bd){bd=d;best=o}}if(best){if(sel!==best&&CAM.on)follow(false);sel=best;fillCard(best);return}if(CAM.on)return;sel=null;closeCard();
 if(y<S.surf+4&&x>2&&x<S.W-2){useTool(TOOL,x,y,true);if(TL.mode==='live')TL.inputs.push({t:S.t+1,x,y,tool:TOOL})}});
-function start(seed){paused=false;const w=stage.clientWidth,h=stage.clientHeight;TL.snaps=[];TL.inputs=[];TL.live=null;TL.mode='live';lastMk='';hiKey='';newWorld(seed);tmClear();Z=Math.min(w/S.W,h/S.H);OX=(w-S.W*Z)/2;OY=(h-S.H*Z)/2;buildSoil();pushSnap();syncPlay();ui()}
+function start(seed){paused=false;const w=stage.clientWidth,h=stage.clientHeight;TL.snaps=[];TL.inputs=[];TL.live=null;TL.mode='live';lastMk='';hiKey='';newWorld(seed);tmClear();Z=fitZ(w,h);OX=(w-S.W*Z)/2;OY=(h-S.H*Z)/2;buildSoil();pushSnap();syncPlay();ui()}
 new ResizeObserver(()=>{resize();if(S)ui()}).observe(stage);
 const QS=new URLSearchParams(location.search);if(PV)document.getElementById('app').classList.add('pv');resize();
 const app=document.getElementById('app'),pnl=document.getElementById('pnl');const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -1111,7 +1112,7 @@ let CATCH=false,DBP=null;
 function idb(){if(DBP)return DBP;DBP=new Promise((res,rej)=>{try{const r=indexedDB.open('colonia',1);r.onupgradeneeded=()=>r.result.createObjectStore('w');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return DBP}
 function saveWorld(){if(PV||!S||TL.mode!=='live'||CATCH)return;let d;try{d={v:1,rs:RS,real:Date.now(),s:cloneS()}}catch(e){return}idb().then(db=>{db.transaction('w','readwrite').objectStore('w').put(d,'world')}).catch(()=>{})}
 function loadWorld(){return idb().then(db=>new Promise(res=>{try{const r=db.transaction('w').objectStore('w').get('world');r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)}catch(e){res(null)}})).catch(()=>null)}
-function adopt(d){S=d.s;RS=d.rs;fixS();sel=null;closeCard();for(const col of S.colonies){paths(col);for(const f of col.fronts)f.dist=bfs(idx(f.c,f.r))}const w=stage.clientWidth,h=stage.clientHeight;Z=Math.min(w/S.W,h/S.H);OX=(w-S.W*Z)/2;OY=(h-S.H*Z)/2;TL.snaps=[];TL.inputs=[];TL.live=null;TL.mode='live';lastMk='';hiKey='';buildSoil();renderLog();pushSnap();tmLoad();syncPlay();ui()}
+function adopt(d){S=d.s;RS=d.rs;fixS();sel=null;closeCard();for(const col of S.colonies){paths(col);for(const f of col.fronts)f.dist=bfs(idx(f.c,f.r))}const w=stage.clientWidth,h=stage.clientHeight;Z=fitZ(w,h);OX=(w-S.W*Z)/2;OY=(h-S.H*Z)/2;TL.snaps=[];TL.inputs=[];TL.live=null;TL.mode='live';lastMk='';hiKey='';buildSoil();renderLog();pushSnap();tmLoad();syncPlay();ui()}
 function catchUp(days){CATCH=true;const box=document.getElementById('away'),total=Math.round(days*DAY),before=S.log.length,d0=dayOf(S.t);let done=0;paused=true;box.hidden=false;document.getElementById('awayOk').hidden=true;document.getElementById('awayL').innerHTML='';
 document.getElementById('awayP').textContent='Tu pradera siguió viva. Avanzando '+(days<1?'unas horas':Math.round(days)+(Math.round(days)===1?' día':' días'))+'…';
 const run=()=>{const n=Math.min(1200,total-done);for(let i=0;i<n;i++)step();done+=n;document.getElementById('awayBar').style.width=(done/total*100)+'%';if(done<total){setTimeout(run,0);return}
