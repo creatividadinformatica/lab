@@ -15,7 +15,7 @@ Sitio: **https://lab.creatividadinformatica.cl**
 
 ![Aquarius: antes y ahora](public/aquarius/img/antes-y-ahora.jpg)
 
-Hace 25 años programé en Prolog un acuario donde cada pez era un píxel que seguía reglas. Hoy ese mismo mundo evoluciona y aprende: cada pez tiene un pequeño cerebro de neuronas que hereda de su madre con mutaciones, gana experiencia y recuerda dónde comió y dónde lo atacaron. Con los días nacen especies que nadie diseñó.
+En mi juventud programé en Prolog un acuario donde cada pez era un píxel que seguía reglas. Hoy ese mismo mundo evoluciona y aprende: cada pez tiene un pequeño cerebro de neuronas que hereda de su madre con mutaciones, gana experiencia y recuerda dónde comió y dónde lo atacaron. Con los días nacen especies que nadie diseñó.
 
 ### 02 · Antópolis
 
