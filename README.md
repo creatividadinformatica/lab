@@ -14,7 +14,7 @@ Sitio: **https://lab.creatividadinformatica.cl**
 
 ### 01 · Musca
 
-![Musca: sabotaje, cerebro y espécimen](public/assets/musca-captura.jpg)
+![Musca: sabotaje, cerebro y espécimen](public/assets/musca-captura.jpg?v=3)
 
 Una mosca virtual cuyo cerebro sigue el mapa real de las neuronas de la mosca de la fruta, puesta a vigilar un sitio web. No lee registros: siente el sitio. Un error le sabe amargo, la lentitud le quema, un certificado vencido le nubla la vista y una portada alterada le huele extraño. Tú la saboteas, ves su cerebro encenderse y, cuando acierta, le das azúcar.
 
