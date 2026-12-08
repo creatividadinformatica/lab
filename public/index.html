@@ -95,6 +95,24 @@ h1 span{color:var(--acc)}
 .steps b{font-size:26px;line-height:1.1;font-weight:600;letter-spacing:-.045em}
 .steps p{margin:0;color:var(--muted);line-height:1.65}
 
+/* ideas */
+.ideas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px 64px;align-items:start;padding-bottom:112px}
+.ideasTxt{display:flex;flex-direction:column;gap:16px}
+.ideasTxt h2{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.02}
+.ideasTxt p:last-child{margin:0;color:var(--muted);max-width:460px}
+#ideaForm{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,32px)}
+#ideaForm label{font-size:14px;color:var(--muted)}
+#ideaForm textarea,#ideaForm input{width:100%;font:16px Geist,system-ui,sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical}
+#ideaForm textarea:focus,#ideaForm input:focus{outline:none;border-color:var(--acc)}
+#ideaForm .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#ideaForm .two div{display:grid;gap:6px}
+#ideaForm .row{margin-top:6px}
+#ideaForm button{border:0;cursor:pointer;font-family:inherit}
+#ideaForm button:disabled{opacity:.6;cursor:default}
+.trap{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+#ideaMsg{font-size:15px;color:var(--muted)}#ideaMsg.ok{color:var(--acc)}#ideaMsg.bad{color:#ff7a8a}
+@media (max-width:820px){.ideas{grid-template-columns:minmax(0,1fr)}#ideaForm .two{grid-template-columns:minmax(0,1fr)}}
+
 /* cierre */
 .cta{margin-bottom:128px;border-radius:32px;border:1px solid var(--line);background:radial-gradient(ellipse 60% 120% at 100% 100%,#7FD4FF22,transparent 60%),radial-gradient(ellipse 55% 110% at 70% 0%,rgba(59,91,255,.18),transparent 60%),var(--card);padding:clamp(40px,7vw,88px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
 .cta h2{margin:0;max-width:640px;font-size:clamp(32px,4vw,54px);line-height:1.02}
@@ -132,7 +150,7 @@ footer nav{display:flex;gap:24px;color:var(--muted)}
 <section class="hero" aria-label="Presentación">
 <header class="wrap nav">
 <a class="brand" href="https://creatividadinformatica.cl" target="_blank" rel="noopener"><img src="assets/brand/logo-una-tinta-blanco.svg" alt="Creatividad Informática" width="469" height="196"><span class="badge mono">LAB</span></a>
-<nav class="links" aria-label="Secciones"><a href="#experimentos">Experimentos</a><a href="#proceso">Cómo trabajamos</a><a href="https://github.com/creatividadinformatica/lab" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<nav class="links" aria-label="Secciones"><a href="#experimentos">Experimentos</a><a href="#ideas">Tu idea</a><a href="#proceso">Cómo trabajamos</a><a href="https://github.com/creatividadinformatica/lab" target="_blank" rel="noopener">GitHub ↗</a></nav>
 </header>
 <div class="wrap heroIn">
 <div class="heroTxt">
@@ -144,6 +162,7 @@ footer nav{display:flex;gap:24px;color:var(--muted)}
 <a class="ghost" href="https://github.com/creatividadinformatica/lab" target="_blank" rel="noopener">Ver el código</a>
 </div>
 <div class="chips"><span>En vivo:</span>
+<a class="chip" href="#exp-musca"><span class="dot"></span>Musca</a>
 <a class="chip" href="#exp-aquarius" data-hover="pez"><span class="dot"></span>Aquarius</a>
 <a class="chip" href="#exp-antopolis" data-hover="hormiga"><span class="dot"></span>Antópolis</a>
 </div>
@@ -223,6 +242,19 @@ footer nav{display:flex;gap:24px;color:var(--muted)}
 </section>
 
 <div class="wrap cards">
+<article id="exp-musca" class="card">
+<div class="media"><img class="shot" src="assets/musca-captura.jpg" alt="Musca: el panel de sabotaje, el cerebro de la mosca encendido de colores y la mosca en rayos X dando la alarma" width="1600" height="1000" loading="lazy"><div class="baCap"><span>Sabotaje · cerebro · espécimen</span><span>Error 500 detectado en 1 segundo</span></div></div>
+<div class="info">
+<div class="meta"><span class="eyebrow mono">01 · BIOINFORMÁTICA</span><span class="live"><span class="dot"></span>En vivo</span></div>
+<h3 class="disp">Musca</h3>
+<p class="tag">Una mosca que vigila tu sitio y aprende.</p>
+<p class="body">Su cerebro sigue el <strong class="hl">mapa real de las neuronas</strong> de la mosca de la fruta, el conectoma que la ciencia terminó de trazar hace poco. La pusimos a vigilar un sitio web: un error le sabe amargo, la lentitud le quema y una portada alterada le huele extraño. Tú la saboteas, ves su cerebro encenderse y, cuando acierta, <strong class="hl">le das azúcar</strong>. Así aprende a ignorar los tropiezos y a no perderse una caída de verdad. No es una IA entrenada de antemano: <strong class="hl">aprende mientras trabaja</strong>.</p>
+<p class="hint">Bota el sitio de prueba y mira cuánto tarda en darse cuenta.</p>
+<div class="use"><b>Aplicación posible:</b> monitoreo de sitios y sistemas críticos con menos falsas alarmas.</div>
+<div class="row"><a class="btn sm" href="musca/" target="_blank" rel="noopener">Abrir <span aria-hidden="true">→</span></a><a class="ghost sm" href="https://github.com/creatividadinformatica/musca" target="_blank" rel="noopener">Código</a></div>
+</div>
+</article>
+
 <article id="exp-aquarius" class="card">
 <div class="media">
 <div class="ba" id="ba">
@@ -234,7 +266,7 @@ footer nav{display:flex;gap:24px;color:var(--muted)}
 <div class="baCap"><span>← Antes · Prolog</span><span>Ahora · IA generativa →</span></div>
 </div>
 <div class="info">
-<div class="meta"><span class="eyebrow mono">01 · VIDA ARTIFICIAL</span><span class="live"><span class="dot"></span>En vivo</span></div>
+<div class="meta"><span class="eyebrow mono">02 · VIDA ARTIFICIAL</span><span class="live"><span class="dot"></span>En vivo</span></div>
 <h3 class="disp">Aquarius</h3>
 <p class="tag">Un mar que evoluciona solo.</p>
 <p class="body">En mi juventud programé un acuario donde cada pez era un píxel que seguía reglas. Lo escribí en Prolog, un lenguaje de la <strong class="hl">IA clásica</strong> en el que no le dices al computador cómo hacer las cosas, <strong class="hl">sino qué es verdad, y él deduce el resto</strong>. Hoy ese mismo mundo evoluciona y aprende: cada pez tiene un <strong class="hl">pequeño cerebro de neuronas</strong> que hereda de su madre con mutaciones. Los que deciden mejor cuándo huir, comer o cazar sobreviven, y generación tras generación la especie aprende. Además, cada uno gana experiencia y recuerda dónde comió y dónde lo atacaron. Con los días <strong class="hl">nacen especies que nadie diseñó</strong>.</p>
@@ -247,7 +279,7 @@ footer nav{display:flex;gap:24px;color:var(--muted)}
 <article id="exp-antopolis" class="card">
 <div class="media"><img class="shot" src="assets/antopolis-captura.jpg" alt="Antópolis: hormiguero en corte con túneles, colmena, avispero y abejas polinizando flores" width="1600" height="1000" loading="lazy"><div class="baCap"><span>Arriba · la pradera</span><span>Abajo · los hormigueros</span></div></div>
 <div class="info">
-<div class="meta"><span class="eyebrow mono">02 · INTELIGENCIA EMERGENTE</span><span class="live"><span class="dot"></span>En vivo</span></div>
+<div class="meta"><span class="eyebrow mono">03 · INTELIGENCIA EMERGENTE</span><span class="live"><span class="dot"></span>En vivo</span></div>
 <h3 class="disp">Antópolis</h3>
 <p class="tag">Una ciudad que se organiza sola.</p>
 <p class="body">Ninguna hormiga sabe dónde está la comida ni cuál es el mejor camino, pero la colonia sí lo descubre. Cada una deja un rastro al volver, los caminos útiles se refuerzan y <strong class="hl">el orden aparece solo</strong>: túneles, guerras, alianzas con pulgones y reinas que heredan rasgos a sus hijas. Y aprenden: las veteranas trabajan y pelean mejor, recuerdan dónde hay comida y dónde las atacaron, y cada colonia hereda un <strong class="hl">pequeño cerebro de neuronas</strong> que evoluciona con cada reina. Dentro del nido todo funciona como en la naturaleza: la reina pone en su cámara, las niñeras crían en una <strong class="hl">sala aparte</strong> y cada obrera cambia de oficio con la edad.</p>
@@ -258,7 +290,7 @@ footer nav{display:flex;gap:24px;color:var(--muted)}
 </article>
 
 <div class="next">
-<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span class="eyebrow mono">03 · PRÓXIMAMENTE</span><span style="font-size:18px">El siguiente experimento ya está en marcha.</span></div>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span class="eyebrow mono">04 · PRÓXIMAMENTE</span><span style="font-size:18px">El siguiente experimento ya está en marcha.</span></div>
 <a href="https://github.com/creatividadinformatica/lab" target="_blank" rel="noopener" style="color:var(--muted);min-height:44px;display:flex;align-items:center">Seguir en GitHub ↗</a>
 </div>
 </div>
@@ -275,6 +307,21 @@ footer nav{display:flex;gap:24px;color:var(--muted)}
 </ol>
 </section>
 
+<section id="ideas" class="wrap ideas">
+<div class="ideasTxt">
+<p class="eyebrow mono">TU IDEA</p>
+<h2 class="disp">¿Qué te gustaría que construyamos?</h2>
+<p>Después de ver los experimentos, cuéntanos qué idea te gustaría que llevemos al laboratorio o qué problema de tu empresa podría resolver alguno de ellos. Leemos cada una.</p>
+</div>
+<form id="ideaForm" novalidate>
+<label for="idea">Tu idea</label>
+<textarea id="idea" rows="5" maxlength="1500" required placeholder="Ej.: una Musca que vigile el inventario de mi bodega"></textarea>
+<div class="two"><div><label for="ideaNombre">Nombre (opcional)</label><input id="ideaNombre" maxlength="80" autocomplete="name"></div><div><label for="ideaContacto">Correo o teléfono (opcional)</label><input id="ideaContacto" maxlength="120" autocomplete="email"></div></div>
+<input id="ideaWeb" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="row"><button type="submit" class="btn" id="ideaBtn">Enviar idea <span aria-hidden="true">→</span></button><span id="ideaMsg" role="status"></span></div>
+</form>
+</section>
+
 <div class="wrap">
 <section class="cta">
 <div><h2 class="disp">¿Una de estas ideas podría resolver algo en tu empresa?</h2><p>Cuéntanos qué necesitas y vemos cómo llevarlo a producción.</p></div>
@@ -288,6 +335,21 @@ footer nav{display:flex;gap:24px;color:var(--muted)}
 </footer>
 
 <script>
+// Buzón de ideas
+(function(){
+  var f=document.getElementById('ideaForm'),m=document.getElementById('ideaMsg'),b=document.getElementById('ideaBtn'),g=function(id){return document.getElementById(id)};
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var idea=g('idea').value.trim();m.className='';
+    if(idea.length<10){m.className='bad';m.textContent='Cuéntanos tu idea con un poco más de detalle.';g('idea').focus();return}
+    b.disabled=true;m.textContent='Enviando…';
+    fetch('ideas/enviar.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idea:idea,nombre:g('ideaNombre').value,contacto:g('ideaContacto').value,web:g('ideaWeb').value,origen:'lab'})})
+      .then(function(r){return r.json()}).then(function(j){
+        if(j.ok){m.className='ok';m.textContent='¡Gracias! Tu idea llegó al equipo.';f.reset()}else{m.className='bad';m.textContent=String(j.error||'No pudimos enviarla. Intenta de nuevo.')}
+      }).catch(function(){m.className='bad';m.textContent='No pudimos enviarla. Intenta de nuevo en un momento.'})
+      .then(function(){b.disabled=false});
+  });
+})();
+
 // Comparador antes / ahora
 (function(){
   var r=document.getElementById('baRange'),b=document.getElementById('baBefore'),l=document.getElementById('baLine');
