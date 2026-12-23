@@ -142,6 +142,8 @@ html.fsOn,html.fsOn body{overflow:hidden;overscroll-behavior:none}
 
 .sub a{color:var(--ink);text-decoration:none;font-weight:700}
 .sub a:hover{color:var(--acc)}
+.dive{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--acc);color:#04231b;font-weight:800;text-decoration:none;white-space:nowrap}
+.dive:hover{filter:brightness(1.08)}
 .about{display:grid;gap:10px;font-size:15px;color:#c6d6e3}
 .then{display:grid;gap:2px;border-left:3px solid #ffd27a;padding-left:10px}
 .then b{color:var(--ink);font-size:14px}
@@ -235,6 +237,7 @@ header{grid-column:1/-1}
 <div class="ttl"><h1>Aquarius</h1><p class="sub"><a href="../" class="lablink">← Lab</a> · un experimento de <a href="https://creatividadinformatica.cl">Creatividad Informática</a> · <span id="seedTxt"></span></p></div>
 <div class="hdr">
 <div class="controls">
+<a class="dive" href="3d/">Sumergirse en 3D</a>
 <button id="play" aria-pressed="false">Pausa</button>
 <div class="seg" role="group" aria-label="Velocidad">
 <button data-s="1" aria-pressed="true">1×</button><button data-s="5" aria-pressed="false">5×</button><button data-s="20" aria-pressed="false">20×</button>

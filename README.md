@@ -28,6 +28,10 @@ Una mosca virtual cuyo cerebro sigue el mapa real de las neuronas de la mosca de
 
 En mi juventud programé en Prolog un acuario donde cada pez era un píxel que seguía reglas. Hoy ese mismo mundo evoluciona y aprende: cada pez tiene un pequeño cerebro de neuronas que hereda de su madre con mutaciones, gana experiencia y recuerda dónde comió y dónde lo atacaron. Con los días nacen especies que nadie diseñó.
 
+**Nuevo: [Aquarius 3D](https://lab.creatividadinformatica.cl/aquarius/3d/) (beta).** El mismo mar, por dentro: bucea entre los peces, acompaña a Bit y saca fotos para completar su bitácora.
+
+![Aquarius 3D](public/aquarius/3d/og.jpg)
+
 ### 03 · Antópolis
 
 ![Antópolis](public/antopolis/og.jpg)

@@ -97,6 +97,14 @@ h1 span{color:var(--acc)}
 .ba .before{image-rendering:pixelated;clip-path:inset(0 50% 0 0)}
 .ba .line{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:rgba(255,255,255,.9);pointer-events:none}
 .ba .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);color:#08090B;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.dive3{position:relative;display:block;margin-top:12px;border-radius:20px;overflow:hidden;isolation:isolate}
+.dive3 img{display:block;width:100%;height:auto;aspect-ratio:1200/460;object-fit:cover;object-position:50% 38%;transition:transform .5s}
+.dive3:hover img{transform:scale(1.025)}
+.dive3:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.d3t{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 14px;display:grid;gap:2px;color:#f2fbff;font-size:14px;line-height:1.4;background:linear-gradient(transparent,rgba(2,18,34,.86))}
+.d3t b{font-size:18px;font-weight:600;line-height:1.2}
+@media(max-width:600px){.dive3 img{aspect-ratio:16/11}}
+@media(prefers-reduced-motion:reduce){.dive3 img{transition:none}}
 .baCap{display:flex;justify-content:space-between;gap:12px;padding:12px 8px 4px;font-size:13px;color:var(--dim)}
 .ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .next{border:1px dashed var(--line);border-radius:28px;padding:28px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
@@ -294,6 +302,7 @@ footer nav{display:flex;gap:24px;color:var(--muted)}
 <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Comparar la versión original en Prolog con la versión actual de Aquarius" data-i18n-attr="aria-label:a_aqr">
 </div>
 <div class="baCap"><span data-i18n="a_c1">← Antes · Prolog</span><span data-i18n="a_c2">Ahora · IA generativa →</span></div>
+<a class="dive3" href="aquarius/3d/" data-hover="pez" target="_blank" rel="noopener"><img src="aquarius/3d/og.jpg" data-i18n-attr="alt:a_3dImg" alt="Aquarius en 3D: Bit bucea en el arrecife junto a un jurel, un tiburón y medusas" width="1200" height="630" loading="lazy"><span class="d3t"><b data-i18n="a_3dt">Nuevo: bucea por dentro</b><span data-i18n="a_3dp">El mismo mar en 3D. Acompaña a Bit y saca fotos.</span></span></a>
 </div>
 <div class="info">
 <div class="meta"><span class="eyebrow mono" data-i18n="a_eye">02 · VIDA ARTIFICIAL</span><span class="live" data-i18n="live"><span class="dot"></span>En vivo</span></div>
@@ -302,7 +311,7 @@ footer nav{display:flex;gap:24px;color:var(--muted)}
 <p class="body" data-i18n="a_body">En mi juventud programé un acuario donde cada pez era un píxel que seguía reglas. Lo escribí en Prolog, un lenguaje de la <strong class="hl">IA clásica</strong> en el que no le dices al computador cómo hacer las cosas, <strong class="hl">sino qué es verdad, y él deduce el resto</strong>. Hoy ese mismo mundo evoluciona y aprende: cada pez tiene un <strong class="hl">pequeño cerebro de neuronas</strong> que hereda de su madre con mutaciones. Los que deciden mejor cuándo huir, comer o cazar sobreviven, y generación tras generación la especie aprende. Además, cada uno gana experiencia y recuerda dónde comió y dónde lo atacaron. Con los días <strong class="hl">nacen especies que nadie diseñó</strong>.</p>
 <p class="hint" data-i18n="a_hint">Arrastra la imagen para comparar el Prolog original con la versión de hoy.</p>
 <div class="use"><b data-i18n="app">Aplicación posible:</b> <span data-i18n="a_use">simulación de escenarios y modelos “qué pasaría si”.</span></div>
-<div class="row"><a class="btn sm" href="aquarius/" data-hover="pez" target="_blank" rel="noopener" data-i18n="open">Abrir <span aria-hidden="true">→</span></a><a class="ghost sm" href="https://github.com/creatividadinformatica/aquarius" target="_blank" rel="noopener" data-i18n="code">Código</a></div>
+<div class="row"><a class="btn sm" href="aquarius/" data-hover="pez" target="_blank" rel="noopener" data-i18n="open">Abrir <span aria-hidden="true">→</span></a><a class="ghost sm" href="aquarius/3d/" data-hover="pez" target="_blank" rel="noopener" data-i18n="a_3db">Sumergirse en 3D</a><a class="ghost sm" href="https://github.com/creatividadinformatica/aquarius" target="_blank" rel="noopener" data-i18n="code">Código</a></div>
 </div>
 </article>
 
@@ -387,6 +396,7 @@ footer nav{display:flex;gap:24px;color:var(--muted)}
     m_use:'here it watches a website, but it works for any system that produces signals: sales, cold rooms, power usage or on-site sensors. It learns what is normal for each company and only alerts when it matters.',
     a_aq1:'Aquarius today: island with palm trees, fish, sharks and seaweed underwater',
     a_aq2:'Aquarius in its original Prolog version: one-pixel fish, plankton and the simulation console',
+    a_3dImg:'Aquarius in 3D: Bit dives through the reef next to a jack mackerel, a shark and jellyfish',a_3dt:'New: dive inside',a_3dp:'The same sea in 3D. Follow Bit and take photos.',a_3db:'Dive in 3D',
     a_aqr:'Compare the original Prolog version with the current version of Aquarius',
     a_c1:'← Before · Prolog',a_c2:'Now · Generative AI →',a_eye:'02 · ARTIFICIAL LIFE',
     a_tag:'A sea that evolves on its own.',
